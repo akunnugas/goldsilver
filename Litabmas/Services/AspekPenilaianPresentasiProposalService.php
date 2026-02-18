@@ -101,6 +101,7 @@ class AspekPenilaianPresentasiProposalService
     public function store(array $data): AspekPenilaianPresentasiProposal|Error
     {
         try {
+            $data['pertanyaan_presentasi_proposal'] = htmlspecialchars_decode($data['pertanyaan_presentasi_proposal']);
             // cek duplikasi
             $check = $this->model->where('id_periode_pendanaan', $data['id_periode_pendanaan'])
                 ->where(function ($query) use ($data) {
@@ -140,6 +141,9 @@ class AspekPenilaianPresentasiProposalService
     public function update(array $data, int $id): AspekPenilaianPresentasiProposal|Error
     {
         try {
+            
+            $data['pertanyaan_presentasi_proposal'] = htmlspecialchars_decode($data['pertanyaan_presentasi_proposal']);
+
             // cek duplikasi
             $check = $this->model->where('id_periode_pendanaan', $data['id_periode_pendanaan'])
                 ->where(function ($query) use ($data) {

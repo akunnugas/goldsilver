@@ -83,7 +83,7 @@
                         </a>
 
                         @if ($urlCreatePengajuan)
-                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
+                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua || $isLimitAjuan) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
                                 Ajukan Pendanaan
                             </button>
                         @endif
@@ -117,6 +117,16 @@
                             <div class="alert__content">
                                 <p>
                                     Anda sudah mencapai batas limit menjadi ketua yaitu <b>{{ $maxKetua }} kali</b> dalam periode ini.
+                                </p>
+                            </div>
+                        </div>
+                        <br>
+                    @endif
+                    @if ($isLimitAjuan)
+                        <div class="alert alert_warning">
+                            <div class="alert__content">
+                                <p>
+                                    {!! $messageLimit !!}
                                 </p>
                             </div>
                         </div>
@@ -311,7 +321,7 @@
 
                     @if ($urlCreatePengajuan)
                         <div class="button-group" style="justify-content: center; padding-top: 1.5rem;">
-                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
+                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua || $isLimitAjuan) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
                                 Ajukan Pendanaan
                             </button>
                         </div>

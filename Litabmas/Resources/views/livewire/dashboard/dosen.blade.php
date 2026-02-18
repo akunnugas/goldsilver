@@ -126,10 +126,8 @@
                                                         ? route('litabmas.pengumuman-klaster.show', $item->id)
                                                         : route('litabmas.klaster-pendanaan.show', $item->id);
                                                 @endphp
-                                                @if (!in_array($item->id, $listIdKlasterProposalDiajukan))
-                                                    <a href="{{ $linkDetail }}" class="btn btn_link btn_xs">Lihat
-                                                        Detail</a>
-                                                @endif
+                                                <a href="{{ $linkDetail }}" class="btn btn_link btn_xs">Lihat
+                                                    Detail</a>
                                             </div>
                                         </div>
                                     @endforeach

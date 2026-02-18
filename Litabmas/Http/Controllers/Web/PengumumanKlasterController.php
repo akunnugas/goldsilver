@@ -5,11 +5,14 @@ namespace Modules\Litabmas\Http\Controllers\Web;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Carbon\Carbon;
 use Modules\Core\Helpers\WebController;
+use Modules\Litabmas\Models\AgendaKegiatan;
 use Modules\Litabmas\Models\KlasterPendanaan;
 use Modules\Litabmas\Models\PeriodePendanaan;
 use Modules\Litabmas\Services\KlasterPendanaanService;
 use Modules\Litabmas\Services\PengajuanPendanaanAnggotaService;
+use Modules\Litabmas\Services\PengajuanPendanaanService;
 use Modules\Litabmas\Services\SumberPendanaanService;
 
 class PengumumanKlasterController extends Controller
@@ -84,6 +87,14 @@ class PengumumanKlasterController extends Controller
         $infoKetua = (new PengajuanPendanaanAnggotaService())->cekMaksimalMendaftarSebagaiKetua($sumberPendanaan['id_periode_pendanaan']);
         $isLimitKetua = !empty($infoKetua['isFull']);
 
+        // cek maksimal ajuan per user untuk klaster ini
+        $idBiodata = auth()->user()?->biodata?->id;
+        $multiSubmissionCheck = (new PengajuanPendanaanService())->checkMultiSubmissionEligibility($id, $idBiodata);
+        $isLimitAjuan = !$multiSubmissionCheck['can_submit'];
+        $currentAjuan = $multiSubmissionCheck['current_count'];
+        $maxAjuan = $multiSubmissionCheck['max_count'];
+        $messageLimit = $multiSubmissionCheck['message'];
+
         $viewData = [
             'headerAddOn' => $this->service->getHeaderKlasterPenelitian($id),
             'bidangIlmu' => $bidangIlmu,
@@ -95,6 +106,10 @@ class PengumumanKlasterController extends Controller
             'periodePendanaan' => $periodePendanaan,
             'isLimitKetua' => $isLimitKetua,
             'maxKetua' => $infoKetua['max'],
+            'isLimitAjuan' => $isLimitAjuan,
+            'currentAjuan' => $currentAjuan,
+            'maxAjuan' => $maxAjuan,
+            'messageLimit' => $messageLimit,
             'title' => 'Detail Klaster Penelitian'
         ];
         return WebController::show($this->service, $id, model: KlasterPendanaan::class, viewData: $viewData);
@@ -135,15 +150,15 @@ class PengumumanKlasterController extends Controller
     private function defineFormFields()
     {
         return [
-                ['field' => 'nama_klaster', 'label' => 'Nama Klaster'],
-                ['field' => 'judul_penelitian', 'label' => 'Sumber Pendanaan'],
-                ['field' => 'nama_klaster', 'label' => 'Pengelola Pendanaan'],
-                ['field' => 'nama_klaster', 'label' => 'Jenis Pendanaan'],
-                ['field' => 'nama_klaster', 'label' => 'Maksimum Pengajuan Dana'],
-                ['field' => 'nama_klaster', 'label' => 'Kategori Klaster'],
-                ['field' => 'nama_klaster', 'label' => 'Anggota'],
-                ['field' => 'nama_klaster', 'label' => 'Status'],
-                ['field' => 'nama_klaster', 'label' => 'Proposal yang sudah mengajukan'],
-            ];
+            ['field' => 'nama_klaster', 'label' => 'Nama Klaster'],
+            ['field' => 'judul_penelitian', 'label' => 'Sumber Pendanaan'],
+            ['field' => 'nama_klaster', 'label' => 'Pengelola Pendanaan'],
+            ['field' => 'nama_klaster', 'label' => 'Jenis Pendanaan'],
+            ['field' => 'nama_klaster', 'label' => 'Maksimum Pengajuan Dana'],
+            ['field' => 'nama_klaster', 'label' => 'Kategori Klaster'],
+            ['field' => 'nama_klaster', 'label' => 'Anggota'],
+            ['field' => 'nama_klaster', 'label' => 'Status'],
+            ['field' => 'nama_klaster', 'label' => 'Proposal yang sudah mengajukan'],
+        ];
     }
 }

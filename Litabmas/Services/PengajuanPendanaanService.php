@@ -112,11 +112,11 @@ class PengajuanPendanaanService
                 AND (
                     ppa2.apakah_undangan_diterima is null or ppa2.apakah_undangan_diterima = true
                 )
-                AND (ppa2.apakah_ketua = true OR pp.status_agenda_kegiatan != '".PengajuanPendanaanStatus2::LEVEL1_DRAFT."')
+                AND (ppa2.apakah_ketua = true OR pp.status_agenda_kegiatan != '" . PengajuanPendanaanStatus2::LEVEL1_DRAFT . "')
                 ";
         } else {
             // ignore draft
-            $defaultFilter .= " AND pp.status_agenda_kegiatan != '".PengajuanPendanaanStatus2::LEVEL1_DRAFT."'";
+            $defaultFilter .= " AND pp.status_agenda_kegiatan != '" . PengajuanPendanaanStatus2::LEVEL1_DRAFT . "'";
         }
 
         if ($kodeJenisProposal) {
@@ -328,7 +328,9 @@ class PengajuanPendanaanService
         return (new KlasterPendanaanService())->apakahPendaftaranDitutup($idKlasterPendanaan);
     }
 
-    public function storeAndUpdateValidation($data) {}
+    public function storeAndUpdateValidation($data)
+    {
+    }
 
     /**
      * Buat data baru.
@@ -751,6 +753,63 @@ class PengajuanPendanaanService
     }
 
     /**
+     * Cek apakah user bisa mengajukan proposal pada klaster tertentu
+     * berdasarkan konfigurasi multi-submission per klaster
+     *
+     * @param int $idKlasterPendanaan
+     * @param int $idBiodata
+     * @param int|null $idPengajuanPendanaan ID proposal yang sedang diedit (jika edit)
+     * @return array ['can_submit' => bool, 'message' => string, 'current_count' => int, 'max_count' => int]
+     */
+    public function checkMultiSubmissionEligibility(int $idKlasterPendanaan, int $idBiodata, int $idPengajuanPendanaan = null): array
+    {
+        // Konfigurasi klaster
+        $klaster = KlasterPendanaan::find($idKlasterPendanaan);
+
+        if (!$klaster) {
+            return [
+                'can_submit' => false,
+                'message' => 'Klaster pendanaan tidak ditemukan',
+                'current_count' => 0,
+                'max_count' => 0
+            ];
+        }
+
+        // Hitung jumlah pengajuan user saat ini di klaster ini (exclude draft dan yang sedang diedit)
+        $currentCountQuery = PengajuanPendanaan::where('id_klaster_pendanaan', $idKlasterPendanaan)
+            ->whereHas('anggota', function ($query) use ($idBiodata) {
+                $query->where('id_biodata', $idBiodata)
+                    ->where('apakah_ketua', true);
+            })
+            ->where('status_agenda_kegiatan', '!=', PengajuanPendanaanStatus2::LEVEL1_DRAFT);
+
+        // Jika sedang edit, exclude ID proposal yang sedang diedit
+        if ($idPengajuanPendanaan) {
+            $currentCountQuery->where('id', '!=', $idPengajuanPendanaan);
+        }
+
+        $currentCount = $currentCountQuery->count();
+
+        // Cek batas maksimal pengajuan per klaster
+        if ($klaster->maksimal_ajuan_per_user && $currentCount >= $klaster->maksimal_ajuan_per_user) {
+            return [
+                'can_submit' => false,
+                'message' => "Anda sudah memiliki pengajuan di klaster ini. Klaster ini tidak mengizinkan pengajuan lebih dari {$klaster->maksimal_ajuan_per_user} proposal.",
+                // 'message' => "Anda sudah mencapai batas maksimal pengajuan untuk klaster ini ({$currentCount} dari {$klaster->maksimal_ajuan_per_user} proposal).",
+                'current_count' => $currentCount,
+                'max_count' => $klaster->maksimal_ajuan_per_user
+            ];
+        }
+
+        return [
+            'can_submit' => true,
+            'message' => 'Anda dapat mengajukan proposal di klaster ini',
+            'current_count' => $currentCount,
+            'max_count' => $klaster->maksimal_ajuan_per_user ?? null
+        ];
+    }
+
+    /**
      * Get daftar user yang sudah mengajukan pendanaan pada periode pendanaan tertentu.
      *
      * @param int $idPeriodePendanaan
@@ -1117,7 +1176,8 @@ class PengajuanPendanaanService
             }
 
             // jika waktu selesai sudah lewat, maka dianggap sudah selesai
-            if ($now->gt(($agenda->waktu_selesai ?? $agenda->waktu_mulai)->endOfDay())) {
+            $endCheck = $agenda->waktu_selesai ?? $agenda->waktu_mulai;
+            if ($endCheck && $now->gt($endCheck->endOfDay())) {
                 $agenda->completed = true;
             }
         }
@@ -1281,7 +1341,7 @@ class PengajuanPendanaanService
         $klaster = str_pad($pengajuanPendanaan->klasterPendanaan->id, 3, '0', STR_PAD_LEFT);
         $dataUrut = PengajuanPendanaan::where('kode_registrasi', 'ilike', "$tahun$jenisPendanaan$sumberPendanaan$klaster%")
             ->orderBy('kode_registrasi', 'desc')->first();
-        $nomorUrut = $dataUrut ? (int)substr($dataUrut->kode_registrasi, -3) + 1 : 1;
+        $nomorUrut = $dataUrut ? (int) substr($dataUrut->kode_registrasi, -3) + 1 : 1;
         $nomorUrut = str_pad($nomorUrut, 3, '0', STR_PAD_LEFT); // nomor urut 3 digit
 
         return "$tahun$jenisPendanaan$sumberPendanaan$klaster$nomorUrut";
@@ -1918,7 +1978,6 @@ class PengajuanPendanaanService
         if ($status === PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI && $klasterPendanaan->kategori_klaster === KlasterPendanaan::KATEGORI_KELOMPOK) {
             $anggotaAccepted = PengajuanPendanaanAnggota::where('id_pengajuan_pendanaan', $idProposalPendanaan)
                 ->where('apakah_ketua', false)
-                ->where('jenis_anggota', '<>', PengajuanPendanaanAnggota::JENIS_MAHASISWA)
                 ->where('apakah_undangan_diterima', true)
                 ->count();
 
@@ -2178,11 +2237,13 @@ class PengajuanPendanaanService
                     continue;
                 }
 
-                if (in_array($timeline->kode_agenda, [
-                    AgendaKegiatan::STEP_SELEKSI_ADMINISTRASI,
-                    AgendaKegiatan::STEP_PENENTUAN_NOMINASI,
-                    AgendaKegiatan::STEP_PENENTUAN_PENDANAAN
-                ])) {
+                if (
+                    in_array($timeline->kode_agenda, [
+                        AgendaKegiatan::STEP_SELEKSI_ADMINISTRASI,
+                        AgendaKegiatan::STEP_PENENTUAN_NOMINASI,
+                        AgendaKegiatan::STEP_PENENTUAN_PENDANAAN
+                    ])
+                ) {
                     $timelineActive = $timeline;
                     $isBypassDisabled = true;
                     break;
@@ -2230,7 +2291,7 @@ class PengajuanPendanaanService
                 $txtKetua = $data->nama_user;
                 unset($mergePeneliti[$index]);
             } else {
-                $txtAnggota .=  ++$indexAnggpta . '. ' . $data->nama_user . '<br/>';
+                $txtAnggota .= ++$indexAnggpta . '. ' . $data->nama_user . '<br/>';
             }
         }
         $txtAnggota .= '</div>';
@@ -2274,7 +2335,8 @@ class PengajuanPendanaanService
             ->get();
     }
 
-    public function getMappingLaporanProgresAntara($id) {
+    public function getMappingLaporanProgresAntara($id)
+    {
         $dataLaporanAntara[PengajuanPendanaanLaporanProgres::JENIS_LAP_PROGRES] = PengajuanPendanaanLaporanProgres::where('id_pengajuan_pendanaan', $id)
             ->where('jenis_laporan_progres', PengajuanPendanaanLaporanProgres::JENIS_LAP_PROGRES)
             ->first();

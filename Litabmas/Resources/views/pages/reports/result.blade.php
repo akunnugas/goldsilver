@@ -81,7 +81,7 @@
                                         } else {
                                             $v = $value->{$column['field']} ?? null;
                                         }
-                                        echo '<td>' . $v ?? '' . '</td>';
+                                        echo '<td>' . (is_array($v) ? implode(', ', $v) : ($v ?? '')) . '</td>';
                                     }
                                 } ?>
                             </tr>

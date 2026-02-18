@@ -4,14 +4,18 @@ namespace Modules\Litabmas\Http\Controllers\Report;
 
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Core\Helpers\SiakadV1;
 use Modules\Core\Helpers\WebRequest;
+use Modules\Core\Models\UnitKerja;
 use Modules\Litabmas\Enums\StatusAgendaKegiatanEnum;
 use Modules\Litabmas\Models\PengajuanPendanaan;
 use Modules\Litabmas\Models\PengajuanPendanaanStatus2;
 use Modules\Litabmas\Models\PeriodePendanaan;
+
 class PengajuanProposal extends Controller
 {
-    public function listColumn() {
+    public function listColumn()
+    {
         $data = [];
 
         $data['id_periode_pendanaan'] = ['required' => true, 'label' => 'Periode', 'type' => 'select', 'options' => PeriodePendanaan::class];
@@ -29,6 +33,12 @@ class PengajuanProposal extends Controller
         $title = 'Laporan Pengajuan Proposal';
         $isUsingKop = $request->has('is_kop') && $request->is_kop;
 
+        $dataUniv = UnitKerja::where('jenis_unit', UnitKerja::UNIVERSITY)->first();
+
+        $v1Siakad = new SiakadV1;
+        $dataUnivV1 = $v1Siakad->send('select email,alamat,telepon from ref.ms_unit where idunit = ?', [$dataUniv->ref_key_siakad])[1][0] ?? [];
+        $dataUnivV1['nama'] = $dataUniv->nama_unit;
+
         $status_agenda = $request->status_agenda ?? '';
         $status_seleksi = $request->status_seleksi ?? '';
         $kolom_status = '';
@@ -38,7 +48,7 @@ class PengajuanProposal extends Controller
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI;
                 } else if ($status_seleksi === StatusAgendaKegiatanEnum::TIDAK_LOLOS) {
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL5_TIDAK_LOLOS_ADMINISTRASI;
-                } else if ($status_seleksi === StatusAgendaKegiatanEnum::PROSES){
+                } else if ($status_seleksi === StatusAgendaKegiatanEnum::PROSES) {
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL5_PROSES_SELEKSI_ADMINISTRASI;
                 }
                 break;
@@ -47,7 +57,7 @@ class PengajuanProposal extends Controller
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL8_LOLOS_NOMINASI;
                 } else if ($status_seleksi === StatusAgendaKegiatanEnum::TIDAK_LOLOS) {
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL8_TIDAK_LOLOS_NOMINASI;
-                } else if ($status_seleksi === StatusAgendaKegiatanEnum::PROSES){
+                } else if ($status_seleksi === StatusAgendaKegiatanEnum::PROSES) {
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL8_NOMINASI_BELUM_DITINJAU;
                 }
                 break;
@@ -56,7 +66,7 @@ class PengajuanProposal extends Controller
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL10_LOLOS_PENDANAAN;
                 } else if ($status_seleksi === StatusAgendaKegiatanEnum::TIDAK_LOLOS) {
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL10_TIDAK_LOLOS_PENDANAAN;
-                } else if ($status_seleksi === StatusAgendaKegiatanEnum::PROSES){
+                } else if ($status_seleksi === StatusAgendaKegiatanEnum::PROSES) {
                     $kolom_status = PengajuanPendanaanStatus2::LEVEL10_BELUM_PENENTUAN_PENDANAAN;
                 }
                 break;
@@ -76,7 +86,7 @@ class PengajuanProposal extends Controller
 
         $data = PengajuanPendanaan::join('litabmas.sumber_pendanaan', 'litabmas.sumber_pendanaan.id', '=', 'litabmas.pengajuan_pendanaan.id_sumber_pendanaan')
             ->join('litabmas.klaster_pendanaan', 'litabmas.klaster_pendanaan.id', '=', 'litabmas.pengajuan_pendanaan.id_klaster_pendanaan')
-            ->join('litabmas.pengajuan_pendanaan_anggota', function($join) {
+            ->join('litabmas.pengajuan_pendanaan_anggota', function ($join) {
                 $join->on('litabmas.pengajuan_pendanaan_anggota.id_pengajuan_pendanaan', '=', 'litabmas.pengajuan_pendanaan.id')
                     ->where('litabmas.pengajuan_pendanaan_anggota.apakah_ketua', true);
             })
@@ -153,7 +163,6 @@ class PengajuanProposal extends Controller
             $header['Tidak Lolos ' . ucfirst($status_agenda)] = $n_tidak_lolos;
         }
 
-        return view('litabmas::pages.reports.result', compact('title', 'header', 'columns', 'data', 'isUsingKop'));
+        return view('litabmas::pages.reports.result', compact('title', 'header', 'columns', 'data', 'isUsingKop', 'dataUnivV1'));
     }
 }
-

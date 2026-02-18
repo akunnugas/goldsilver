@@ -13,6 +13,8 @@ return [
     'persyaratan_administratif_ketua' => 'Persyaratan Administratif Ketua',
     'apakah_butuh_approve_semua_anggota' => 'Untuk mengajukan proposal apakah perlu persetujuan semua anggota?',
     'kode_jenis_pendanaan' => 'Jenis Pendanaan',
+    'maksimal_ajuan_per_user' => 'Maksimal Ajuan per User',
+    'apakah_bisa_multi_ajuan' => 'Apakah Bisa Multi Ajuan',
 
     // relation
     'pengajuanPendanaan' => 'Pengajuan Pendanaan',

@@ -286,7 +286,9 @@ class KlasterPendanaanService
             'kategori_klaster',
             'apakah_butuh_approve_semua_anggota',
             'apakah_sudah_publikasi',
-            'id_dokumen_template_rab'
+            'id_dokumen_template_rab',
+            'apakah_bisa_multi_ajuan',
+            'maksimal_ajuan_per_user'
         ]);
 
         $dataBidangIlmuDanTema = Arr::only($data, ['_bidang_ilmu_dan_tema_kegiatan']);
@@ -354,7 +356,9 @@ class KlasterPendanaanService
             'kategori_klaster',
             'apakah_butuh_approve_semua_anggota',
             'apakah_sudah_publikasi',
-            'id_dokumen_template_rab'
+            'id_dokumen_template_rab',
+            'apakah_bisa_multi_ajuan',
+            'maksimal_ajuan_per_user'
         ]);
 
         $dataBidangIlmuDanTema = Arr::only($data, ['_bidang_ilmu_dan_tema_kegiatan']);
@@ -369,6 +373,10 @@ class KlasterPendanaanService
 
         try {
             $klasterPendanaan = $this->saveCluster($dataCluster, $id);
+
+            if (HelpersError::isError($klasterPendanaan)) {
+                return new Error(message: $klasterPendanaan->message);
+            }
 
             // update or create klaster pendanaan bidang ilmu dan tema kegiatan
             $this->saveKlasterBidangIlmuDanTema($klasterPendanaan, $dataBidangIlmuDanTema);
@@ -510,7 +518,7 @@ class KlasterPendanaanService
     {
         $sql = "select count(0) as total_pendanaan from litabmas.pengajuan_pendanaan pp
                 join litabmas.klaster_pendanaan kp on kp.id  = pp.id_klaster_pendanaan
-                where pp.waktu_dihapus is null and kp.id = ? and pp.status_agenda_kegiatan <> '".PengajuanPendanaanStatus2::LEVEL1_DRAFT."'";
+                where pp.waktu_dihapus is null and kp.id = ? and pp.status_agenda_kegiatan <> '" . PengajuanPendanaanStatus2::LEVEL1_DRAFT . "'";
 
         // ubah result menjadi collection
         return collect(DB::select($sql, [$id]))->first();
@@ -663,6 +671,11 @@ class KlasterPendanaanService
             $data['minimal_anggota'] = null;
             $data['maksimal_anggota'] = null;
             $data['apakah_butuh_approve_semua_anggota'] = false;
+        }
+
+        // jika tidak bisa multi ajuan, maka maksimal ajuan per user adalah 1
+        if (isset($data['apakah_bisa_multi_ajuan']) && $data['apakah_bisa_multi_ajuan'] == false) {
+            $data['maksimal_ajuan_per_user'] = 1;
         }
 
         // set mata_uang berdasarkan sumber pendanannya

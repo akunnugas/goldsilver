@@ -115,6 +115,7 @@ class AspekPenilaianKomposisiProposalService
     public function store(array $data): AspekPenilaianKomposisiProposal|Error
     {
         try {
+            $data['nama_komposisi_proposal'] = htmlspecialchars_decode($data['nama_komposisi_proposal']);
             // validasi bobot_komposisi_proposal total tidak boleh lebih dari 100 jika satu periode dan jenis pendanaan
             $totalBobot = $this->model->where('id_periode_pendanaan', $data['id_periode_pendanaan'])
                 ->where('kode_jenis_pendanaan', $data['kode_jenis_pendanaan'])
@@ -152,7 +153,10 @@ class AspekPenilaianKomposisiProposalService
      */
     public function update(array $data, int $id): AspekPenilaianKomposisiProposal|Error
     {
+
+
         try {
+            $data['nama_komposisi_proposal'] = htmlspecialchars_decode($data['nama_komposisi_proposal']);
             // validasi bobot_komposisi_proposal total tidak boleh lebih dari 100 jika satu periode dan jenis pendanaan
             $totalBobot = $this->model->where('id_periode_pendanaan', $data['id_periode_pendanaan'])
                 ->where('kode_jenis_pendanaan', $data['kode_jenis_pendanaan'])
