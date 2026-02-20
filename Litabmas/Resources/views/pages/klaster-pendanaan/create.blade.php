@@ -4,7 +4,6 @@
         .card .card__body {
             padding-top: 0 !important;
         }
-
         .card__body .box-table__content {
             padding: 0 !important;
             border-top: none !important;

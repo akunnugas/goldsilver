@@ -31,30 +31,50 @@
     @include('litabmas::livewire.penilaian-reviewer.partials.section_jadwal')
 
     <div class="card card_details-custom">
-        <div style="display: flex; justify-content: space-between;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
             <div>
                 <h3>Berikan Penilaian Laporan Antara</h3>
                 <p style="color: #697586; margin-top: 5px;">Silakan berikan penilaian berdasarkan dokumen & hasil presentasi </p>
             </div>
-            @if ($isCanLaporanAntara)
-                @if (!$isEdit)
+            <div style="display: flex; gap: 10px;">
+                @php
+                    $idDokumenProposal = $currentData['id_dokumen_proposal'] ?? null;
+                    $urlDokumenProposal = null;
+                    if ($idDokumenProposal) {
+                        $dokumenProposal = Modules\DMS\Models\Dokumen::find($idDokumenProposal);
+                        if ($dokumenProposal) {
+                            $urlDokumenProposal = $dokumenProposal->lastVersionTemporaryUrl();
+                        }
+                    }
+                @endphp
+                @if ($urlDokumenProposal)
                     <div>
-                        <a href="javascript::void(0)" wire:click="progreport_editPenilaianAntara"
-                            class="btn btn_primary btn_xs" style="">
-                            <span class="icon icon-pencil"></span>
-                            <span class="btn__text">Beri Penilaian</span></a>
-                    </div>
-                @else
-                    <div style="display: flex; gap: 8px;">
-                        <a href="javascript::void(0)" wire:click="progreport_cancelPenilaianAntara"
-                            class="btn btn_outline btn_xs" style="">
-                            <span class="btn__text">Batal</span></a>
-                        <a href="javascript::void(0)" wire:click="progreport_savePenilaianAntara"
-                            class="btn btn_primary btn_xs" style="">
-                            <span class="btn__text">Simpan</span></a>
+                        <a href="{{ $urlDokumenProposal }}" target="_blank" class="btn btn_primary btn_xs">
+                            <span class="icon icon-arrow-down-tray"></span>
+                            <span class="btn__text">Unduh Proposal</span>
+                        </a>
                     </div>
                 @endif
-            @endif
+                @if ($isCanLaporanAntara)
+                    @if (!$isEdit)
+                        <div>
+                            <a href="javascript::void(0)" wire:click="progreport_editPenilaianAntara"
+                                class="btn btn_primary btn_xs" style="">
+                                <span class="icon icon-pencil"></span>
+                                <span class="btn__text">Beri Penilaian</span></a>
+                        </div>
+                    @else
+                        <div style="display: flex; gap: 8px;">
+                            <a href="javascript::void(0)" wire:click="progreport_cancelPenilaianAntara"
+                                class="btn btn_outline btn_xs" style="">
+                                <span class="btn__text">Batal</span></a>
+                            <a href="javascript::void(0)" wire:click="progreport_savePenilaianAntara"
+                                class="btn btn_primary btn_xs" style="">
+                                <span class="btn__text">Simpan</span></a>
+                        </div>
+                    @endif
+                @endif
+            </div>
         </div>
         <hr>
 

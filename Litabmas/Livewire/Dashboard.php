@@ -64,7 +64,7 @@ class Dashboard extends MainComponent
     {
         $this->loadService();
 
-        $this->isDosen = in_array(auth()->user()?->kode_role, [Role::ROLE_DOSEN, Role::ROLE_DOSEN_EKSTERNAL]);
+        $this->isDosen = in_array(auth()->user()?->kode_role, [Role::ROLE_DOSEN]);
         $this->isPimpinan = in_array(auth()->user()?->kode_role, [
             Role::ROLE_LITABMAS_ADMIN_LPPM, 
             Role::ROLE_LITABMAS_KETUA_LPPM, 

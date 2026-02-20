@@ -35,25 +35,48 @@
                 <p style="color: #697586; margin-top: 5px;">Silakan berikan feedback berupa komentar untuk proposal
                     dibawah ini</p>
             </div>
-            @if ($isCanFeedback)
-                @if (!$isEdit)
+            
+            <div style="display: flex; gap: 10px;">
+                @php
+                    $idDokumenProposal = $currentData['id_dokumen_proposal'] ?? null;
+                    $urlDokumenProposal = null;
+                    if ($idDokumenProposal) {
+                        $dokumenProposal = Modules\DMS\Models\Dokumen::find($idDokumenProposal);
+                        if ($dokumenProposal) {
+                            $urlDokumenProposal = $dokumenProposal->lastVersionTemporaryUrl();
+                        }
+                    }
+                @endphp
+
+                @if ($urlDokumenProposal)
                     <div>
-                        <a href="javascript::void(0)" wire:click="overview_editFeedback" class="btn btn_primary btn_xs"
-                            style="">
-                            <span class="icon icon-pencil"></span>
-                            <span class="btn__text">Berikan Feedback</span></a>
-                    </div>
-                @else
-                    <div style="display: flex; gap: 8px;">
-                        <a href="javascript::void(0)" wire:click="overview_cancelFeedback"
-                            class="btn btn_outline btn_xs" style="">
-                            <span class="btn__text">Batal</span></a>
-                        <a href="javascript::void(0)" wire:click="overview_saveFeedback" class="btn btn_primary btn_xs"
-                            style="">
-                            <span class="btn__text">Simpan</span></a>
+                        <a href="{{ $urlDokumenProposal }}" target="_blank" class="btn btn_primary btn_xs">
+                            <span class="icon icon-arrow-down-tray"></span>
+                            <span class="btn__text">Unduh Proposal</span>
+                        </a>
                     </div>
                 @endif
-            @endif
+
+                @if ($isCanFeedback)
+                    @if (!$isEdit)
+                        <div>
+                            <a href="javascript::void(0)" wire:click="overview_editFeedback" class="btn btn_primary btn_xs"
+                                style="">
+                                <span class="icon icon-pencil"></span>
+                                <span class="btn__text">Berikan Feedback</span></a>
+                        </div>
+                    @else
+                        <div style="display: flex; gap: 8px;">
+                            <a href="javascript::void(0)" wire:click="overview_cancelFeedback"
+                                class="btn btn_outline btn_xs" style="">
+                                <span class="btn__text">Batal</span></a>
+                            <a href="javascript::void(0)" wire:click="overview_saveFeedback" class="btn btn_primary btn_xs"
+                                style="">
+                                <span class="btn__text">Simpan</span></a>
+                        </div>
+                    @endif
+                @endif
+            </div>
         </div>
         <hr>
 

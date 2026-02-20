@@ -128,6 +128,78 @@ class DosenEksternalManagementService
     }
 
     /**
+     * Proses pemberian Role, Sync Siakad, dan Email Invitation.
+     * Digunakan saat Approve atau saat Admin membuat user baru.
+     */
+    private function provisionAccount(DosenEksternal $dosenEksternal, User $user)
+    {
+        // Cek apakah akun sudah terdaftar di siakadv1
+        $userSiakadV1 = (new UserService())->findByEmail($user->email_user);
+        if ($userSiakadV1) {
+            throw new Exception('Akun dengan email ' . $user->email_user . ' sudah terdaftar di Administrasi Aplikasi.');
+        }
+
+        // Ambil ID Unit Kerja Universitas
+        $unitUniv = UnitKerja::where('jenis_unit', UnitKerja::UNIVERSITY)->first();
+        if (!$unitUniv) {
+            throw new Exception('Data Unit Kerja Universitas tidak ditemukan.');
+        }
+        $idUnitKerjaUniv = $unitUniv->id;
+
+        $unitCache = UnitKerjaCache::find($idUnitKerjaUniv);
+        if (!$unitCache) {
+            throw new Exception('Data Cache Unit Kerja Universitas belum disetting.');
+        }
+        // Support array/object
+        $refKeyUnitKerjaUniv = $unitCache['ref_key_siakad'] ?? $unitCache->ref_key_siakad;
+
+        // Set Role Dosen Eksternal
+        // Jika user internal (Admin LPPM) yg approve, role ditempel ke Unit Kerja Univ
+        $idUnitApproval = auth()->user()->id_unit;
+        if (auth()->user()->is_internal) {
+            $idUnitApproval = $idUnitKerjaUniv;
+        }
+        $this->setRoleDosenEksternal($user, $idUnitApproval);
+
+        // Create user di table siakad v1
+        $recUser = [
+            'username' => $dosenEksternal->nip,
+            'userdesc' => $user->nama_user,
+            'isactive' => '1',
+            'expired' => null,
+            'email' => $user->email_user,
+            'generatesandi' => '1'
+        ];
+        (new UserService())->store(data: $recUser);
+
+        // Create user role di siakad v1
+        // Ambil user yang baru dibuat untuk mendapatkan userid
+        $userSiakadV1 = (new UserService())->findByEmail($user->email_user);
+        if ($userSiakadV1) {
+            $recUserRole = [
+                'idrole' => 'doeks',
+                'idsatker' => $refKeyUnitKerjaUniv,
+                'userid' => $userSiakadV1->userid
+            ];
+            (new UserRoleService())->store(data: $recUserRole);
+        }
+
+        // Kirim Email Invitation SSO
+        try {
+            $sudahTerdaftarDiSso = UserSso::findUserByEmail($user->email_user);
+            if (empty($sudahTerdaftarDiSso)) {
+                // Redirect ke SIAKAD langsung
+                $siakadUrl = config('app.url');
+                (new SsoService())->sendEmailInvitationSso($user, false, $siakadUrl);
+            }
+        } catch (Exception $e) {
+            // Log error email tapi jangan throw exception agar transaksi DB (approve/create user) tetap commit
+            // Log::error("Gagal mengirim email undangan SSO: " . $e->getMessage());
+            // Optional: return warning message to controller if needed, but for now allow bypass
+        }
+    }
+
+    /**
      * Usulkan/buat dosen eksternal baru.
      *
      * @param array $data
@@ -137,47 +209,57 @@ class DosenEksternalManagementService
     {
         DB::beginTransaction();
 
-        // validasi jika sudah ada user sebelumnya berdasarkan email
+        // Validasi jika sudah ada user sebelumnya berdasarkan email/NIP
         $result = $this->checkUniqueDosenEksternal($data['email_user'], $data['nip']);
         if (Error::isError($result)) {
             return $result;
         }
 
         try {
-            // get user id
+            // Buat atau Ambil User
             $user = User::firstOrCreate(['email_user' => $data['email_user']], [
                 'nama_user' => $data['nama_user'],
                 'email_user' => $data['email_user']
             ]);
 
-            // get biodata
+            // Buat atau Ambil Biodata
             $biodata = Biodata::firstOrCreate(['id_user' => $user->id], [
                 'nama' => $data['nama_user'],
                 'email' => $data['email_user'],
             ]);
 
-            // cek pengusul
+            // Cek Pengusul
             $userRole = auth()->user()->kode_role;
             $roleDosen = [Role::ROLE_DOSEN_EKSTERNAL, Role::ROLE_DOSEN];
             $isAdmin = !in_array($userRole, $roleDosen);
-            $idPengusul = $isAdmin ? // jika bukan peneliti ambil dari id_biodata_pengusul
-                (!empty($data['id_biodata_pengusul']) ? Biodata::findOrFail($data['id_biodata_pengusul'])->id : null)
-                : auth()->user()?->biodata?->id; // jika peneliti maka ambil dari yg sedang login
 
-            // create dosen eksternal
+            $idPengusul = $isAdmin ?
+                (!empty($data['id_biodata_pengusul']) ? Biodata::findOrFail($data['id_biodata_pengusul'])->id : null)
+                : auth()->user()?->biodata?->id;
+
+            // Siapkan Data Dosen Eksternal
             $record = [];
             $record['id_biodata'] = $biodata->id;
             $record['nip'] = $data['nip'];
             $record['id_biodata_pengusul'] = $idPengusul;
+            // Jika admin yang buat, status langsung berhasil. Jika dosen, menunggu persetujuan.
             $record['status_usulan'] = $isAdmin ? DosenEksternal::STATUS_BERHASIL_DIBUAT : DosenEksternal::STATUS_MENUNGGU_PERSETUJUAN;
 
             if (!empty($data['id_perguruan_tinggi_luar'])) {
                 $record['id_perguruan_tinggi_luar'] = PerguruanTinggi::find($data['id_perguruan_tinggi_luar'])->id;
             }
 
+            // Simpan ke Database
             $dosenEksternal = $this->model->create($record);
+
+            // Jika admin, jalankan provisi akun (Role, Sync, Email) sekarang
+            if ($isAdmin) {
+                $this->provisionAccount($dosenEksternal, $user);
+            }
+
         } catch (Exception $e) {
-            return new Error(message: $message ?? null, exception: $e);
+            DB::rollBack();
+            return new Error(message: $e->getMessage(), exception: $e);
         }
 
         DB::commit();
@@ -264,61 +346,21 @@ class DosenEksternalManagementService
         DB::beginTransaction();
 
         try {
-            // update status usulan
+            // Update status usulan
             $dosenEksternal = $this->model->findOrFail($id);
             $dosenEksternal->update([
                 'status_usulan' => DosenEksternal::STATUS_BERHASIL_DIBUAT,
             ]);
 
-            $biodata = Biodata::select('id_user')->findOrFail($dosenEksternal->id_biodata);
+            $biodata = Biodata::findOrFail($dosenEksternal->id_biodata);
+            $user = User::findOrFail($biodata->id_user);
 
-            // get ref_key_unit_kerja univ
-            $idUnitKerjaUniv = array_key_first(UnitKerja::optionByType([UnitKerja::UNIVERSITY]));
-            $refKeyUnitKerjaUniv = UnitKerjaCache::find($idUnitKerjaUniv)['ref_key_siakad'];
+            // Panggil method provisioning yang sudah dipisah
+            $this->provisionAccount($dosenEksternal, $user);
 
-            // set role dosen eksternal
-            $user = User::select('id', 'nama_user', 'email_user')->findOrFail($biodata->id_user);
-            $idUnitApproval = auth()->user()->id_unit;
-            if (auth()->user()->is_internal) {
-                $idUnitApproval = $idUnitKerjaUniv;
-            }
-            $this->setRoleDosenEksternal($user, $idUnitApproval);
-
-            // create user di table siakad v1
-            $recUser = [];
-            $recUser['username'] = $dosenEksternal['nip'];
-            $recUser['userdesc'] = $user->nama_user;
-            $recUser['isactive'] = '1';
-            $recUser['expired'] = null;
-            $recUser['email'] = $user->email_user;
-            $recUser['generatesandi'] = '1';
-
-            // jika user by email atau username sudah ada tidak masalah, tinggal create user role aja dibawah
-            (new UserService())->store(data: $recUser);
-
-            // get user siakad v1
-            $userSiakadV1 = (new UserService())->findByEmail($user->email_user);
-            if (empty($userSiakadV1)) {
-                return new Error('User Siakad tidak ditemukan.');
-            }
-
-            // create user role
-            $recUserRole = [];
-            $recUserRole['idrole'] = 'doeks'; // ada di Role.php
-            $recUserRole['idsatker'] = $refKeyUnitKerjaUniv;
-            $recUserRole['userid'] = $userSiakadV1->userid;
-
-            // jika user role sudah ada nggk masalah, nggk usah di return error
-            (new UserRoleService())->store(data: $recUserRole);
-
-            // send invitation kalo belum terdaftar di sistem sso
-            $sudahTerdaftarDiSso = UserSso::findUserByEmail($user->email_user);
-            if (empty($sudahTerdaftarDiSso)) {
-                (new SsoService())->sendEmailInvitationSso($user);
-            }
         } catch (Exception $e) {
             DB::rollBack();
-            return new Error(message: $message ?? null, exception: $e);
+            return new Error(message: $e->getMessage(), exception: $e);
         }
 
         DB::commit();

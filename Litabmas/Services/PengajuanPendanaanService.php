@@ -102,13 +102,19 @@ class PengajuanPendanaanService
 
         $idBiodata = auth()->user()?->biodata?->id;
         $roleUser = auth()->user()->kode_role;
+        
+        $id_user = Auth()->user()->id;
+
+        //mengatasi bug id_user double
+        $idBiodata = Biodata::where('id_user', $id_user)->pluck('id')->toArray();
+        $idBiodataIn = implode(',', $idBiodata);
 
         $bindings = [];
         if ($roleUser === Role::ROLE_DOSEN || $roleUser === Role::ROLE_DOSEN_EKSTERNAL) {
             // dia ketua atau bagian dari anggota
             $sql .= "join litabmas.pengajuan_pendanaan_anggota ppa2 on ppa2.id_pengajuan_pendanaan = pp.id
                 AND ppa2.waktu_dihapus is null
-                AND ppa2.id_biodata = $idBiodata
+                AND ppa2.id_biodata IN ($idBiodataIn)
                 AND (
                     ppa2.apakah_undangan_diterima is null or ppa2.apakah_undangan_diterima = true
                 )
@@ -750,63 +756,6 @@ class PengajuanPendanaanService
         DB::commit();
 
         return null;
-    }
-
-    /**
-     * Cek apakah user bisa mengajukan proposal pada klaster tertentu
-     * berdasarkan konfigurasi multi-submission per klaster
-     *
-     * @param int $idKlasterPendanaan
-     * @param int $idBiodata
-     * @param int|null $idPengajuanPendanaan ID proposal yang sedang diedit (jika edit)
-     * @return array ['can_submit' => bool, 'message' => string, 'current_count' => int, 'max_count' => int]
-     */
-    public function checkMultiSubmissionEligibility(int $idKlasterPendanaan, int $idBiodata, int $idPengajuanPendanaan = null): array
-    {
-        // Konfigurasi klaster
-        $klaster = KlasterPendanaan::find($idKlasterPendanaan);
-
-        if (!$klaster) {
-            return [
-                'can_submit' => false,
-                'message' => 'Klaster pendanaan tidak ditemukan',
-                'current_count' => 0,
-                'max_count' => 0
-            ];
-        }
-
-        // Hitung jumlah pengajuan user saat ini di klaster ini (exclude draft dan yang sedang diedit)
-        $currentCountQuery = PengajuanPendanaan::where('id_klaster_pendanaan', $idKlasterPendanaan)
-            ->whereHas('anggota', function ($query) use ($idBiodata) {
-                $query->where('id_biodata', $idBiodata)
-                    ->where('apakah_ketua', true);
-            })
-            ->where('status_agenda_kegiatan', '!=', PengajuanPendanaanStatus2::LEVEL1_DRAFT);
-
-        // Jika sedang edit, exclude ID proposal yang sedang diedit
-        if ($idPengajuanPendanaan) {
-            $currentCountQuery->where('id', '!=', $idPengajuanPendanaan);
-        }
-
-        $currentCount = $currentCountQuery->count();
-
-        // Cek batas maksimal pengajuan per klaster
-        if ($klaster->maksimal_ajuan_per_user && $currentCount >= $klaster->maksimal_ajuan_per_user) {
-            return [
-                'can_submit' => false,
-                'message' => "Anda sudah memiliki pengajuan di klaster ini. Klaster ini tidak mengizinkan pengajuan lebih dari {$klaster->maksimal_ajuan_per_user} proposal.",
-                // 'message' => "Anda sudah mencapai batas maksimal pengajuan untuk klaster ini ({$currentCount} dari {$klaster->maksimal_ajuan_per_user} proposal).",
-                'current_count' => $currentCount,
-                'max_count' => $klaster->maksimal_ajuan_per_user
-            ];
-        }
-
-        return [
-            'can_submit' => true,
-            'message' => 'Anda dapat mengajukan proposal di klaster ini',
-            'current_count' => $currentCount,
-            'max_count' => $klaster->maksimal_ajuan_per_user ?? null
-        ];
     }
 
     /**
@@ -1975,7 +1924,12 @@ class PengajuanPendanaanService
         $sumberPendanaan = SumberPendanaan::where('id', $proposalPendanaan->id_sumber_pendanaan)->first();
 
         // pengecekan anggota klaster
-        if ($status === PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI && $klasterPendanaan->kategori_klaster === KlasterPendanaan::KATEGORI_KELOMPOK) {
+        // UPDATE: Tambahkan pengecekan apakah klaster butuh approval semua anggota
+        if (
+            $status === PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI &&
+            $klasterPendanaan->kategori_klaster === KlasterPendanaan::KATEGORI_KELOMPOK &&
+            $klasterPendanaan->apakah_butuh_approve_semua_anggota // <-- Tambahan kondisi ini
+        ) {
             $anggotaAccepted = PengajuanPendanaanAnggota::where('id_pengajuan_pendanaan', $idProposalPendanaan)
                 ->where('apakah_ketua', false)
                 ->where('apakah_undangan_diterima', true)
@@ -2152,12 +2106,17 @@ class PengajuanPendanaanService
 
     public function getKeanggotaanProposal(int $idProposalPendanaan, int $idBiodata)
     {
+
+        $id_user = Auth()->user()->id;
+
+        //mengatasi bug id_user double
+        $idBiodata = Biodata::where('id_user', $id_user)->pluck('id')->toArray();
+
         $anggota = PengajuanPendanaanAnggota::where('id_pengajuan_pendanaan', $idProposalPendanaan)
-            ->where('id_biodata', $idBiodata)
+            ->whereIn('id_biodata', $idBiodata)
             ->join('core.biodata as b', 'b.id', '=', 'litabmas.pengajuan_pendanaan_anggota.id_biodata')
             ->select('b.id as id_biodata', 'b.nama as nama_user', 'litabmas.pengajuan_pendanaan_anggota.*')
             ->first();
-
         if (!$anggota) {
             return null;
         }
@@ -2311,6 +2270,7 @@ class PengajuanPendanaanService
             ->whereIn('status', [
                 PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI,
                 PengajuanPendanaanStatus2::LEVEL5_TIDAK_LOLOS_ADMINISTRASI,
+                PengajuanPendanaanStatus2::LEVEL7_PENINJAUAN_PROPOSAL,
                 PengajuanPendanaanStatus2::LEVEL8_LOLOS_NOMINASI,
                 PengajuanPendanaanStatus2::LEVEL8_TIDAK_LOLOS_NOMINASI,
                 PengajuanPendanaanStatus2::LEVEL10_LOLOS_PENDANAAN,

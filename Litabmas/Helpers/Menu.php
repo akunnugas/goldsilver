@@ -18,9 +18,13 @@ class Menu
         // cek scope user
         $userRole = auth()->user()?->kode_role;
 
-        $isDosen = in_array($userRole, [Role::ROLE_DOSEN, Role::ROLE_DOSEN_EKSTERNAL]);
+        $isDosen = in_array($userRole, [Role::ROLE_DOSEN]);
+        $isDosenEksternal = in_array($userRole, [Role::ROLE_DOSEN_EKSTERNAL]);
+
         if ($isDosen) {
             return self::navbarDosen();
+        } else if ($isDosenEksternal) {
+            return self::navbarDosenEksternal();
         } else {
             return self::navbarAdmin();
         }
@@ -29,22 +33,45 @@ class Menu
     /**
      * Navbar atas untuk dosen.
      */
-
     public static function navbarDosen()
     {
         return [
             ['label' => 'Beranda', 'path' => '/'],
-            ['label' => 'Penelitian & Pengabdian', 'items' => [
-                ['label' => 'Riwayat Penelitian', 'path' => 'pengajuan-pendanaan'],
-                ['label' => 'Riwayat Pengabdian', 'path' => 'pengajuan-pengabdian'],
-                ['label' => 'Pengajuan Akun Peneliti Eksternal', 'path' => 'usulan-dosen-eksternal'],
-            ]],
+            [
+                'label' => 'Penelitian & Pengabdian',
+                'items' => [
+                    ['label' => 'Riwayat Penelitian', 'path' => 'pengajuan-pendanaan'],
+                    ['label' => 'Riwayat Pengabdian', 'path' => 'pengajuan-pengabdian'],
+                    ['label' => 'Pengajuan Akun Peneliti Eksternal', 'path' => 'usulan-dosen-eksternal'],
+                ]
+            ],
             ['label' => 'Penilaian PPM', 'path' => 'penilaian-reviewer'],
             ['label' => 'Bimbingan PPM', 'path' => 'bimbingan'],
-            ['label' => 'Pengumuman', 'items' => [
-                ['label' => 'Pengumuman', 'path' => 'pengumuman-pendanaan'],
-                ['label' => 'Klaster Pendanaan', 'path' => 'pengumuman-klaster'],
-            ]],
+            [
+                'label' => 'Pengumuman',
+                'items' => [
+                    ['label' => 'Pengumuman', 'path' => 'pengumuman-pendanaan'],
+                    ['label' => 'Klaster Pendanaan', 'path' => 'pengumuman-klaster'],
+                ]
+            ],
+        ];
+    }
+
+    /**
+     * Navbar atas untuk dosen eksternal.
+     */
+    public static function navbarDosenEksternal()
+    {
+        return [
+            ['label' => 'Beranda', 'path' => '/'],
+            [
+                'label' => 'Penelitian & Pengabdian',
+                'items' => [
+                    ['label' => 'Riwayat Penelitian', 'path' => 'pengajuan-pendanaan'],
+                    ['label' => 'Riwayat Pengabdian', 'path' => 'pengajuan-pengabdian'],
+                ]
+            ],
+            ['label' => 'Penilaian PPM', 'path' => 'penilaian-reviewer'],
         ];
     }
 
@@ -55,29 +82,41 @@ class Menu
     {
         return [
             ['label' => 'Beranda', 'path' => '/'],
-            ['label' => 'Penelitian & Pengabdian', 'items' => [
-                ['label' => 'Riwayat Penelitian', 'path' => 'pengajuan-pendanaan'],
-                ['label' => 'Riwayat Pengabdian', 'path' => 'pengajuan-pengabdian'],
-                ['label' => 'Pengajuan Akun Peneliti Eksternal', 'path' => 'usulan-dosen-eksternal'],
-            ]],
-            ['label' => 'Pendanaan', 'items' => [
-                ['label' => 'Setting Periode Pendanaan', 'path' => 'periode-pendanaan'],
-                ['label' => 'Sumber Pendanaan & Penentuan Tahapan Kegiatan', 'path' => 'sumber-pendanaan'],
-                ['label' => 'Komponen Proposal & Kriteria Penilaian', 'path' => 'aspek-penilaian-isian-proposal'],
-                ['label' => 'Klaster Pendanaan', 'path' => 'klaster-pendanaan'],
-                ['label' => 'Monitoring Pendanaan', 'path' => 'pendanaan-kegiatan'],
-            ]],
-            ['label' => 'Data Referensi', 'items' => [
-                ['label' => self::getTitle('agenda_kegiatan'), 'path' => 'agenda-kegiatan'],
-                ['label' => self::getTitle('bidang_ilmu'), 'path' => 'bidang-ilmu'],
-                ['label' => self::getTitle('tema_kegiatan'), 'path' => 'tema-kegiatan'],
-                ['label' => 'Hasil Akhir Kegiatan', 'path' => 'jenis-output-penelitian'],
-            ]],
+            [
+                'label' => 'Penelitian & Pengabdian',
+                'items' => [
+                    ['label' => 'Riwayat Penelitian', 'path' => 'pengajuan-pendanaan'],
+                    ['label' => 'Riwayat Pengabdian', 'path' => 'pengajuan-pengabdian'],
+                    ['label' => 'Pengajuan Akun Peneliti Eksternal', 'path' => 'usulan-dosen-eksternal'],
+                ]
+            ],
+            [
+                'label' => 'Pendanaan',
+                'items' => [
+                    ['label' => 'Setting Periode Pendanaan', 'path' => 'periode-pendanaan'],
+                    ['label' => 'Sumber Pendanaan & Penentuan Tahapan Kegiatan', 'path' => 'sumber-pendanaan'],
+                    ['label' => 'Komponen Proposal & Kriteria Penilaian', 'path' => 'aspek-penilaian-isian-proposal'],
+                    ['label' => 'Klaster Pendanaan', 'path' => 'klaster-pendanaan'],
+                    ['label' => 'Monitoring Pendanaan', 'path' => 'pendanaan-kegiatan'],
+                ]
+            ],
+            [
+                'label' => 'Data Referensi',
+                'items' => [
+                    ['label' => self::getTitle('agenda_kegiatan'), 'path' => 'agenda-kegiatan'],
+                    ['label' => self::getTitle('bidang_ilmu'), 'path' => 'bidang-ilmu'],
+                    ['label' => self::getTitle('tema_kegiatan'), 'path' => 'tema-kegiatan'],
+                    ['label' => 'Hasil Akhir Kegiatan', 'path' => 'jenis-output-penelitian'],
+                ]
+            ],
             ['label' => 'Pengumuman', 'path' => 'pengumuman-pendanaan'],
-            ['label' => 'Laporan',  'items' => [
-                ['label' => 'Monitoring Pendanaan', 'path' => 'laporan-pendanaan-kegiatan'],
-                ['label' => 'Pengajuan Proposal', 'path' => 'laporan-pengajuan-proposal'],
-            ]],
+            [
+                'label' => 'Laporan',
+                'items' => [
+                    ['label' => 'Monitoring Pendanaan', 'path' => 'laporan-pendanaan-kegiatan'],
+                    ['label' => 'Pengajuan Proposal', 'path' => 'laporan-pengajuan-proposal'],
+                ]
+            ],
         ];
     }
 
@@ -90,24 +129,27 @@ class Menu
             'master-aspek-penilaian' => [
                 'parent' => 'aspek-penilaian-isian-proposal',
                 'items' => [
-                    ['label' => 'Komponen Proposal & <br/> Kriteria Penilaian', 'items' => [
-                        [
-                            'label' => 'Komponen Proposal',
-                            'path' => 'aspek-penilaian-isian-proposal'
-                        ],
-                        [
-                            'label' => 'Kriteria Penilaian',
-                            'path' => 'penilaian-komposisi-proposal'
-                        ],
-                        [
-                            'label' => 'Kriteria Penilaian Presentasi',
-                            'path' => 'penilaian-presentasi-proposal'
-                        ],
-                        [
-                            'label' => 'Kriteria Penilaian Luaran',
-                            'path' => 'aspek-penilaian-output'
-                        ],
-                    ]]
+                    [
+                        'label' => 'Komponen Proposal & <br/> Kriteria Penilaian',
+                        'items' => [
+                            [
+                                'label' => 'Komponen Proposal',
+                                'path' => 'aspek-penilaian-isian-proposal'
+                            ],
+                            [
+                                'label' => 'Kriteria Penilaian',
+                                'path' => 'penilaian-komposisi-proposal'
+                            ],
+                            [
+                                'label' => 'Kriteria Penilaian Presentasi',
+                                'path' => 'penilaian-presentasi-proposal'
+                            ],
+                            [
+                                'label' => 'Kriteria Penilaian Luaran',
+                                'path' => 'aspek-penilaian-output'
+                            ],
+                        ]
+                    ]
                 ]
             ],
             default => null
@@ -206,7 +248,8 @@ class Menu
             'penilaian-reviewer-dosen' => [
                 'parent' => 'penilaian-reviewer',
                 'items' => [
-                    ['label' => 'Detail Proposal',
+                    [
+                        'label' => 'Detail Proposal',
                         'items' => [
                             ['label' => 'Komponen Proposal', 'path' => 'penilaian-reviewer-overview', 'id' => $id],
                             ['label' => 'Kriteria Proposal', 'path' => 'penilaian-reviewer-penilaianaspek', 'id' => $id],

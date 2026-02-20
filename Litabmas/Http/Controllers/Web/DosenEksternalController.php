@@ -31,9 +31,9 @@ class DosenEksternalController extends Controller
     {
         $header = [
             ['field' => 'nip_nama', 'label' => 'Nama Peneliti'],
-			['field' => 'email_user', 'label' => 'Email'],
-			['field' => 'nama_pt', 'label' => 'Asal Institusi'],
-			['field' => 'nama_pengusul', 'Ketua Pengusul'],
+            ['field' => 'email_user', 'label' => 'Email'],
+            ['field' => 'nama_pt', 'label' => 'Asal Institusi'],
+            ['field' => 'nama_pengusul', 'Ketua Pengusul'],
             ['field' => 'status_usulan', 'component' => 'status_usulan', 'searchable' => false],
         ];
 
@@ -85,13 +85,20 @@ class DosenEksternalController extends Controller
      */
     public function store(Request $request)
     {
+        $userRole = auth()->user()->kode_role;
+        $isDosen = $userRole === Role::ROLE_DOSEN;
+
+        $successMessage = $isDosen
+            ? 'Berhasil! Akun telah dibuat dan detail akun akan dikirimkan melalui email setelah akun disetujui oleh Admin.'
+            : 'Berhasil! Akun telah dibuat dan detail akun telah dikirim melalui email';
+
         return WebController::store(
             $this->service,
             $request,
             $this->defineFormFields(),
             DosenEksternal::class,
             customMethod: 'usulkanDosenEksternal',
-            successMessage: 'Berhasil! Akun telah dibuat dan detail akun telah dikirim melalui email'
+            successMessage: $successMessage
         );
     }
 

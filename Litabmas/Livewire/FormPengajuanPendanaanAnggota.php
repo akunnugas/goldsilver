@@ -219,7 +219,7 @@ class FormPengajuanPendanaanAnggota extends Component
         $biodataId = !empty($valueBiodataId) ? $valueBiodataId : null;
 
         $prodi = UnitKerja::find($this->selectedIdProdi);
-        $jenjang = JenjangPendidikan::find($prodi->id_jenjang_pendidikan);
+        $jenjang = $prodi ? JenjangPendidikan::find($prodi->id_jenjang_pendidikan) : null;
 
         // set value sesuai Jenis Anggotanya
         if ($this->memberType == PengajuanPendanaanAnggota::JENIS_DOSEN_INTERNAL) {
@@ -228,7 +228,9 @@ class FormPengajuanPendanaanAnggota extends Component
 
             //name get from search result where value is biodataId name is the label
             $name = $this->searchResultsDosen[$biodataId] ?? null;
-            $name .= ' (' . $jenjang->kode_jenjang  . '-' . $prodi->nama_unit . ')';
+            if ($jenjang && $prodi) {
+                $name .= ' (' . $jenjang->kode_jenjang . '-' . $prodi->nama_unit . ')';
+            }
         }
 
         if ($this->memberType == PengajuanPendanaanAnggota::JENIS_MAHASISWA) {
@@ -237,7 +239,9 @@ class FormPengajuanPendanaanAnggota extends Component
 
             // name get from search result where value is biodataId name is the label
             $name = $this->searchResultsMahasiswa[$biodataId] ?? null;
-            $name .= ' (' . $jenjang->kode_jenjang  . '-' . $prodi->nama_unit . ')';
+            if ($jenjang && $prodi) {
+                $name .= ' (' . $jenjang->kode_jenjang . '-' . $prodi->nama_unit . ')';
+            }
 
             // sync single mhs to db v2
             (new MahasiswaManagementService())->syncSingleMahasiswaFromSiakadv1([$biodataId]);
@@ -260,25 +264,25 @@ class FormPengajuanPendanaanAnggota extends Component
                     }
                 }
 
-                if (!isset($this->dosenEksternalData['id_perguruan_tinggi_luar']['value'])) {
-                    $isError = true;
-                }
-
                 if (!$isError) {
                     // mapping dosenEksternalData
                     $recordDosenEksternal = [
                         'nama_user' => $this->dosenEksternalData['nama_user'],
                         'email_user' => $this->dosenEksternalData['email_user'],
                         'nip' => $this->dosenEksternalData['nip'],
-                        'id_perguruan_tinggi_luar' => $this->dosenEksternalData['id_perguruan_tinggi_luar']['value'],
                         'id_biodata_pengusul' => auth()->user()?->biodata?->id,
                     ];
+
+                    // Tambahkan id_perguruan_tinggi_luar hanya jika diisi
+                    if (!empty($this->dosenEksternalData['id_perguruan_tinggi_luar']['value'])) {
+                        $recordDosenEksternal['id_perguruan_tinggi_luar'] = $this->dosenEksternalData['id_perguruan_tinggi_luar']['value'];
+                    }
                     // usulkan dosen eksternal
                     $usulanDosen = (new DosenEksternalManagementService)->usulkanDosenEksternal($recordDosenEksternal);
                     if ($usulanDosen instanceof \Modules\Core\Helpers\Error) {
                         $isError = true;
                         $this->addError('member_type', $usulanDosen->message);
-                    }else {
+                    } else {
                         $biodataId = $usulanDosen->id_biodata;
                         $name = $recordDosenEksternal['nip'] . ' - ' . $recordDosenEksternal['nama_user'];
                     }

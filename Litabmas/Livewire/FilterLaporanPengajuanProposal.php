@@ -2,6 +2,7 @@
 
 namespace Modules\Litabmas\Livewire;
 
+use Illuminate\Support\Facades\DB;
 use Modules\Core\Helpers\Page;
 use Illuminate\Support\Facades\View;
 use Modules\Core\Livewire\MainComponent;
@@ -18,6 +19,7 @@ class FilterLaporanPengajuanProposal extends MainComponent
 
     public function mount()
     {
+
         $this->loadService();
 
         $this->permission = request()->permission;

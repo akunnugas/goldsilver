@@ -121,15 +121,11 @@ class PengajuanPendanaan extends IndonesianModel
 
         // similarity dan ai
         'penilaian_index_similarity' => ['type' => 'numeric'],                                               // Hasil Checking Similarity
-        'id_dokumen_penilaian_similarity' => [
-            'file_type' => ['pdf'],
-            'max_size' => (1024 * 5)
-        ],                                                                       // File Bukti Hasil Similarity
+        'id_dokumen_penilaian_similarity' => ['file_type' => ['pdf'],
+            'max_size' => (1024 * 5)],                                                                       // File Bukti Hasil Similarity
         'penilaian_index_ai' => ['type' => 'numeric'],                                                       // Hascil Checking Artificial Intelligence
-        'id_dokumen_penilaian_ai' => [
-            'file_type' => ['pdf'],
-            'max_size' => (1024 * 5)
-        ],                                                                       // File Bukti Hasil Artificial Intelligence
+        'id_dokumen_penilaian_ai' => ['file_type' => ['pdf'],
+            'max_size' => (1024 * 5)],                                                                       // File Bukti Hasil Artificial Intelligence
 
         // biar nggk berat harus selalu ngitung total skor dari sclae/skala, maka disimpan aja di proposalnya
         'total_nilai_komposisi_proposal' => ['type' => 'numeric'],                                       // Total Nilai Keseluruhan Aspek Komposisi Proposal
@@ -171,12 +167,7 @@ class PengajuanPendanaan extends IndonesianModel
             'firstUniqueCode' => [
                 'defaultMessage' => 'Gagal menyimpan karena duplikasi data. Jenis Pendanaan, Sumber Pendanaan, Klaster Pendanaan, Tema Kegiatan, Bidang Ilmu, dan Judul Proposal sudah ada.',
                 'fields' => [
-                    'kode_jenis_pendanaan',
-                    'id_sumber_pendanaan',
-                    'id_klaster_pendanaan',
-                    'id_tema_kegiatan',
-                    'id_bidang_ilmu',
-                    'judul_penelitian'
+                    'kode_jenis_pendanaan', 'id_sumber_pendanaan', 'id_klaster_pendanaan', 'id_tema_kegiatan', 'id_bidang_ilmu', 'judul_penelitian'
                 ]
             ]
         ];
@@ -199,10 +190,10 @@ class PengajuanPendanaan extends IndonesianModel
         $kodeRole ??= auth()->user()?->kode_role;
         $roleDosen = [Role::ROLE_DOSEN, Role::ROLE_DOSEN_EKSTERNAL];
 
-        return static::when(in_array($kodeRole, $roleDosen), function ($query) use ($idBiodata) {
-            $query->join('litabmas.pengajuan_pendanaan_anggota as ppa', 'ppa.id_pengajuan_pendanaan', '=', 'litabmas.pengajuan_pendanaan.id')
-                ->where('ppa.id_biodata', $idBiodata);
-        })
+        return static::when(in_array($kodeRole, $roleDosen), function($query) use ($idBiodata) {
+                $query->join('litabmas.pengajuan_pendanaan_anggota as ppa', 'ppa.id_pengajuan_pendanaan', '=', 'litabmas.pengajuan_pendanaan.id')
+                    ->where('ppa.id_biodata', $idBiodata);
+            })
             ->orderByRaw(static::OPTION_ORDER)
             ->get(['litabmas.pengajuan_pendanaan.id', static::OPTION_COLUMN])
             ->pluck(static::OPTION_COLUMN, 'id')
@@ -242,16 +233,6 @@ class PengajuanPendanaan extends IndonesianModel
     public function statusPengajuanPendanaan()
     {
         return $this->belongsTo(PengajuanPendanaanStatus::class, 'id', 'id_pengajuan_pendanaan');
-    }
-
-    /**
-     * Relasi ke anggota pengajuan pendanaan.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function anggota()
-    {
-        return $this->hasMany(PengajuanPendanaanAnggota::class, 'id_pengajuan_pendanaan', 'id');
     }
 
     /**

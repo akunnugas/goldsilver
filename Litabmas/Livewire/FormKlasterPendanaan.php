@@ -54,7 +54,6 @@ class FormKlasterPendanaan extends CreateEditComponent
     public $idSumberPendanaan = null;
     public $kategoriKlaster = null;
     public $isApproveAll = null;
-    public $apakahBisaMultiAjuan = null;
     public array $state = [
         'addBidangIlmuDanTemaKegiatan' => false,
         'editBidangIlmuDanTemaKegiatan' => false,
@@ -73,7 +72,6 @@ class FormKlasterPendanaan extends CreateEditComponent
     public $bidangIlmuOptions;
     public $minAnggotaOptions;
     public $maxAnggotaOptions;
-    public $maxSubmissionOptions;
 
     public $totalPendanaanSumber = 0;
     public $danaDigunakan = 0;
@@ -93,6 +91,7 @@ class FormKlasterPendanaan extends CreateEditComponent
     private int|null $idAgendaKegiatanStepOutcome = null;
     private bool $isUpdatedSumberPendanaan = false;
     public $recordTglAkhirPublikasi = null;
+
 
     #[Renderless]
     public function loadService()
@@ -124,12 +123,10 @@ class FormKlasterPendanaan extends CreateEditComponent
         $this->bidangIlmuOptions = BidangIlmu::options();
         $this->minAnggotaOptions = KlasterPendanaan::minMemberOptions();
         $this->maxAnggotaOptions = KlasterPendanaan::maxMemberOptions();
-        $this->maxSubmissionOptions = KlasterPendanaan::maxSubmissionOptions();
 
         if ($this->edit) {
             $this->klasterPendanaan = $this->getKlasterPendanaan();
             $this->kategoriKlaster = $this->klasterPendanaan->kategori_klaster;
-            $this->apakahBisaMultiAjuan = $this->klasterPendanaan->apakah_bisa_multi_ajuan;
         } else {
             if (!$periodeAktif) {
                 $this->isEmptyPeriode = true;
@@ -307,12 +304,6 @@ class FormKlasterPendanaan extends CreateEditComponent
         $this->isApproveAll = $value;
     }
 
-    public function updatedApakahBisaMultiAjuan($value)
-    {
-        $value = $this->selectValue($value);
-        $this->apakahBisaMultiAjuan = !is_null($value) ? $value : null;
-    }
-
     /**
      * Digunakan ketika membutuhkan custom validasi.
      * Method ini jalan sebelum validasi model WebRequest::validateData() yg ada di dalam proses save()
@@ -343,12 +334,7 @@ class FormKlasterPendanaan extends CreateEditComponent
             $recordAnggaran = floatval(str_replace('.', '', $this->record['maksimal_anggaran']));
             $totalAnggaran = floatval($this->totalPendanaanSumberPendanaan);
             $mataUang = $this->mataUangSumberPendanaan ?? 'IDR';
-
-            if ($totalAnggaran <= 0) {
-                $this->addError('maksimal_anggaran', "Anggaran sumber pendanaan sudah habis atau tidak tersedia.");
-                $isError = true;
-                $sectionError = 'informasi-umum';
-            } elseif ($recordAnggaran > $totalAnggaran) {
+            if ($recordAnggaran > $totalAnggaran) {
                 $this->addError('maksimal_anggaran', "Batas pengajuan dana tidak boleh lebih dari total pendanaan sumber pendanaan " . $mataUang . " " . number_format($totalAnggaran, 0, ',', '.'));
                 $isError = true;
                 $sectionError = 'informasi-umum';
@@ -503,7 +489,7 @@ class FormKlasterPendanaan extends CreateEditComponent
 
                     if ($this->record['agenda_kegiatan'][$agenda->id_agenda_kegiatan]['waktu_selesai'] > $maxBatasTanggal) {
                         $isError = true;
-                        $detailError[$agenda->id_agenda_kegiatan] = 'Tanggal akhir pengumpulan publikasi tidak boleh melebihi batas ' . $maxBatasPublikasi . ' tahun.';
+                        $detailError[$agenda->id_agenda_kegiatan] = 'Tanggal akhir pengumpulan publikasi tidak boleh melebihi batas '.$maxBatasPublikasi.' tahun.';
                         $this->alertAgendaKegiatan = [
                             'type' => 'error',
                             'message' => 'Terjadi kesalahan pada pemilihan tanggal.',
@@ -712,11 +698,7 @@ class FormKlasterPendanaan extends CreateEditComponent
             $maxAnggaran = $this->totalPendanaanSumberPendanaan;
             $recordMaxAnggaran = floatval($this->record['maksimal_anggaran']);
             $mataUang = $this->mataUangSumberPendanaan ?? 'IDR';
-
-            if ($maxAnggaran <= 0) {
-                $this->addError('maksimal_anggaran', "Anggaran sumber pendanaan sudah habis atau tidak tersedia.");
-                return ['isError' => true, 'sectionError' => 'informasi-umum'];
-            } elseif ($recordMaxAnggaran > $maxAnggaran) {
+            if ($recordMaxAnggaran > $maxAnggaran) {
                 $this->addError('maksimal_anggaran', "Batas pengajuan dana tidak boleh lebih dari total pendanaan sumber pendanaan " . $mataUang . " " . number_format($maxAnggaran, 0, ',', '.'));
                 return ['isError' => true, 'sectionError' => 'informasi-umum'];
             }
@@ -817,155 +799,6 @@ class FormKlasterPendanaan extends CreateEditComponent
         $this->state['onEditIdBidangIlmu'] = null;
         $this->record['bidang_ilmu'] = null;
         $this->record['tema_kegiatan'] = null;
-    }
-
-    /**
-     * Override method save dari CreateEditComponent
-     * untuk menambahkan custom success message
-     *
-     * @return void
-     */
-    public function save()
-    {
-        $this->dispatch('show-loading');
-
-        $isCanAction = $this->validatePermission('post');
-
-        if (!$isCanAction) {
-            $this->dispatch('hide-loading');
-
-            $this->alert = [
-                'type' => 'error',
-                'message' => "Anda tidak memiliki akses untuk menyimpan data",
-            ];
-
-            $this->dispatch('scroll-to-top');
-            return;
-        }
-
-        // validasi data
-        $defineFields = $this->defineFormFields();
-        if (isset($this->additionalRecords) && !empty($this->additionalRecords)) {
-            $defineFields = array_merge($defineFields, $this->additionalRecords);
-        }
-        $fields = WebRequest::buildFields($this->model, $defineFields, flattenFields: true);
-        $data = Arr::only($this->record, array_map(fn($item) => $item['field'], $fields));
-
-        foreach ($data as $key => $value) {
-            $filterField = array_filter($fields, fn($item) => $item['field'] == $key);
-            $filterField = array_values($filterField)[0] ?? [];
-
-            if (isset($filterField['options']) && (isset($filterField['control']) && $filterField['control'] == 'select')) {
-                $selectValue = $this->selectValue($value);
-                $data[$key] = $selectValue;
-
-                // Jika select dan tidak ada value maka set null
-                if (is_null($selectValue)) {
-                    $data[$key] = null;
-                }
-            }
-
-            // penyesuaian jika memiliki control
-            if (isset($filterField['control'])) {
-                if ($filterField['control'] === 'switch') {
-                    $data[$key] = $value ?? false;
-                } elseif ($filterField['control'] === 'currency' && !empty($value)) {
-                    // hapus titik ataupun koma, karena value aslinya adalah number
-                    $data[$key] = (int) str_replace(['.', ','], '', $value);
-                }
-            }
-
-            if (isset($filterField['type']) && $filterField['type'] === 'number') {
-                $data[$key] = $value === '' ? null : $value;
-            }
-        }
-
-        $attributes = Page::defineLabelByField(false, $this->urlInfo);
-
-        try {
-            // cek custom validasi jika ada
-            $resultCustomValidate = $this->customValidationBeforeSave();
-
-            // cek validasi model
-            WebRequest::validateData($data, $this->model, $this->edit, $attributes, $this->messageValidation());
-        } catch (\Exception $e) {
-            $this->dispatch('hide-loading');
-            throw $e;
-        }
-
-        if ($resultCustomValidate === false) { // jika custom validasi gagal
-            $this->dispatch('hide-loading');
-            return;
-        }
-
-        // Sanitasi input
-        $data = WebRequest::sanitizeXSS($data, $this->model);
-
-        if (!empty($this->mergeData)) {
-            $data = array_merge($data, $this->mergeData);
-        }
-
-        if (!empty($this->choices)) {
-            $data = array_merge($data, $this->choices);
-        }
-
-        try {
-            if ($this->edit) {
-                $return = $this->service->update($data, $this->edit);
-            } else {
-                $return = $this->service->store($data);
-            }
-        } catch (ValidationException $e) {
-            $this->dispatch('hide-loading');
-            throw $e;
-        }
-
-        if (Error::isError($return)) {
-            $this->dispatch('hide-loading');
-
-            // Jika error, maka kembalikan alert
-            $this->alert = [
-                'type' => 'error',
-                'message' => $return->message,
-            ];
-
-            $this->dispatch('scroll-to-top');
-
-            return $this->loadData();
-        }
-
-        // Custom success message untuk Klaster Pendanaan
-        $namaKlaster = $return->nama_klaster ?? 'Klaster Pendanaan';
-        if ($this->edit) {
-            $message = "Klaster Pendanaan '{$namaKlaster}' berhasil diperbarui";
-        } else {
-            $message = "Klaster Pendanaan '{$namaKlaster}' berhasil ditambahkan";
-        }
-
-        $customRedirect = $this->successUrlAfterSave();
-        if (!empty($customRedirect)) {
-            return redirect()->to($customRedirect)->with('success', $message);
-        }
-
-        if (count($this->urlInfo['segments']) > 4) {
-            $param = [];
-            // sub resource
-            foreach ($this->urlInfo['parameters'] as $key => $value) {
-                $param[] = (int) $value;
-            }
-
-            $param[] = $return->id;
-            if ($this->edit) {
-                array_pop($this->urlInfo['segments']);
-                return redirect()->to(implode('/', $this->urlInfo['segments']))->with('success', $message);
-            } else {
-                // delete last segment
-                array_pop($this->urlInfo['segments']);
-                return redirect()->to(implode('/', $this->urlInfo['segments']) . '/' . $return->id)->with('success', $message);
-            }
-        }
-
-        return redirect()->route($this->urlInfo['module'] . '.' . $this->urlInfo['resource'] . '.show', $return->id)->with('success', $message);
     }
 
     /**
@@ -1082,6 +915,7 @@ class FormKlasterPendanaan extends CreateEditComponent
             throw $e;
         }
 
+
         if (Error::isError($return)) {
             $this->dispatch('hide-loading');
 
@@ -1096,12 +930,7 @@ class FormKlasterPendanaan extends CreateEditComponent
             return $this->loadData();
         }
 
-        $namaKlaster = $return->nama_klaster ?? 'Klaster Pendanaan';
-        if ($this->edit) {
-            $message = "Draft Klaster Pendanaan '{$namaKlaster}' berhasil diperbarui";
-        } else {
-            $message = "Draft Klaster Pendanaan '{$namaKlaster}' berhasil disimpan";
-        }
+        $message = 'Draft berhasil disimpan';
 
         if (count($this->urlInfo['segments']) > 4) {
             // delete last segment
@@ -1139,12 +968,7 @@ class FormKlasterPendanaan extends CreateEditComponent
             $recordAnggaran = floatval(str_replace('.', '', $this->record['maksimal_anggaran']));
             $totalAnggaran = floatval($this->totalPendanaanSumberPendanaan);
             $mataUang = $this->mataUangSumberPendanaan ?? 'IDR';
-
-            if ($totalAnggaran <= 0) {
-                $this->addError('maksimal_anggaran', "Anggaran sumber pendanaan sudah habis atau tidak tersedia.");
-                $isError = true;
-                $sectionError = 'informasi-umum';
-            } elseif ($recordAnggaran > $totalAnggaran) {
+            if ($recordAnggaran > $totalAnggaran) {
                 $this->addError('maksimal_anggaran', "Batas pengajuan dana tidak boleh lebih dari total pendanaan sumber pendanaan " . $mataUang . " " . number_format($totalAnggaran, 0, ',', '.'));
                 $isError = true;
                 $sectionError = 'informasi-umum';
@@ -1363,19 +1187,8 @@ class FormKlasterPendanaan extends CreateEditComponent
         $convert = $mataUang !== config('money.defaults.currency');
         $humanReadableMaxAnggaran = money($maxAnggaran, $mataUang, $convert);
 
-        $disabledAnggaran = empty($this->idSumberPendanaan);
-        $helperMaxAnggaran = null;
-        $placeholderMaxAnggaran = 'Masukkan batas anggaran dari klaster ini';
-
-        if (empty($this->idSumberPendanaan)) {
-            $placeholderMaxAnggaran = 'Pilih sumber pendanaan terlebih dahulu';
-        } elseif ($maxAnggaran <= 0) {
-            $helperMaxAnggaran = "Anggaran sumber pendanaan sudah habis atau tidak tersedia.";
-            $disabledAnggaran = true;
-            $placeholderMaxAnggaran = 'Anggaran tidak tersedia';
-        } else {
-            $helperMaxAnggaran = "Batas pengajuan dana dari sumber pendanaan adalah {$humanReadableMaxAnggaran}";
-        }
+        $helperMaxAnggaran = "Batas pengajuan dana dari sumber pendanaan adalah {$humanReadableMaxAnggaran}";
+        $disabledAnggaran = (empty($this->idSumberPendanaan) || (empty($this->edit) && empty($this->idSumberPendanaan)));
 
         $fields = [
             'informasi-umum' => [
@@ -1410,10 +1223,12 @@ class FormKlasterPendanaan extends CreateEditComponent
                     [
                         'field' => 'maksimal_anggaran',
                         'control' => 'currency',
-                        'placeholder' => $placeholderMaxAnggaran,
+                        'placeholder' => $disabledAnggaran
+                            ? 'Pilih sumber pendanaan terlebih dahulu'
+                            : 'Masukkan batas anggaran dari klaster ini',
                         'disabled' => $disabledAnggaran,
                         'label' => 'Batas Pengajuan Dana',
-                        'helper' => $helperMaxAnggaran
+                        'helper' => ($maxAnggaran > 0 && !$disabledAnggaran) ? $helperMaxAnggaran : null
                     ],
                     [
                         'field' => 'kategori_klaster',
@@ -1444,22 +1259,6 @@ class FormKlasterPendanaan extends CreateEditComponent
                         'inline' => false,
                         'wire:model.change' => 'isApproveAll',
                         'options' => [1 => 'Ya, Perlu', 0 => 'Tidak Perlu'],
-                    ],
-                    [
-                        'field' => 'apakah_bisa_multi_ajuan',
-                        'control' => 'radio',
-                        'required' => true,
-                        'inline' => false,
-                        'label' => 'Apakah Bisa Multi Pengajuan?',
-                        'options' => [1 => 'Ya, Bisa', 0 => 'Tidak Bisa'],
-                        'wire:model.change' => 'apakahBisaMultiAjuan',
-                        'helper' => 'Tentukan apakah user bisa mengajukan lebih dari 1x pada klaster ini'
-                    ],
-                    [
-                        'field' => 'maksimal_ajuan_per_user',
-                        'options' => $this->maxSubmissionOptions,
-                        'required' => true,
-                        'label' => 'Maksimal Pengajuan',
                     ],
                     [
                         'field' => 'id_dokumen_template_rab',
@@ -1506,8 +1305,6 @@ class FormKlasterPendanaan extends CreateEditComponent
 
         $fields = $this->setInformasiUmumItems($fields);
 
-        $fields = $this->setMultiAjuanItems($fields);
-
         $fields = $this->setOutputOutcomeItems($fields);
 
         $fields = $this->setAgendaKegiatanItems($fields);
@@ -1548,41 +1345,6 @@ class FormKlasterPendanaan extends CreateEditComponent
             $this->record['apakah_butuh_approve_semua_anggota'] = $this->klasterPendanaan->apakah_butuh_approve_semua_anggota ? 1 : 0;
         } else {
             $this->record['apakah_butuh_approve_semua_anggota'] = $this->isApproveAll ? 1 : 0;
-        }
-
-        return $fields;
-    }
-
-    private function setMultiAjuanItems($fields)
-    {
-        // Handle Multi Ajuan - sama seperti handle Kategori Klaster
-        $fieldApakahBisaMultiAjuan = null;
-        $multiAjuanIndex = null;
-        foreach ($fields['informasi-umum']['items'] as $index => $item) {
-            if ($item['field'] === 'apakah_bisa_multi_ajuan') {
-                $fieldApakahBisaMultiAjuan = $item;
-                $multiAjuanIndex = $index;
-                break;
-            }
-        }
-
-        if ($this->apakahBisaMultiAjuan == 1) {
-            // Jika pilih "Ya", tampilkan field "Maksimal Ajuan Per User"
-            $fieldApakahBisaMultiAjuan['helper'] = 'Dapat mengajukan lebih dari satu proposal pada klaster ini';
-            $fields['informasi-umum']['items'][$multiAjuanIndex] = $fieldApakahBisaMultiAjuan;
-        } elseif ($this->apakahBisaMultiAjuan == 0) {
-            // Jika pilih "Tidak", sembunyikan field "Maksimal Ajuan Per User"
-            $fields['informasi-umum']['items'] = array_filter($fields['informasi-umum']['items'], function ($item) {
-                return $item['field'] !== 'maksimal_ajuan_per_user';
-            });
-
-            $fieldApakahBisaMultiAjuan['helper'] = 'Hanya dapat mengajukan satu proposal pada klaster ini';
-            $fields['informasi-umum']['items'][$multiAjuanIndex] = $fieldApakahBisaMultiAjuan;
-        } elseif ($this->apakahBisaMultiAjuan === null) {
-            // Jika belum memilih, sembunyikan field "Maksimal Ajuan Per User"
-            $fields['informasi-umum']['items'] = array_filter($fields['informasi-umum']['items'], function ($item) {
-                return $item['field'] !== 'maksimal_ajuan_per_user';
-            });
         }
 
         return $fields;

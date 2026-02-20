@@ -32,6 +32,7 @@ use Modules\Litabmas\Http\Controllers\Web\PengajuanPengabdianController;
 use Modules\Litabmas\Http\Controllers\Web\PengumumanPendanaanController;
 use Modules\Litabmas\Http\Controllers\Web\PenilaianReviewerController;
 use Modules\Litabmas\Http\Controllers\Web\PeriodePendanaanController;
+use Modules\Litabmas\Http\Controllers\Web\PerguruanTinggiController;
 use Modules\Litabmas\Http\Controllers\Web\SumberPendanaanController;
 use Modules\Litabmas\Http\Controllers\Web\TemaKegiatanController;
 use Modules\Litabmas\Http\Controllers\Report\PendanaanKegiatan;
@@ -138,6 +139,13 @@ Route::prefix('litabmas')->middleware([EksternalRoleRequiredBiodata::class, View
         /**
          * Data Referensi
          */
+        $router->resource(
+            'perguruan-tinggi',
+            PerguruanTinggiController::class,
+            withDestroySome: false,
+            withSync: true
+        );
+
         $router->resource(
             'periode-pendanaan',
             PeriodePendanaanController::class,

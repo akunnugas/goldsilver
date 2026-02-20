@@ -25,7 +25,12 @@
         $statusDokumenLengkap = true;
     }
 
-    $bisaUpdateReviewer = $statusDokumenLengkap && $similarityAiMemenuhiSyarat;
+    // Tambahkan pengecekan status administrasi/peninjauan agar tombol muncul setelah proposal lolos administrasi/peninjauan
+    $isLolosAdministrasi = in_array($rawData['status_agenda_kegiatan'], [
+        \Modules\Litabmas\Models\PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI,
+        \Modules\Litabmas\Models\PengajuanPendanaanStatus2::LEVEL7_PENINJAUAN_PROPOSAL
+    ]);
+    $bisaUpdateReviewer = ($statusDokumenLengkap && $similarityAiMemenuhiSyarat) || $isLolosAdministrasi;
     $isMaxReviewer = $reviewers->count() >= \Modules\Litabmas\Models\PengajuanPendanaanReviewerAdministrasi::MAX_REVIEWER_ADMINISTRASI;
     if (!$bisaUpdateReviewer) {
         $staticAlert = [

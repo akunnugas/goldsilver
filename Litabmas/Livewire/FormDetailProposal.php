@@ -70,7 +70,7 @@ class FormDetailProposal extends MainComponent
     public $isMenungguAnggota = false;
     // revproposal page
     public $dataPenilaianAspekProposal, $dataReviewerReviewProposal, $dataNilaiAspekReviewer,
-        $dataIsianPenilaianProposal, $dataFeedbackPenilaianProposal;
+    $dataIsianPenilaianProposal, $dataFeedbackPenilaianProposal;
     // jadwalproposal page
     public $dataJadwalProposal;
     // nilaipresensi page
@@ -158,7 +158,11 @@ class FormDetailProposal extends MainComponent
         $this->isLolosPendanaan = null;
 
         // Proses status administrasi
-        if (in_array(PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI, $statuses)) {
+        // Proposal dianggap lolos administrasi jika ada status LOLOS_ADMINISTRASI atau PENINJAUAN_PROPOSAL
+        if (
+            in_array(PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI, $statuses) ||
+            in_array(PengajuanPendanaanStatus2::LEVEL7_PENINJAUAN_PROPOSAL, $statuses)
+        ) {
             $this->isLolosAdministrasi = true;
         } else if (in_array(PengajuanPendanaanStatus2::LEVEL5_TIDAK_LOLOS_ADMINISTRASI, $statuses)) {
             $this->isLolosAdministrasi = false;
@@ -182,8 +186,10 @@ class FormDetailProposal extends MainComponent
     public function loadPageData()
     {
         // cek keanggotaan
-        if ($this->isDosen && (!$this->currentAnggota || ($this->currentAnggota['apakah_ketua'] === false
-            && $this->currentData['status_agenda_kegiatan'] === PengajuanPendanaanStatus2::LEVEL1_DRAFT))) {
+        if (
+            $this->isDosen && (!$this->currentAnggota || ($this->currentAnggota['apakah_ketua'] === false
+                && $this->currentData['status_agenda_kegiatan'] === PengajuanPendanaanStatus2::LEVEL1_DRAFT))
+        ) {
             abort(404);
         }
 
@@ -771,14 +777,16 @@ class FormDetailProposal extends MainComponent
 
     public function initFormDokumenSK()
     {
-        $this->fields = [[
-            'field' => 'id_dokumen_sk_peneliti',
-            'label' => 'Dokumen SK',
-            'required' => true,
-            'file_type' => ['pdf'],
-            'max_size' => (1024 * 5),
-            'wire:model.live' => 'records.id_dokumen_sk_peneliti',
-        ]];
+        $this->fields = [
+            [
+                'field' => 'id_dokumen_sk_peneliti',
+                'label' => 'Dokumen SK',
+                'required' => true,
+                'file_type' => ['pdf'],
+                'max_size' => (1024 * 5),
+                'wire:model.live' => 'records.id_dokumen_sk_peneliti',
+            ]
+        ];
     }
 
     public function updatedRecordsIdDokumenSkPeneliti($value)
@@ -1385,15 +1393,17 @@ class FormDetailProposal extends MainComponent
     /* Pembimbing Page */
     public function initFormPembimbing()
     {
-        $this->fields = [[
-            'field' => 'id_unit_kerja',
-            'label' => 'Program Studi',
-            'selected' => $this->records['id_unit_kerja'],
-            'options' => UnitKerja::optionByType([UnitKerja::STUDY_PROGRAM]),
-            'required' => true,
-            'variant' => 'search',
-            'wire:change' => 'pembimbing_changeUnitKerja($event.target.value)',
-        ]];
+        $this->fields = [
+            [
+                'field' => 'id_unit_kerja',
+                'label' => 'Program Studi',
+                'selected' => $this->records['id_unit_kerja'],
+                'options' => UnitKerja::optionByType([UnitKerja::STUDY_PROGRAM]),
+                'required' => true,
+                'variant' => 'search',
+                'wire:change' => 'pembimbing_changeUnitKerja($event.target.value)',
+            ]
+        ];
 
         // ignore id biodata
         $exceptPembimbing = [];
@@ -1708,15 +1718,17 @@ class FormDetailProposal extends MainComponent
             $this->titleSimilarity = 'Artificial Intelligence';
         }
 
-        $this->fields = [[
-            'field' => $key,
-            'label' => 'Masukan Nilai',
-            'type' => 'number',
-            'value' => $this->records[$key],
-            'placeholder' => 'Contoh Nilai Similarity: 20%',
-            'required' => true,
-            'wire:model.live' => 'records.' . $key,
-        ]];
+        $this->fields = [
+            [
+                'field' => $key,
+                'label' => 'Masukan Nilai',
+                'type' => 'number',
+                'value' => $this->records[$key],
+                'placeholder' => 'Contoh Nilai Similarity: 20%',
+                'required' => true,
+                'wire:model.live' => 'records.' . $key,
+            ]
+        ];
 
         $keyDocument = $type == 'similarity_proposal' ? 'id_dokumen_penilaian_similarity' : 'id_dokumen_penilaian_ai';
         $this->fields[] = [

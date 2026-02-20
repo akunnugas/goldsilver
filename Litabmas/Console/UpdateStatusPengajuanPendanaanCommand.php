@@ -34,7 +34,7 @@ class UpdateStatusPengajuanPendanaanCommand extends Command
     public function handle()
     {
         // start
-        $this->components->info('Start Update Status Pengajuan Pendanaan');
+        $this->components->info(now() . ' - Start Update Status Pengajuan Pendanaan');
 
         DatabaseDistributionService::runToAllDatabase(function () {
             $connection = config('database.connections.pgsql');
@@ -44,21 +44,21 @@ class UpdateStatusPengajuanPendanaanCommand extends Command
             try {
                 $service->updateStatusMasukSeleksiAdministrasi();
             } catch (Exception $e) {
-                $this->log('updateStatusMasukSeleksiAdministrasi', $e);
+                $this->log(now() . ' - updateStatusMasukSeleksiAdministrasi', $e);
             }
 
             // 2. Update status dynamic agenda
             try {
                 $service->updateStatusProposalToNext();
             } catch (Exception $e) {
-                $this->log('updateStatusProposalToNext', $e);
+                $this->log(now() . ' - updateStatusProposalToNext', $e);
             }
 
-            $this->components->info('Berhasil update status pengajuan pendanaan di koneksi: ' . $connection['database']);
+            $this->components->info(now() . ' - Berhasil update status pengajuan pendanaan di koneksi: ' . $connection['database']);
         });
 
         // finish
-        $this->components->info('Finish Update Status Pengajuan Pendanaan');
+        $this->components->info(now() . ' - Finish Update Status Pengajuan Pendanaan');
         return CommandAlias::SUCCESS;
     }
 
