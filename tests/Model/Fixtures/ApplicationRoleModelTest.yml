@@ -1,0 +1,47 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      name : 'Utah'
+      role_code : 'super_admin'
+      application_id : 'dependency.application'
+    expected : null
+invalidDataset:
+#name
+  - case : 'name is required'
+    input :
+      name : null
+      role_code : 'super_admin'
+      application_id : 'dependency.application'
+    expected : 'The name field is required.'
+  - case : 'name max 255'
+    input :
+      name : 'RQBL7ApOg656OdnxtHBvENZkfduBZYdyPiUgbE1jWpn3KR4waDVORrMQSyD6S52D602xJZD3emKIG07nqelzXiyfqfvKpnkbJYMC9Acb2uMn86o7H0q8NA5tjZPyn0Wl17lPPHshJAQI8s59gKxAQRcusWeQKk8N9vryS8SYSgMHpydirVRaE3cMqRO0vECxrqxGpkzTspPfTYVcNoUOvkdfEWm8gM0DXosXLU8FbpZ7ttgplugYROKpHsV0IyrO'
+      role_code : 'super_admin'
+      application_id : 'dependency.application'
+    expected : 'The name field must not be greater than 255 characters.'
+#role_code
+  - case : 'role_code is required'
+    input :
+      name : 'Kentucky'
+      role_code : null
+      application_id : 'dependency.application'
+    expected : 'The role code field is required.'
+  - case : 'role_code max 50'
+    input :
+      name : 'Nebraska'
+      role_code : 'U1dLTFTNWCLa5tBw65131zAKY6zPl5kxw9gnO29ndDHVEEuTJen'
+      application_id : 'dependency.application'
+    expected : 'The role code field must not be greater than 50 characters.'
+#application_id
+  - case : 'application_id is required'
+    input :
+      name : 'California'
+      role_code : 'super_admin'
+      application_id : null
+    expected : 'The application id field is required.'
+  - case : 'application_id from applications'
+    input :
+      name : 'South Carolina'
+      role_code : 'admin'
+      application_id : '0'
+    expected : 'The selected application id is invalid.'

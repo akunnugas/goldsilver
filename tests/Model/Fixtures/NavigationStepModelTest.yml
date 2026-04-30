@@ -1,0 +1,98 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      name : 'blanditiis'
+      description : 'Sapiente id impedit non omnis consequatur voluptatem.'
+      order : '6574'
+      file_url : 'http://www.botsford.com/voluptatem-iste-recusandae-consequatur-sunt-facere-non-suscipit'
+      path : '/rerum/est/molestiae/tenetur'
+      navigation_id : 'dependency.navigation'
+    expected : null
+invalidDataset:
+#name
+  - case : 'name is required'
+    input :
+      name : null
+      description : 'Inventore doloribus repudiandae officia eos.'
+      order : '88923'
+      file_url : 'http://www.feeney.com/'
+      path : '/'
+      navigation_id : 'dependency.navigation'
+    expected : 'The name field is required.'
+  - case : 'name max 255'
+    input :
+      name : 'T1NDTGDdFcmQuFaDLrX0uKMWYefjYJJZfA5jQQLKUao2tCK7G007sJMYlOkt8jAB2iG9E7cas350g0IsC7g6tPDE1Rrnr8sgQ4Nuew9qeYBuTFLc62UkWtUhjeoXnPEJW2hUBSjA6beFobfI5t4VgNT1YuUirG3cykKaM89whzbet3NZQjtC9bjVZdd6w6hOebOkc9J2hfIXKFaPPuq278HFqTu97cYiyN6EksG2lGg87hRsNEZvveYHfdZhRtW1'
+      description : 'Sit molestiae totam accusantium reiciendis dignissimos in alias voluptatem.'
+      order : '9714525'
+      file_url : 'http://www.gerhold.com/laudantium-debitis-ratione-sit-aut-et.html'
+      path : '/natus/possimus'
+      navigation_id : 'dependency.navigation'
+    expected : 'The name field must not be greater than 255 characters.'
+#description
+  - case : 'description max 255'
+    input :
+      name : 'neque'
+      description : 'YfbhmXillkfkx0IHI0H6G1A2U5u4NVqYr7QP6u7rrzPeHvNbUO4OeDEBEK2C6zdL1uBHQ2GjBfRaOTNDyYPY4Ad7EjglCcVpe4mz0wOsHfxy5B1ProArCplhpioiBcjnZISclxNvkQs2rdYhdr8DCKZTfyoJBCWYIGsULa2YJZFjMszlmVESZd0ZnJV2wmxx2VD7MOHFH7jYqDwYuT04JdKAaWPMpaYJ9j9xCn7wVwK0qZKfGpnznaVbQIpVcBIv'
+      order : '6415327'
+      file_url : 'http://raynor.com/iusto-et-odit-qui-consectetur-similique'
+      path : '/non/doloremque'
+      navigation_id : 'dependency.navigation'
+    expected : 'The description field must not be greater than 255 characters.'
+#order
+  - case : 'order is integer'
+    input :
+      name : 'officia'
+      description : 'Ad sed ipsam vitae.'
+      order : 'A'
+      file_url : 'http://crooks.biz/sint-dolorum-aut-corrupti-voluptatem-placeat-qui.html'
+      path : '/vel'
+      navigation_id : 'dependency.navigation'
+    expected : 'The order field must be an integer.'
+#file_url
+  - case : 'file_url max 255'
+    input :
+      name : 'quidem'
+      description : 'Nemo ea voluptatem impedit et sed quo ratione.'
+      order : '77'
+      file_url : 'YHmWenhyFGMifThwBTSKgjmoljoKu2WsGpnyJ77StnXIbDatx4YM3E2nHv20D4JyxhWQ0oijXslOZTapKoYzd6qPNSyPza1ec1Z7MTQMZBggoOyebIVAyeSLcPvHFEKeSLogiPmvC3AIBhG7ABs3VhSx6GKIGNlG8MxojtMZLevb4NOAeuxYTtIiGWHuR4dPyh9y7zlI4xTLMZo3T0yvt0IrpxKHNysu5SQpNB7xmcg49s8XIMi6tEB8rLRJoOg4'
+      path : '/'
+      navigation_id : 'dependency.navigation'
+    expected : 'The file url field must not be greater than 255 characters.'
+#path
+  - case : 'path is required'
+    input :
+      name : 'voluptas'
+      description : 'Ad voluptates id dolores assumenda.'
+      order : '0'
+      file_url : 'http://www.bauch.com/'
+      path : null
+      navigation_id : 'dependency.navigation'
+    expected : 'The path field is required.'
+  - case : 'path max 255'
+    input :
+      name : 'dolor'
+      description : 'Voluptas ex consequuntur iste.'
+      order : '4997'
+      file_url : 'http://www.vandervort.com/'
+      path : 'vxjRc89UERUz8yBEVfR7kbBRJseVvkAdtzAQ6q9aEM18UADB0OMda47Y8SRiFgosigdffIVycDQeTkZo5MwcdzNhcCusJO2S31Yz9UqNTIy4RAoWu6sXQRFsVg9HaiTlMhk6pIW46XQgUHksiFFBob77y0AvRS4bA4pFCOWGqBWxI3sNZSbXcJ5c4mN7YwAGjZEFvi7sQWcQb0T2FlWLbYYNToRfBTDAkU9azSNRk1XIyCOyrRQBgU8aSTC49MKp'
+      navigation_id : 'dependency.navigation'
+    expected : 'The path field must not be greater than 255 characters.'
+#navigation_id
+  - case : 'navigation_id is required'
+    input :
+      name : 'voluptatem'
+      description : 'Aut illum ut reprehenderit.'
+      order : '97023'
+      file_url : 'http://bahringer.org/ipsa-voluptas-veritatis-qui-vero.html'
+      path : '/qui/autem'
+      navigation_id : null
+    expected : 'The navigation id field is required.'
+  - case : 'navigation_id from navigations'
+    input :
+      name : 'at'
+      description : 'Et iste illum qui sequi.'
+      order : '2181320'
+      file_url : 'https://www.jast.com/voluptatem-quidem-necessitatibus-dolores-et-et-qui-reprehenderit'
+      path : '/et/iusto/quam/similique'
+      navigation_id : '0'
+    expected : 'The selected navigation id is invalid.'

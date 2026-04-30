@@ -1,0 +1,55 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      name : 'Reinhold Kemmer'
+      email : 'rosa.williamson@example.com'
+      phone : '08712381283812'
+      remember_token : 'Q91wpUnw5w'
+    expected : null
+invalidDataset:
+#name
+  - case : 'name is required'
+    input :
+      name : null
+      email : 'ehintz@example.net'
+      phone : '08712381283812'
+      remember_token : 'J0C95BJZYa'
+    expected : 'The name field is required.'
+  - case : 'name max 255'
+    input :
+      name : 'HEJdzafFBDtiEmmth2Ge5JTbTd4m3vKbDBkSVd12JN1J7PwIGRBPMZawg41WIg7cNhZfgnIwzBsoxa9CTmcU5Tp5tJETwRCU9ZZj5twmLPfVz8MRzudAFyURwFPyBTYG6NoNfpYtmTYFX7DmolBb7Psjri3ZwRRTYxx3YkZKo1EaTsrRbpDBCfTyG6ikorYUg5NqwdcQ2L1jb3E64oykjg9CZ8SkNf7hNLZi6fpkiO9Otl3NXLlqZmIPYB8rdMB2'
+      email : 'medhurst.rachelle@example.com'
+      phone : '08712381283812'
+      remember_token : 'gj3nOeYjV5'
+    expected : 'The name field must not be greater than 255 characters.'
+#email
+  - case : 'email is required'
+    input :
+      name : 'Jayda Hamill'
+      email : null
+      phone : '08712381283812'
+      remember_token : 'V9kNB77YJk'
+    expected : 'The email field is required.'
+  - case : 'email max 255'
+    input :
+      name : 'Mrs. Zetta Raynor'
+      email : 'CJ3AE38WsHQ34ZdM0QW9kzmSRebzoW0I2wK9xfDnLnpJtcwRhY89v5khw7tEtUZxFfGN3doOB6KM1bpf0URQ4eyfd5NL2H3HEaR1eaRCUDQzYrF5ER4NDqBSgrFk76JDqQH1mSL4PHmuXkKVAzGVtmivRi9mvueA1jVJvahC5F8YzEOgudembm2eP39TX7w4B4IlHx5rWnWIMKwTCvJdbUwIXpEY9bL49VruGaJqsDdbKQKdKMSBFLixpRX9xZ0g'
+      phone : '08712381283812'
+      remember_token : 'f3mUY3WTfq'
+    expected : 'The email field must not be greater than 255 characters.'
+  - case : 'email is unique'
+    input :
+      name : 'Mrs. Zetta Raynor'
+      email : 'unique'
+      phone : '08712381283812'
+      remember_token : 'f3mUY3WTfq'
+    expected : 'The email has already been taken'
+#role
+  - case : 'role in values'
+    input :
+      name : 'Mr. Collin Weissnat DDS'
+      email : 'jmarvin@example.net'
+      phone : '08712381283812'
+      remember_token : 'lNvkX82tJF'
+      role : 'adminx'
+    expected : 'The selected role is invalid.'

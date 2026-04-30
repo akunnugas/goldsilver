@@ -1,0 +1,29 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      application_role_id : 'dependency.applicationRole'
+      navigation_id : 'dependency.navigation'
+    expected : null
+invalidDataset:
+#application_role_id
+  - case : 'application_role_id is required'
+    input :
+      application_role_id : null
+      navigation_id : 'dependency.navigation'
+    expected : 'The application role id field is required.'
+  - case : 'application_role_id from application_roles'
+    input :
+      application_role_id : '0'
+      navigation_id : 'dependency.navigation'
+    expected : 'The selected application role id is invalid.'
+#navigation_id
+  - case : 'navigation_id is required'
+    input :
+      application_role_id : 'dependency.applicationRole'
+      navigation_id : null
+    expected : 'The navigation id field is required.'
+  - case : 'navigation_id from navigations'
+    input :
+      application_role_id : 'dependency.applicationRole'
+      navigation_id : '0'
+    expected : 'The selected navigation id is invalid.'

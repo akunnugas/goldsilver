@@ -1,0 +1,95 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      application_id : 'dependency.application'
+      reference_code : '966e0335-f7db-421f-b3ae-94f86e392247'
+      client_id : 'dependency.applicationClient'
+      name : 'zullrich'
+      email : 'scremin@gmail.com'
+    expected : null
+invalidDataset:
+#application_id
+  - case : 'application_id is required'
+    input :
+      application_id : null
+      reference_code : '6557a9f5-50a1-411f-b399-144a30153682'
+      client_id : 'dependency.applicationClient'
+      name : 'gottlieb.amani'
+      email : 'cristian39@yahoo.com'
+    expected : 'The application id field is required.'
+  - case : 'application_id from applications'
+    input :
+      application_id : '0'
+      reference_code : '4d725be0-a6e6-4c5b-ba15-1f26f4909e6c'
+      client_id : 'dependency.applicationClient'
+      name : 'ekohler'
+      email : 'kamren20@yahoo.com'
+    expected : 'The selected application id is invalid.'
+#reference_code
+  - case : 'reference_code is required'
+    input :
+      application_id : 'dependency.application'
+      reference_code : null
+      client_id : 'dependency.applicationClient'
+      name : 'eino.wuckert'
+      email : 'janie74@kertzmann.info'
+    expected : 'The reference code field is required.'
+  - case : 'reference_code max 255'
+    input :
+      application_id : 'dependency.application'
+      reference_code : 'w1eqhormzJEJxfzBeUbfLSKoit14QtV0l1lrdPj043rfLiBVKCI3wJLe8AH0RDHmeTRgTl3CGn7b4MAAD1iHHsGK2Ih6NSRqHRbU245FtyO2z1qgj1Q72I5VTmvRLtWPSpd5VdnlHe0Z6hxUTOK2Mz4cgAnslUvX47pyJ2E0j3O6ofIbRlOobJBBoqzfUyIW03A69is7hkBcMxIhJXqT6M8TwwNdSvzX4DEzT1RHhNWkBicCn3h1rP41OmM1SdYS'
+      client_id : 'dependency.applicationClient'
+      name : 'cassandre.goodwin'
+      email : 'jhowe@yahoo.com'
+    expected : 'The reference code field must not be greater than 255 characters.'
+#client_id
+  - case : 'client_id is required'
+    input :
+      application_id : 'dependency.application'
+      reference_code : '855463fe-f453-4fef-b7e1-78b1f6a8e621'
+      client_id : null
+      name : 'kobe22'
+      email : 'fschaden@kutch.biz'
+    expected : 'The client id field is required.'
+  - case : 'client_id from application_clients'
+    input :
+      application_id : 'dependency.application'
+      reference_code : 'f5945778-63cf-428e-8dea-5842b842933c'
+      client_id : '0'
+      name : 'conroy.webster'
+      email : 'gerhold.queenie@hotmail.com'
+    expected : 'The selected client id is invalid.'
+#name
+  - case : 'name is required'
+    input :
+      application_id : 'dependency.application'
+      reference_code : 'b9dc5359-3c16-4766-b5e2-956408ac91ed'
+      client_id : 'dependency.applicationClient'
+      name : null
+      email : 'erowe@hotmail.com'
+    expected : 'The name field is required.'
+  - case : 'name max 155'
+    input :
+      application_id : 'dependency.application'
+      reference_code : '5b4255e5-1d8e-40ef-8c9a-0c3520b2b7f8'
+      client_id : 'dependency.applicationClient'
+      name : '2Q670ImZewFDKYEOgH2MKsgGVcYQkfw28giJ9EcZaocvPgGSKe6x66LXLEGL0LzJtlKAjnQGgl12gYg2U76EvgKNMdxfrKDJfz5BgrSSsieBWsRdgvoh1b1gYQiPzOOXQRegv2Zno3A3DkkoRSdKOa8OMeGG'
+      email : 'charity.adams@hotmail.com'
+    expected : 'The name field must not be greater than 155 characters.'
+#email
+  - case : 'email is required'
+    input :
+      application_id : 'dependency.application'
+      reference_code : '9c823e34-382e-445b-a3e8-49663ec6158f'
+      client_id : 'dependency.applicationClient'
+      name : 'earl.osinski'
+      email : null
+    expected : 'The email field is required.'
+  - case : 'email max 155'
+    input :
+      application_id : 'dependency.application'
+      reference_code : '9534d919-581b-45e3-b350-c4ebae02cfce'
+      client_id : 'dependency.applicationClient'
+      name : 'konopelski.keyon'
+      email : 'owcBc7eXsDkIxb6kq3XWpH2kC53DEYhzaZe3d0ycOnSqfwi880XZRACWZMN4RKpG7VUCb1EVYvaVwWyIoHNj6F5owb2wX7jKXjMu4rS5xR7Hh0jcyPi1mYeaaBRn45qa5uSXoxBAnwZP6pnXm4eh8mt8SbKP'
+    expected : 'The email field must not be greater than 155 characters.'

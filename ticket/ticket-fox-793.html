@@ -1,0 +1,744 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>
+FOX-793</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="351e039b-d7dc-8094-873b-ca62683c50e5" class="page sans"><header><h1 class="page-title" dir="auto"><br/><a href="https://sevima.atlassian.net/browse/FOX-793">FOX-793</a></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="351e039b-d7dc-80c1-9663-fed32dee7a5b" class=""><strong>Narasi Bisnis</strong></h2></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-80d4-a073-e33aef3fc6f7" class="">Sebagai Admin Sevima, saya ingin mengelola daftar pertanyaan rating yang tersedia di sistem, sehingga saya dapat menyesuaikan dimensi evaluasi sesuai kebutuhan bisnis.</p></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-803e-961f-f6e0368b0610" class=""><strong>Arsitektur Pertanyaan:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="351e039b-d7dc-80e8-ba3e-f5fac39d8efb" class="numbered-list" start="1"><li><strong>Pertanyaan Wajib (3 Fixed)</strong> — Konten, skala, dan label TIDAK DAPAT DIUBAH. Hanya bisa dilihat (View), tidak ada Edit/Archive.<div style="display:contents" dir="auto"><ul id="351e039b-d7dc-808e-9d91-fff46439bfe5" class="bulleted-list"><li style="list-style-type:disc">Kemudahan Penggunaan (CES) — Scale 1-5, &quot;Sangat Sulit&quot; ↔ &quot;Sangat Mudah&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-804f-9149-f3a3f1362747" class="bulleted-list"><li style="list-style-type:disc">Kesediaan Merekomendasikan (NPS) — Scale 1-10, &quot;Sangat Tidak Merekomendasikan&quot; ↔ &quot;Sangat Merekomendasikan&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8056-be43-f944381a58d9" class="bulleted-list"><li style="list-style-type:disc">Kualitas Layanan Tim Sevima — Scale 1-5, &quot;Sangat Tidak Membantu&quot; ↔ &quot;Sangat Membantu&quot;</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="351e039b-d7dc-808d-8942-c4f20b7a1e7f" class="numbered-list" start="2"><li><strong>Pertanyaan Opsional (Configurable)</strong> — Admin dapat membuat, edit konten, set custom scale (1-5 sampai 1-10), dan set custom labels.<div style="display:contents" dir="auto"><ul id="351e039b-d7dc-803c-b6ac-e4a93e3b5f4e" class="bulleted-list"><li style="list-style-type:disc">Menggunakan <strong>Soft Delete/Archive</strong> (bukan hard delete)</li></ul></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-801d-961f-fae98351f86d" class="bulleted-list"><li style="list-style-type:disc">Ada fitur <strong>Restore</strong> untuk pertanyaan yang diarsipkan</li></ul></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8088-8bd6-d18d4d07b55d" class="bulleted-list"><li style="list-style-type:disc"><strong>TIDAK ada permanent delete option</strong></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-803b-b0f1-cf000a4b9901" class=""><strong>Aturan Pertanyaan:</strong></p></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-80b1-9e55-c717ffe6493a" class="bulleted-list"><li style="list-style-type:disc">Setiap pertanyaan opsional bersifat <strong>reusable</strong> — bisa dipasang ke banyak role/modul</li></ul></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-80d3-8952-c71d54fdf4b9" class="bulleted-list"><li style="list-style-type:disc"><strong>Maksimal 7 pertanyaan per role per modul</strong> (max 3 wajib + max 4 opsional)</li></ul></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8085-aa09-f182f097a27a" class="bulleted-list"><li style="list-style-type:disc">Rata-rata skor dihitung <strong>hanya dari pertanyaan wajib</strong> (setelah dinormalisasi ke skala 1-5)</li></ul></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8036-b130-cd7dd147b158" class="bulleted-list"><li style="list-style-type:disc"><strong>TIDAK ada &quot;Pasang ke Role/Modul&quot;</strong> di halaman ini — pengaturan dilakukan di Manajemen Role dan Manajemen Modul &amp; Siklus</li></ul></div><div style="display:contents" dir="auto"><hr id="351e039b-d7dc-805b-a5f1-fc6952464ee2"/></div><div style="display:contents" dir="auto"><h2 id="351e039b-d7dc-8091-87ef-ffc77c088bff" class=""><strong>Mockup</strong></h2></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-808d-80d2-cebdeb2609b9" class="">ticket/index.html</p></div><div style="display:contents" dir="auto"><hr id="351e039b-d7dc-8003-865b-cb2eabec7ab8"/></div><div style="display:contents" dir="auto"><h2 id="351e039b-d7dc-80c5-a8a7-d06ce987352c" class=""><strong>Key Data Dictionary</strong></h2></div><div style="display:contents" dir="auto"><h3 id="351e039b-d7dc-8086-b234-d313cd3be32e" class=""><strong>Pertanyaan Wajib (Seeded, Read-Only)</strong></h3></div><div style="display:contents" dir="ltr"><table id="351e039b-d7dc-8006-8e80-efbe09de4ea6" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-80b4-83f7-e6f58e8d2f7f"><th id="GLKC" class="simple-table-header-color simple-table-header">Field</th><th id="TOSO" class="simple-table-header-color simple-table-header">Variable</th><th id="[`=f" class="simple-table-header-color simple-table-header">Type</th><th id="y::B" class="simple-table-header-color simple-table-header">Mandatory</th><th id="NueD" class="simple-table-header-color simple-table-header">Validation</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8006-9742-dcbc61c7fd6b"><td id="GLKC" class="">ID</td><td id="TOSO" class="">id</td><td id="[`=f" class="">Integer</td><td id="y::B" class="">Yes</td><td id="NueD" class="">1, 2, atau 3 (fixed)</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8045-ad97-e148cce0885e"><td id="GLKC" class="">Judul Pertanyaan</td><td id="TOSO" class="">question_label</td><td id="[`=f" class="">String</td><td id="y::B" class="">Yes</td><td id="NueD" class="">Fixed, tidak dapat diubah</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-808c-9c9d-df68bd99e92a"><td id="GLKC" class="">Deskripsi</td><td id="TOSO" class="">question_description</td><td id="[`=f" class="">String</td><td id="y::B" class="">No</td><td id="NueD" class="">Fixed, tidak dapat diubah</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8088-85db-cadb329106cd"><td id="GLKC" class="">Is Mandatory</td><td id="TOSO" class="">is_mandatory</td><td id="[`=f" class="">Boolean</td><td id="y::B" class="">Yes</td><td id="NueD" class="">TRUE (fixed)</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8048-9984-c4d46552c5b3"><td id="GLKC" class="">Skala Minimum</td><td id="TOSO" class="">scale_min</td><td id="[`=f" class="">Integer</td><td id="y::B" class="">Yes</td><td id="NueD" class="">1 (fixed)</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-805a-b2e8-d51bb65783b6"><td id="GLKC" class="">Skala Maksimum</td><td id="TOSO" class="">scale_max</td><td id="[`=f" class="">Integer</td><td id="y::B" class="">Yes</td><td id="NueD" class="">5 atau 10 (fixed per pertanyaan)</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-806e-bc10-dbeb1ef89ec6"><td id="GLKC" class="">Label Minimum</td><td id="TOSO" class="">label_min</td><td id="[`=f" class="">String</td><td id="y::B" class="">Yes</td><td id="NueD" class="">Fixed, tidak dapat diubah</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8067-a2db-f8c71ef00e50"><td id="GLKC" class="">Label Maksimum</td><td id="TOSO" class="">label_max</td><td id="[`=f" class="">String</td><td id="y::B" class="">Yes</td><td id="NueD" class="">Fixed, tidak dapat diubah</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-80c2-979e-db940970fdd5"><td id="GLKC" class="">Dipasang di</td><td id="TOSO" class="">attached_modules_count</td><td id="[`=f" class="">Integer</td><td id="y::B" class="">Computed</td><td id="NueD" class="">Jumlah modul yang menggunakan pertanyaan ini</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="351e039b-d7dc-8086-ac07-e6086c9bbedc" class=""><strong>Pertanyaan Opsional (Configurable)</strong></h3></div><div style="display:contents" dir="ltr"><table id="351e039b-d7dc-8010-9012-fe5a8da3062f" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8036-930c-d8af188183ce"><th id="cgtO" class="simple-table-header-color simple-table-header">Field</th><th id="zeHU" class="simple-table-header-color simple-table-header">Variable</th><th id="W~ax" class="simple-table-header-color simple-table-header">Type</th><th id="A:Eb" class="simple-table-header-color simple-table-header">Mandatory</th><th id="A~=Y" class="simple-table-header-color simple-table-header">Validation</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8014-9628-f33b5321af64"><td id="cgtO" class="">Judul Pertanyaan</td><td id="zeHU" class="">question_label</td><td id="W~ax" class="">String</td><td id="A:Eb" class="">Yes</td><td id="A~=Y" class="">Maks 255 char, unik global (non-archived)</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8073-9c43-f29ed7447ede"><td id="cgtO" class="">Deskripsi</td><td id="zeHU" class="">question_description</td><td id="W~ax" class="">String</td><td id="A:Eb" class="">No</td><td id="A~=Y" class="">Maks 500 char</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-80c2-b205-fcfe83a31769"><td id="cgtO" class="">Is Mandatory</td><td id="zeHU" class="">is_mandatory</td><td id="W~ax" class="">Boolean</td><td id="A:Eb" class="">Yes</td><td id="A~=Y" class="">FALSE (fixed untuk opsional)</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8013-a12a-fca413c20788"><td id="cgtO" class="">Skala Minimum</td><td id="zeHU" class="">scale_min</td><td id="W~ax" class="">Integer</td><td id="A:Eb" class="">Yes</td><td id="A~=Y" class="">1 (fixed)</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-80d2-8c43-f9e5e9f983cc"><td id="cgtO" class="">Skala Maksimum</td><td id="zeHU" class="">scale_max</td><td id="W~ax" class="">Integer</td><td id="A:Eb" class="">Yes</td><td id="A~=Y" class="">Range 5-10, configurable</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-8034-bcec-d9fdcc73dbdf"><td id="cgtO" class="">Label Minimum</td><td id="zeHU" class="">label_min</td><td id="W~ax" class="">String</td><td id="A:Eb" class="">Yes</td><td id="A~=Y" class="">Maks 100 char, custom</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-80ee-ba3c-df317a8fbbfc"><td id="cgtO" class="">Label Maksimum</td><td id="zeHU" class="">label_max</td><td id="W~ax" class="">String</td><td id="A:Eb" class="">Yes</td><td id="A~=Y" class="">Maks 100 char, custom</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-807f-a460-ec85ec510858"><td id="cgtO" class="">Deleted At</td><td id="zeHU" class="">deleted_at</td><td id="W~ax" class="">Timestamp</td><td id="A:Eb" class="">No</td><td id="A~=Y" class="">NULL = aktif, NOT NULL = diarsipkan</td></tr></div><div style="display:contents" dir="ltr"><tr id="351e039b-d7dc-80f2-abd3-ccb739baa297"><td id="cgtO" class="">Dipasang di</td><td id="zeHU" class="">attached_modules_count</td><td id="W~ax" class="">Integer</td><td id="A:Eb" class="">Computed</td><td id="A~=Y" class="">Jumlah modul yang menggunakan pertanyaan ini</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="351e039b-d7dc-80e6-a619-ec2d3ba81901"/></div><div style="display:contents" dir="auto"><h2 id="351e039b-d7dc-80fb-83c1-c9b26472b3ba" class=""><strong>Acceptance Criteria &amp; Test Scenarios</strong></h2></div><div style="display:contents" dir="auto"><h3 id="351e039b-d7dc-80c7-8443-d62466ca2c20" class=""><strong>AC-1.1: Admin dapat melihat pertanyaan wajib (read-only)</strong></h3></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8037-a3d3-d08be868b693" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-8033-996d-e45c85b98e14" class=""><strong>Scenario 1.1-Positive:</strong> Admin Sevima melihat 3 pertanyaan wajib yang tidak dapat diedit</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="351e039b-d7dc-8071-bc92-fa56d18c37bf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given saya berada di halaman Manajemen Pertanyaan  Then saya melihat 3 pertanyaan wajib: Kemudahan Penggunaan, Kesediaan Merekomendasikan, Kualitas Layanan Tim Sevima  When saya membuka halaman Manajemen Prospek  And pertanyaan wajib hanya memiliki icon View (tidak ada Edit/Archive)</code></pre></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-80d2-9714-dd60e6a256c7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-80f7-9020-cbb32d3fd41e" class=""><strong>Scenario 1.1-Negative:</strong> Gagal mengedit pertanyaan wajib</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-80aa-89c2-f4408438d534" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given saya berada di halaman Manajemen Pertanyaan  When saya mencoba mengedit pertanyaan wajib &quot;Kemudahan Penggunaan&quot;  Then tidak ada opsi Edit yang tersedia  And hanya ada icon view</code></pre></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-80a6-a74d-f9618586b92d" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-80ea-987e-c4c08d663b94" class=""><strong>Scenario 1.1-Negative-2:</strong> Gagal mengarsipkan pertanyaan wajib</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-80bf-a569-ceffc4f27792" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given saya berada di halaman Manajemen Pertanyaan  When saya mencoba mengarsipkan pertanyaan wajib  Then tidak ada opsi Archive yang tersedia</code></pre></div><div style="display:contents" dir="auto"><h3 id="351e039b-d7dc-80b1-8f8a-f02a7c606b0b" class=""><strong>AC-1.2: Admin dapat membuat pertanyaan opsional baru</strong></h3></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-80a4-93f9-ec057331b641" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-80d6-9ddd-eafb71c635f7" class=""><strong>Scenario 1.2-Positive:</strong> Admin Sevima berhasil membuat pertanyaan opsional baru</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-80b1-b496-c1f2113a42db" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given saya berada di halaman Manajemen Pertanyaan  When saya mengisi label &quot;Kecepatan Respon Sistem&quot;, scale_max = 7, label_min = &quot;Sangat Lambat&quot;, label_max = &quot;Sangat Cepat&quot;  And saya klik Simpan  Then pertanyaan baru muncul di daftar pertanyaan opsional  And pertanyaan tersedia untuk dipasang ke role di Manajemen Role</code></pre></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-806e-9257-efb36087d842" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-809f-848c-faf3926acec2" class=""><strong>Scenario 1.2-Negative:</strong> Gagal membuat pertanyaan dengan label duplikat</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-801c-a6d7-ff30bad6216b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given saya sudah ada pertaanyaan dengan label &quot;Kecepatan Sistem&quot;  When saya mencoba membuat pertanyaan dengan label yang sama  Then muncul pesan error &quot;Label pertanyaan sudah digunakan&quot;</code></pre></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8081-b9fd-cc32f14e126f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-8025-b3e5-d96b9b2ee900" class=""><strong>Scenario 1.2-Negative-2:</strong> Gagal menyimpan scale_max di luar range</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-80d8-9625-dbf7522370c4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given saya membuat pertanyaan opsional baru  When saya memasukkan scale_max = 15  Then muncul pesan &quot;Skala maksimal harus dalam rentang 5 hingga 10&quot;</code></pre></div><div style="display:contents" dir="auto"><h3 id="351e039b-d7dc-808d-844a-d1adcdc081d2" class=""><strong>AC-1.3: Admin dapat mengedit pertanyaan opsional</strong></h3></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8081-8466-e74256d9c08a" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-8039-a99c-c554ac53dfd9" class=""><strong>Scenario 1.3-Positive:</strong> Admin Sevima berhasil mengedit pertanyaan opsional</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-801d-b83f-c685b323b8ec" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given terdapat pertanyaan opsional &quot;Kecepatan Respon Sistem&quot;  When saya mengubah label menjadi &quot;Kecepatan Sistem&quot; dan scale_max menjadi 10  And saya klik Simpan  Then perubahan tersimpan</code></pre></div><div style="display:contents" dir="auto"><h3 id="351e039b-d7dc-805d-b12b-f4b12f84ea02" class=""><strong>AC-1.4: Admin dapat mengarsipkan dan me-restore pertanyaan opsional</strong></h3></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-80da-b3f7-cb311b0a73cb" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-8050-b684-d72fba3ce65d" class=""><strong>Scenario 1.4-Positive:</strong> Admin Sevima berhasil mengarsipkan pertanyaan opsional</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-8032-953d-c88f2f28a561" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given terdapat pertanyaan opsional &quot;Kecepatan Sistem&quot;  When saya klik icon Archive (orange)  And saya konfirmasi di modal  Then pertanyaan berpindah ke tab &quot;Diarsipkan&quot;  And pertanyaan tidak muncul di pilihan saat konfigurasi role/modul</code></pre></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-80ac-834a-c4c457e756d6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-80cc-b7df-ddfff37c857c" class=""><strong>Scenario 1.4-Positive-2:</strong> Admin Sevima berhasil me-restore pertanyaan yang diarsipkan</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-8073-90d0-d04ce0f2042e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given terdapat pertanyaan diarsipkan &quot;Kecepatan Sistem&quot;  When saya klik icon Restore  And saya konfirmasi di modal  Then pertanyaan kembali ke tab &quot;Opsional&quot;  And pertanyaan tersedia untuk dipasang ke role</code></pre></div><div style="display:contents" dir="auto"><h3 id="351e039b-d7dc-8064-b7b4-ee73b20193a2" class=""><strong>AC-1.5: Admin dapat melihat daftar modul yang menggunakan pertanyaan</strong></h3></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-807c-905c-fa9c4150d3f8" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-8040-a3dd-c330de5cf9dd" class=""><strong>Scenario 1.5-Positive:</strong> Admin Sevima melihat daftar modul yang menggunakan pertanyaan</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-807c-8ab7-caf0fbed3bfc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given pertanyaan &quot;Kecepatan Respon&quot; dipasang di 5 modul  When saya klik &quot;5 modul&quot; pada kolom &quot;Dipasang di&quot;  Then muncul popup modal dengan daftar modul dalam format accordion collapsible</code></pre></div><div style="display:contents" dir="auto"><ul id="351e039b-d7dc-8024-9b37-e90d26057b4f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><p id="351e039b-d7dc-8035-8cb7-f037e14c48f6" class=""><strong>Scenario 1.5-Positive-2:</strong> Admin Sevima melihat pertanyaan yang belum dipasang</p></div><div style="display:contents" dir="auto"><pre id="351e039b-d7dc-8073-a0b3-cdb1b2f935a4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Given pertanyaan &quot;Kelengkapan Fitur&quot; belum dipasang di modul manapun  Then kolom &quot;Dipasang di&quot; menampilkan &quot;0 modul&quot; sebagai teks biasa (tidak clickable)</code></pre></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

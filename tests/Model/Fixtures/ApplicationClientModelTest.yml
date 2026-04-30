@@ -1,0 +1,62 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      application_id : 'dependency.application'
+      code : 'IieeK3kTl4'
+      name : 'aperiam'
+      is_active : true
+    expected : null
+invalidDataset:
+#application_id
+  - case : 'application_id is required'
+    input :
+      application_id : null
+      code : 'WJf4oVfUeg'
+      name : 'omnis'
+      is_active : true
+    expected : 'The application id field is required.'
+  - case : 'application_id from applications'
+    input :
+      application_id : '0'
+      code : 'S3UVp9OsID'
+      name : 'nihil'
+      is_active : true
+    expected : 'The selected application id is invalid.'
+#code
+  - case : 'code is required'
+    input :
+      application_id : 'dependency.application'
+      code : null
+      name : 'at'
+      is_active : true
+    expected : 'The code field is required.'
+  - case : 'code max 255'
+    input :
+      application_id : 'dependency.application'
+      code : 'f9g2oWze9Bl9InhcPTPI9c15jrG76eeTO61HYDcWLHaXkYysD21aJT0zLMwUfDqf3GoRqKS4aPnpezPvRNo2GqQyrRgt1UA41rPFDQ5aXMTQgbaSCVtepMPiPpXv8bCJF7EqyBqPfZMylDeQTFvzpLtemdBNTH6fC40KNNIzzUeSWFhjx6B1n3FC9WP4S4nrnnLw7sMNudfLFLNAhf8Fsn2CDmvctvD179KWqc4FxASjpnAEanjvyLJAsJOuTi93'
+      name : 'ipsa'
+      is_active : true
+    expected : 'The code field must not be greater than 255 characters.'
+#name
+  - case : 'name is required'
+    input :
+      application_id : 'dependency.application'
+      code : 'IUPHfXCf4I'
+      name : null
+      is_active : true
+    expected : 'The name field is required.'
+  - case : 'name max 255'
+    input :
+      application_id : 'dependency.application'
+      code : '6EMDgirgEF'
+      name : 'GCzYpe5i3U0aB0tv62mKwdYlNOE86votze9TR3jymK2AHnL18s6MpgnCQ1hj3dOZWukdvhaJLP0BEb64oBrsshGkJNodAwVKv3CXfYRoxPZ1XyuOc2FBLqmCCwwGkrpurqJ22jx9XxQAU0b4IYh3Ile9I9jXuxoLgGvow0CuBP1pqnUyxehgKfE5OAD8rocE1AP9V9gZOuct3jWmyQcYT6udVRqKGCMZTUyRDmWquZBoq1vsU5lDPXXwLUyowY8N'
+      is_active : true
+    expected : 'The name field must not be greater than 255 characters.'
+#is_active
+  - case : 'is_active is boolean'
+    input :
+      application_id : 'dependency.application'
+      code : 'IUPHfXCf4I'
+      name : 'omnis'
+      is_active : 'true'
+    expected : 'The is active field must be true or false.'

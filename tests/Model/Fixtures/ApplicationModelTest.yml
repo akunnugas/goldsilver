@@ -1,0 +1,68 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      name : 'Tennessee'
+      application_id : '71fadc24-d549-4edf-ac45-57abf830db86'
+      application_secret : 'qDZsGTwRHb'
+      cms_sync_service: 'siakad'
+    expected : null
+invalidDataset:
+#name
+  - case : 'name is required'
+    input :
+      name : null
+      application_id : 'd91f7575-b5fc-4f52-9d37-3c71e4c5bee8'
+      application_secret : 'QS90Kd0MeG'
+      cms_sync_service: 'siakad'
+    expected : 'The name field is required.'
+  - case : 'name max 255'
+    input :
+      name : 'BMFtlA6LXxZM8GQ5qToaMhXYZyf8QTQzOWEHCwWDWQUSk9yue74hMVVbTCfGbElwAezgdMskAXaBpf0Co0kgdqDENISI2CDVArbMKDVsnEKyS3UKzxXKSpYpyuGP5G8f4baEKru52PuRZIJjnH7eSWhdVtY7qqFO5NuygE06CfzdRk2hi668ZUB0a2HBqwhL2UoHMaeHOGC9R31a3Ov7bBitp6aN4XGlY20seFv8KCl1tPuPI20haQqzZa0MpUmw'
+      application_id : '947f531a-9f7b-4826-93de-386ebf018948'
+      application_secret : 'DyPuEyIhFl'
+      cms_sync_service: 'siakad'
+    expected : 'The name field must not be greater than 255 characters.'
+#application_id
+  - case : 'application_id is required'
+    input :
+      name : 'Connecticut'
+      application_id : null
+      application_secret : 'Qf29YjEGTh'
+      cms_sync_service: 'siakad'
+    expected : 'The application id field is required.'
+  - case : 'application_id is uuid'
+    input :
+      name : 'Minnesota'
+      application_id : 'AimIPqqVMv'
+      application_secret : 'E28rPiGWF2'
+      cms_sync_service: 'siakad'
+    expected : 'The application id field must be a valid UUID.'
+  - case : 'application_id is unique'
+    input :
+      name : 'Illinois'
+      application_id : 'unique'
+      application_secret : '5HhvvVi2RA'
+      cms_sync_service: 'siakad'
+    expected : 'The application id has already been taken.'
+#application_secret
+  - case : 'application_secret is required'
+    input :
+      name : 'Delaware'
+      application_id : 'bd1d8e2b-6bcc-484a-8ed3-19210b99d061'
+      application_secret : null
+      cms_sync_service: 'siakad'
+    expected : 'The application secret field is required.'
+  - case : 'application_secret max 155'
+    input :
+      name : 'Tennessee'
+      application_id : 'a897abe6-2bf9-4700-90de-714512d040a5'
+      application_secret : 'epFgTzNTpg0EOnVTXpGMVwUeCfg6WKNDBQE4W23T2yL4hdp2Tve7XcEzViKd049eVV6SLUcEd7T4sqTCXQMo2yT72z3p1EroMp4SIWMo829n4kFJJ74ltXtXDWz1GKj5WNYxnW8CFdRumpRoLVGk1C4q2i3h'
+      cms_sync_service: 'siakad'
+    expected : 'The application secret field must not be greater than 155 characters.'
+  - case : 'application_secret is unique'
+    input :
+      name : 'Rhode Island'
+      application_id : '4c6efc7c-294b-4662-b0c4-35135c41ed23'
+      application_secret : 'unique'
+      cms_sync_service: 'siakad'
+    expected : 'The application secret has already been taken.'

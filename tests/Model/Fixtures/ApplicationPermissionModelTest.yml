@@ -1,0 +1,29 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      application_id : 'dependency.application'
+      user_id : 'dependency.user'
+    expected : null
+invalidDataset:
+#application_id
+  - case : 'application id is required'
+    input :
+      application_id : null
+      user_id : 'dependency.user'
+    expected : 'The application id field is required.'
+  - case : 'application id from applications'
+    input :
+      application_id : '0'
+      user_id : 'dependency.user'
+    expected : 'The selected application id is invalid.'
+#user_id
+  - case : 'user_id is required'
+    input :
+      application_id : 'dependency.application'
+      user_id : null
+    expected : 'The user id field is required.'
+  - case : 'user_id from users'
+    input :
+      application_id : 'dependency.application'
+      user_id : '0'
+    expected : 'The selected user id is invalid.'

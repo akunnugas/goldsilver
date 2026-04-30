@@ -1,0 +1,29 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      application_user_id : 'dependency.applicationUser'
+      role_code : 'tempora'
+    expected : null
+invalidDataset:
+#application_user_id
+  - case : 'application_user_id is required'
+    input :
+      application_user_id : null
+      role_code : 'laborum'
+    expected : 'The application user id field is required.'
+  - case : 'application_user_id from application_users'
+    input :
+      application_user_id : '0'
+      role_code : 'quia'
+    expected : 'The selected application user id is invalid.'
+#role_code
+  - case : 'role_code is required'
+    input :
+      application_user_id : 'dependency.applicationUser'
+      role_code : null
+    expected : 'The role code field is required.'
+  - case : 'role_code max 100'
+    input :
+      application_user_id : 'dependency.applicationUser'
+      role_code : 'v9PQ2B9zk1Xui3W4MSgEOHf2W66KwAR9y4Y8TnCKnKnGojif9cgldodyceNy6dkG32eJd6FM6C3P9w5eTOF4Inl2d0IzxpaIcgSwk'
+    expected : 'The role code field must not be greater than 100 characters.'

@@ -1,0 +1,47 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      application_users_role_id : 'dependency.applicationUsersRole'
+      navigation_step_id : 'dependency.navigationStep'
+      is_done : true
+    expected : null
+invalidDataset:
+#application_users_role_id
+  - case : 'application_users_role_id is required'
+    input :
+      application_users_role_id : null
+      navigation_step_id : '3'
+      is_done : true
+    expected : 'The application users role id field is required.'
+  - case : 'application_users_role_id from application_users_roles'
+    input :
+      application_users_role_id : '0'
+      navigation_step_id : '4'
+      is_done : true
+    expected : 'The selected application users role id is invalid.'
+#navigation_step_id
+  - case : 'navigation_step_id is required'
+    input :
+      application_users_role_id : 'dependency.applicationUsersRole'
+      navigation_step_id : null
+      is_done : false
+    expected : 'The navigation step id field is required.'
+  - case : 'navigation_step_id from navigation_steps'
+    input :
+      application_users_role_id : 'dependency.applicationUsersRole'
+      navigation_step_id : '0'
+      is_done : false
+    expected : 'The selected navigation step id is invalid.'
+#is_done
+  - case : 'is_done is required'
+    input :
+      application_users_role_id : 'dependency.applicationUsersRole'
+      navigation_step_id : 'dependency.navigationStep'
+      is_done : null
+    expected : 'The is done field is required.'
+  - case : 'is_done is boolean'
+    input :
+      application_users_role_id : 'dependency.applicationUsersRole'
+      navigation_step_id : 'dependency.navigationStep'
+      is_done : 'Valid'
+    expected : 'The is done field must be true or false.'

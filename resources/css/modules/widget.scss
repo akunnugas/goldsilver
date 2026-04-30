@@ -1,0 +1,406 @@
+.navigation-widget-show-hide {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 18px;
+    color: #2f3640;
+    border: none;
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+    margin: 16px 0px;
+    background-color: #FFFFFF;
+    border: 1px solid rgb(182, 187, 197);
+
+    &:hover {
+        background-color: #dcdde1;
+    }
+
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    p {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+}
+
+#nav-widget {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    a,
+    div,
+    button,
+    input,
+    p {
+        font-family: 'Poppins', sans-serif !important;
+        margin: 0 !important;
+    }
+
+    background: $primary-color;
+    border-radius: 8px;
+    position: relative;
+
+    .navigation-widget-scroll-next {
+        position: absolute;
+        padding: 0px 6px;
+        height: 100%;
+        right: 0px;
+        display: flex;
+        top: 0;
+        border-radius: 0px 8px 8px 0px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(3px);
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 600;
+    }
+
+    .navigation-widget-scroll-prev {
+        position: absolute;
+        padding: 0px 6px;
+        height: 100%;
+        left: 0px;
+        display: flex;
+        top: 0;
+        border-radius: 8px 0px 0px 8px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(3px);
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 600;
+    }
+
+    .navigation-widget__guide-float {
+        position: absolute;
+        right: 0;
+        z-index: 1;
+        opacity: .1;
+    }
+
+    .navigation-widget-header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 16px 0px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        &__title {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+
+            color: #FFFFFF;
+        }
+
+        &__button {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 18px;
+            color: #FFFFFF;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            padding: 8px 14px;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease-in-out;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.279);
+            }
+        }
+    }
+
+    #navigation-widget {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        justify-content: left;
+        align-items: inherit;
+        gap: 12px;
+        padding: 16px 0px;
+        transition: all 0.3s ease-in-out;
+
+        &::-webkit-scrollbar {
+            width: 0px;
+            height: 0px;
+            background: transparent;
+        }
+
+        @media screen and (min-width: $smaller-media) and (max-width: $tablet-media) {
+            justify-content: center;
+        }
+
+        &.show-all {
+            flex-wrap: wrap;
+            padding: 16px 18px !important;
+            transition: all 0.3s ease-in-out;
+
+            .navigation-widget-title {
+                display: none;
+            }
+
+            .navigation-items {
+                display: flex !important;
+                box-sizing: border-box;
+                flex-shrink: unset !important;
+                // calc on navigation-widget full width only 5 item
+                width: calc(100% / 5 - 12px) !important;
+
+                &.show-more {
+                    display: none !important;
+                }
+
+                @media screen and (max-width: $mobile-media) {
+                    width: 100% !important;
+                }
+
+                @media screen and (min-width: $mobile-media) and (max-width: $tablet-media) {
+                    width: calc(100% / 2 - 12px) !important;
+                }
+
+                @media screen and (min-width: $tablet-media) and (max-width: $desktop-media) {
+                    width: calc(100% / 3 - 12px) !important;
+                }
+            }
+        }
+
+        .navigation-widget-title {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+            width: 150px;
+            flex-shrink: 0;
+            padding-left: 16px;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+
+            svg {
+                position: absolute;
+                left: 0;
+                bottom: -17px;
+            }
+
+            @media screen and (max-width: $smaller-media) {
+                display: none;
+            }
+        }
+
+        .navigation-items {
+            display: flex;
+            flex-shrink: 0;
+            flex-direction: column;
+            padding: 12px 16px;
+            gap: 10px;
+
+            width: 208px;
+
+            background: $white-color;
+            border: 1px solid $border-color;
+            border-radius: 8px;
+
+            z-index: 2;
+            transition: all 0.15s ease-in-out;
+
+            // hide node 7 to last node
+            &:nth-child(n+9) {
+                display: none;
+            }
+
+            &:hover {
+                outline: 2.5px solid #ABC9F5;
+
+                // Now is not use
+                // .navigation-section__bottom .navigation-section__bottom_start {
+                //     color: #0C4781 !important;
+                // }
+
+                &.show-more {
+                    button {
+                        color: #0C4781;
+                    }
+                }
+            }
+
+            &.show-more {
+                justify-content: center;
+                align-items: center;
+                display: flex !important;
+
+                button {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 600;
+                    font-size: 12px;
+                    line-height: 18px;
+                    background-color: transparent;
+                    border: none;
+                    cursor: pointer;
+
+                    color: $primary-color;
+                }
+            }
+        }
+
+        padding-right: 50px !important;
+
+        @media screen and (max-width: $smaller-media) {
+            padding-left: 20px !important;
+        }
+
+        // Now is not needed
+        // @media screen and (max-width: $smaller-media) {
+        //     width: 100%;
+        // }
+
+        // @media screen and (min-width: $smaller-media) and (max-width: $tablet-media) {
+        //     width: 40%;
+        // }
+
+        // @media screen and (min-width: $tablet-media) and (max-width: $desktop-media) {
+        //     width: 215px;
+        // }
+
+        .navigation-title {
+            font-style: normal;
+            font-weight: 600;
+            font-size: 13px;
+            line-height: 16px;
+            color: $gray-color;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .navigation-subtitle {
+            font-style: normal;
+            font-weight: normal;
+            font-size: 11px;
+            line-height: 16px;
+            color: $muted-color;
+        }
+
+        .navigation-progress {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .navigation-progress__status {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+
+                .navigation-progress__text {
+                    font-style: normal;
+                    font-weight: 400;
+                    font-size: 11px;
+                    line-height: 16px;
+                    color: $gray-color;
+                }
+
+                .navigation-progress__status-text {
+                    font-style: normal;
+                    font-weight: 500;
+                    font-size: 11px;
+                    line-height: 16px;
+                    color: #6C737F;
+                }
+            }
+
+            .navigation-progress__bar {
+                width: 100%;
+                height: 4px;
+                background: #F4F6F8;
+                border-radius: 4px;
+
+                .navigation-progress__bar-fill {
+                    height: 100%;
+                    width: 0;
+                    background: $primary-color;
+                    border-radius: 4px;
+                    transition: all ease-in-out 0.5s;
+                }
+            }
+        }
+
+        .underline {
+            border: 1px solid $border-color;
+        }
+
+        .navigation-section__bottom {
+            display: flex;
+            flex-direction: row;
+            justify-content: end;
+            align-items: center;
+
+            .navigation-section__bottom_guide {
+                gap: 4px;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                padding: 3px 6px;
+                background: #F4F6F8;
+                border-radius: 4px;
+
+                font-family: 'Poppins';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 11px;
+                line-height: 16px;
+                color: #6C737F;
+            }
+
+            .navigation-section__bottom_start {
+                font-style: normal;
+                font-weight: 600;
+                font-size: 12px;
+                line-height: 18px;
+
+                text-align: right;
+
+                color: $primary-color;
+                width: fit-content;
+
+                border: none;
+                background-color: transparent;
+                cursor: pointer;
+
+                &:hover {
+                    color: #0C4781 !important;
+                }
+            }
+        }
+    }
+}

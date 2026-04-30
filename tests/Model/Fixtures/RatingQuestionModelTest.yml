@@ -1,0 +1,113 @@
+validDataset:
+  - case: 'valid optional question'
+    input:
+      question: 'Kecepatan Respon Sistem'
+      question_description: 'Seberapa cepat sistem merespons permintaan Anda?'
+      is_mandatory: false
+      scale_min: 1
+      scale_max: 7
+      label_min: 'Sangat Lambat'
+      label_max: 'Sangat Cepat'
+      question_type: 'optional'
+      question_category: null
+      position_order: 1
+      created_by: 'admin@sevima.com'
+      updated_by: 'admin@sevima.com'
+    expected: null
+
+  - case: 'valid optional question scale 5'
+    input:
+      question: 'Kelengkapan Fitur'
+      question_description: null
+      is_mandatory: false
+      scale_min: 1
+      scale_max: 5
+      label_min: 'Sangat Tidak Lengkap'
+      label_max: 'Sangat Lengkap'
+      question_type: 'optional'
+      question_category: null
+      position_order: 2
+      created_by: null
+      updated_by: null
+    expected: null
+
+  - case: 'valid mandatory question'
+    input:
+      question: 'Kemudahan Penggunaan (CES)'
+      question_description: 'Seberapa mudah Anda menggunakan fitur ini?'
+      is_mandatory: true
+      scale_min: 1
+      scale_max: 5
+      label_min: 'Sangat Sulit'
+      label_max: 'Sangat Mudah'
+      question_type: 'mandatory'
+      question_category: 'CES'
+      position_order: 1
+      created_by: null
+      updated_by: null
+    expected: null
+
+invalidDataset:
+  - case: 'question is required'
+    input:
+      question: null
+      question_description: null
+      is_mandatory: false
+      scale_min: 1
+      scale_max: 5
+      label_min: 'Min'
+      label_max: 'Max'
+      question_type: 'optional'
+      question_category: null
+      position_order: 1
+      created_by: null
+      updated_by: null
+    expected: 'The question field is required.'
+
+  - case: 'question max 255 characters'
+    input:
+      question: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+      question_description: null
+      is_mandatory: false
+      scale_min: 1
+      scale_max: 5
+      label_min: 'Min'
+      label_max: 'Max'
+      question_type: 'optional'
+      question_category: null
+      position_order: 1
+      created_by: null
+      updated_by: null
+    expected: 'The question field must not be greater than 255 characters.'
+
+  - case: 'scale_min is required'
+    input:
+      question: 'Pertanyaan Test Scale Min'
+      question_description: null
+      is_mandatory: false
+      scale_min: null
+      scale_max: 5
+      label_min: 'Min'
+      label_max: 'Max'
+      question_type: 'optional'
+      question_category: null
+      position_order: 1
+      created_by: null
+      updated_by: null
+    expected: 'The scale min field is required.'
+
+  - case: 'scale_max is required'
+    input:
+      question: 'Pertanyaan Test Scale Max'
+      question_description: null
+      is_mandatory: false
+      scale_min: 1
+      scale_max: null
+      label_min: 'Min'
+      label_max: 'Max'
+      question_type: 'optional'
+      question_category: null
+      position_order: 1
+      created_by: null
+      updated_by: null
+    expected: 'The scale max field is required.'

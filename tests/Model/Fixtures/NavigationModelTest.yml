@@ -1,0 +1,108 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      navigation_code : 'efa9234c-aa9b-4ce5-8903-fddcc3e0290f'
+      title : 'Ducimus iste dolor.'
+      subtitle : 'Voluptatem iste numquam dolor necessitatibus incidunt dignissimos dicta amet ab.'
+      order : '9'
+      file_url : 'http://www.skiles.com/corporis-exercitationem-sit-qui-reprehenderit-voluptate'
+      module_id : 'dependency.module'
+      is_published : false
+    expected : null
+invalidDataset:
+#title
+  - case : 'title is required'
+    input :
+      navigation_code : '88716c02-0346-4469-bd61-e7baf47e7156'
+      title : null
+      subtitle : 'Nihil velit qui et in doloribus sit voluptatem aliquam voluptatum qui.'
+      order : '35'
+      file_url : 'http://www.klocko.com/quidem-magnam-maxime-nihil-et'
+      module_id : 'dependency.module'
+      is_published : false
+    expected : 'The title field is required.'
+  - case : 'title max 255'
+    input :
+      navigation_code : '0147023d-5168-4646-b1b3-c448018be823'
+      title : 'xHKePNh4yXzVFyuUplbvxtpHkvgo3KuPkVkwkDZ6tC3LBjdwrGeubEm5xary8p9BhVyJwCXpeWMb6vxGDCxtdtTtz7jW2rkmXmYSIJYT3KwtHbCwOH3EaUON35b530umWjjWn4SXRvA3QivlloB4aBfQUS2h3QcRR9XtnErnVh9QTkLs4znZBZXmZ4dNVfI6Ad9F7PXRBekIx4meAcR7U5uq8yb1vp2941mPI50iD8AchjXvLA2Thv6MT4r5bycu'
+      subtitle : 'Libero minus aut voluptas cupiditate ut aut aliquam aut sint.'
+      order : '18'
+      file_url : 'http://hegmann.com/repudiandae-quidem-similique-rerum-et-quae-vitae.html'
+      module_id : 'dependency.module'
+      is_published : true
+    expected : 'The title field must not be greater than 255 characters.'
+#subtitle
+  - case : 'subtitle max 255'
+    input :
+      navigation_code : 'e7c08ffc-4f07-4b0e-9aa2-83a1c7161cbe'
+      title : 'Harum est quas sed.'
+      subtitle : 'oJZROfXVjUJmt6r2kL2GX6oCLzIrM3WIF4cP4f1N9bi1dMQnKOVsomzBfaRM2IjKRIhjeLzZSC7dz4oGjzKb3L7YaoJ2kOy8nqirWCaxS8El2W6frK3sDaNlFkgWLYsjOjxD8vfipKgGWPPya0fZembgEJmMcx2DmlEoyFdWXhSEn5TVVyfhUZxWmH2bPMwTlJdfQAB9wOpjK52PGU7Dum8tnu7mbg8IjVuqTRQEFF4W2aU7RGVrUSRKF2F1DoBX'
+      order : '26'
+      file_url : 'http://www.kautzer.net/'
+      module_id : 'dependency.module'
+      is_published : false
+    expected : 'The subtitle field must not be greater than 255 characters.'
+#order
+  - case : 'order is integer'
+    input :
+      navigation_code : 'f2858e26-2f5b-41df-aca2-19fd7cdda116'
+      title : 'Sapiente odio quibusdam.'
+      subtitle : 'Illum assumenda odit et assumenda accusamus dolor recusandae voluptates.'
+      order : 'A'
+      file_url : 'http://mitchell.org/sequi-et-velit-atque-praesentium-laborum-illo'
+      module_id : 'dependency.module'
+      is_published : false
+    expected : 'The order field must be an integer.'
+#file_url
+  - case : 'file_url max 255'
+    input :
+      navigation_code : '83b0142c-aa0d-40b0-b2f2-9fb34b09d4c1'
+      title : 'Incidunt explicabo debitis laboriosam molestiae.'
+      subtitle : 'Aut culpa architecto rem nobis quis qui facere quaerat.'
+      order : '57'
+      file_url : 'lotOhcDZcxIZbFMAe33hCE1ahGnyED2Lm5ollmbVQUGJLlztnPfwTHp78tpW8HvgUSZNlQh77VAY8UGXeCydbs9vu5xsI3fXInKSYITEL1dk5DsXG4LNWndpg8P4OIndasJu99luXtFCTO6EMSNvttsSt9Ww8qpLem1LVkfir7361aNaQwo5T8RHBvlU6LntD4K2lFr1pAZ3FRDVmynX1NCmhBsLTskU9zJlY2f8xLaxTtQcDVw4htDbqL1HKKTk'
+      module_id : 'dependency.module'
+      is_published : true
+    expected : 'The file url field must not be greater than 255 characters.'
+#module_id
+  - case : 'module_id is required'
+    input :
+      navigation_code : '8880e12b-55f5-4ed3-b45d-b46bf0f0fd67'
+      title : 'Omnis voluptatem voluptatum.'
+      subtitle : 'Dolorum non quam odio et et qui.'
+      order : '81'
+      file_url : 'https://koelpin.net/veniam-dolor-deleniti-earum-sequi-suscipit-explicabo.html'
+      module_id : null
+      is_published : true
+    expected : 'The module id field is required.'
+  - case : 'module_id from modules'
+    input :
+      navigation_code : 'dab88fcd-da97-419c-946b-e66804bdb7de'
+      title : 'Et voluptatem odit.'
+      subtitle : 'Reiciendis culpa occaecati dolore nihil non aut ut.'
+      order : '25'
+      file_url : 'http://www.ward.com/assumenda-aut-ipsum-architecto-laboriosam-repellat-est-officiis'
+      module_id : '0'
+      is_published : true
+    expected : 'The selected module id is invalid.'
+#is_published
+  - case : 'is_published is required'
+    input :
+      navigation_code : '6b315fad-4752-49f7-8686-181692eb1aa9'
+      title : 'Vel aut consequuntur neque.'
+      subtitle : 'Quaerat porro eos enim earum fugit distinctio est sit voluptatem minima ipsum.'
+      order : '70'
+      file_url : 'https://ruecker.net/a-cupiditate-vel-dolore-libero-est-sed-eos.html'
+      module_id : 'dependency.module'
+      is_published : null
+    expected : 'The is published field is required.'
+  - case : 'is_published is boolean'
+    input :
+      navigation_code : '7764b451-f7fc-4557-80fc-5a8827534880'
+      title : 'Adipisci dolorem voluptatem.'
+      subtitle : 'Veritatis qui et omnis sequi dignissimos molestiae.'
+      order : '73'
+      file_url : 'http://prohaska.com/et-dolores-deserunt-ipsa-ipsa-quam'
+      module_id : 'dependency.module'
+      is_published : 'Valid'
+    expected : 'The is published field must be true or false.'

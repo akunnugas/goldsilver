@@ -1,0 +1,69 @@
+validDataset:
+  - case : 'valid input'
+    input :
+      name : 'explicabo'
+      application_id : 'dependency.application'
+      module_code : 'perspiciatis'
+      base_path : '/repudiandae'
+    expected : null
+invalidDataset:
+#name
+  - case : 'name is required'
+    input :
+      name : null
+      application_id : 'dependency.application'
+      module_code : 'consectetur'
+      base_path : '/nihil/explicabo'
+    expected : 'The name field is required.'
+  - case : 'name max 255'
+    input :
+      name : '2P87RnqWBThXcgytYeU8DhAFggmRCWZyLJBe0M5XmiMptrgl3ZDJU2LR40EYL1BLSwjns91VoUsRQXGgkQHty7plIlaXmL6TKflMMOeoEjNvdXK0NnCgH8ahaofQ2HekWMwuBjU71i0BisFST1d8U3Ym4YCi0g9Q15UnUX7cSXZDvTVSjWfNO7GpdoQ2un7DtAMRiC2v8udZGldv2ZM1vrvdTbDrHFSX217cLsV75lfVbiZVDCBMrGW1ne7S637M'
+      application_id : 'dependency.application'
+      module_code : 'mollitia'
+      base_path : '/esse/rerum/omnis'
+    expected : 'The name field must not be greater than 255 characters.'
+#application_id
+  - case : 'application_id is required'
+    input :
+      name : 'eos'
+      application_id : null
+      module_code : 'et'
+      base_path : '/doloribus/dolorum/iusto/et'
+    expected : 'The application id field is required.'
+  - case : 'application_id from applications'
+    input :
+      name : 'temporibus'
+      application_id : '0'
+      module_code : 'recusandae'
+      base_path : '/laboriosam/est'
+    expected : 'The selected application id is invalid.'
+#module_code
+  - case : 'module_code is required'
+    input :
+      name : 'nemo'
+      application_id : 'dependency.application'
+      module_code : null
+      base_path : '/'
+    expected : 'The module code field is required.'
+  - case : 'module_code max 155'
+    input :
+      name : 'ducimus'
+      application_id : 'dependency.application'
+      module_code : 'sdDq3uaDArreTnoTE3oULCKxv8BvJtw8P5BzZ1PnqGmBJX7mpH0nlwPkk2YyMrjSuBsnh9mDj0hG9C9AAGFkTFyZ81wx7tMxlmtJBIBmq1GjRc4DYa1Jab5sF9CROV1Q4tFbSIbim4z8paCt1ei6iFGAwh0s'
+      base_path : '/sed/adipisci/rerum'
+    expected : 'The module code field must not be greater than 155 characters.'
+#base_path
+  - case : 'base_path is required'
+    input :
+      name : 'consequatur'
+      application_id : 'dependency.application'
+      module_code : 'ut'
+      base_path : null
+    expected : 'The base path field is required.'
+  - case : 'base_path max 255'
+    input :
+      name : 'voluptatibus'
+      application_id : 'dependency.application'
+      module_code : 'eum'
+      base_path : '9CoREXVTkmNivSMy15TFPugsqbsbPJEWEHJPL8kYHr86e7a3DUCNm528jk8SFN0kDb12d1l5mj8V4G48DAICzpbyFAbL29jlc6Oqo5r5UzosO9b9nMzv7IKM4geEnq2GfWSAdQV5Rv0OpkJYxlNsdZJ2IfgC9BRXUKCTDP0EIRYP7KddvfFavKKo6U7a7Y42ptZMuPYMpJxUntdrNMdQGYOmM7txFP48Y3yYqzPEpCxRQxEGTZzE34L2Id7cLHtd'
+    expected : 'The base path field must not be greater than 255 characters.'
