@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Sasaran Kinerja - SIMKERMA | SIM Kerjasama</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/kerjasama.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo"><span class="header-logo-text">SE<span>V</span>IMA</span></div>
+        <div class="header-title">
+          <h1>SIM Kerjasama</h1>
+          <h2>Universitas SEVIMA 1</h2>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-modul"><i data-lucide="grid-3x3"></i> Modul</button>
+        <div class="user-profile">
+          <button class="user-profile-btn">
+            <div class="user-avatar"><i data-lucide="user"></i></div>
+            <span class="user-name">Muham...</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></div>
+      <div class="nav-item"><a href="kerjasama.html" class="nav-link">Kerjasama</a></div>
+      <div class="nav-item"><a href="kegiatan.html" class="nav-link">Kegiatan</a></div>
+      <div class="nav-item"><a href="mitra.html" class="nav-link">Mitra</a></div>
+      <div class="nav-item has-dropdown active">
+        <a href="#" class="nav-link active">Data Referensi <i data-lucide="chevron-down"></i></a>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Laporan <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="laporan-kerjasama.html" class="nav-dropdown-item">Laporan Kerjasama</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 0;">
+    <div class="form-layout">
+      <!-- Sidebar TOC -->
+      <aside class="form-sidebar">
+        <div class="form-sidebar-title">Table of Content</div>
+        <nav class="form-toc">
+          <a href="#informasi-sasaran" class="form-toc-item active">Informasi Sasaran Kinerja</a>
+          <a href="#informasi-indikator" class="form-toc-item">Informasi Indikator Sasaran</a>
+        </nav>
+      </aside>
+
+      <!-- Form Main -->
+      <div class="form-main">
+        <!-- Form Header -->
+        <div class="form-header">
+          <a href="ref-sasaran-kinerja.html" class="btn-back">
+            <i data-lucide="arrow-left"></i> Kembali
+          </a>
+          <div class="breadcrumb" style="padding: 0; margin: 0;">
+            <a href="index.html"><i data-lucide="home" style="width: 16px; height: 16px;"></i></a>
+            <i data-lucide="chevron-right"></i>
+            <span>Data Referensi</span>
+            <i data-lucide="chevron-right"></i>
+            <a href="ref-sasaran-kinerja.html">Sasaran Kinerja</a>
+            <i data-lucide="chevron-right"></i>
+            <span>Tambah Sasaran Kinerja</span>
+          </div>
+          <button class="btn btn-primary" type="submit">Simpan</button>
+        </div>
+
+        <h1 class="page-title" style="margin-bottom: 24px;">Tambah Sasaran Kinerja</h1>
+
+        <!-- Section: Informasi Sasaran Kinerja -->
+        <div class="form-card" id="informasi-sasaran">
+          <div class="form-card-header">
+            <i data-lucide="target"></i>
+            <h3>Informasi Sasaran Kinerja</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label class="form-label">Sasaran Kinerja <span class="required">*</span></label>
+              <input type="text" class="form-control" placeholder="Masukkan Sasaran Kinerja" value="Testing">
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label class="form-label">Keterangan</label>
+              <textarea class="form-control" placeholder="Masukkan Keterangan (opsional)"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Level</label>
+              <input type="text" class="form-control" placeholder="Masukkan Level (opsional)" value="belum tahu">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Informasi Indikator Sasaran -->
+        <div class="form-card" id="informasi-indikator">
+          <div class="form-card-header">
+            <i data-lucide="list-checks"></i>
+            <h3>Informasi Indikator Sasaran</h3>
+          </div>
+          <div class="form-card-body">
+            <!-- Indikator 1 -->
+            <div class="pj-section" id="indikator-1">
+              <h4 class="pj-title" style="margin-bottom: 16px;">Indikator 1</h4>
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label class="form-label">Indikator <span class="required">*</span></label>
+                <input type="text" class="form-control" placeholder="Masukkan Indikator" value="saya tidak tahu, apakah ini IKU yang dimaksud?">
+              </div>
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label class="form-label">Keterangan</label>
+                <textarea class="form-control" placeholder="Masukkan Keterangan (opsional)"></textarea>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Volume</label>
+                  <input type="text" class="form-control" placeholder="Masukkan Volume (opsional)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Satuan</label>
+                  <input type="text" class="form-control" placeholder="Masukkan Satuan (opsional)">
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-tambah-pj">
+              <i data-lucide="plus"></i> Tambah Indikator
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo"><span class="footer-logo-text">SE<span>V</span>IMA</span></div>
+    <p class="footer-copyright">© 2005-2026. All Rights Reserved</p>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script src="assets/kerjasama.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // TOC scroll spy
+    const tocItems = document.querySelectorAll('.form-toc-item');
+    const sections = document.querySelectorAll('.form-card[id]');
+    
+    window.addEventListener('scroll', function() {
+      let current = '';
+      sections.forEach(function(section) {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      tocItems.forEach(function(item) {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

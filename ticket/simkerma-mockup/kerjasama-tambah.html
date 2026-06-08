@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Kerjasama - SIMKERMA | SIM Kerjasama</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/kerjasama.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* LITABMAS Integration Section */
+    .badge-litabmas-section {
+      display: inline-block;
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.625rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: #0e7490;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .litabmas-info-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-radius: 8px;
+      color: #155e75;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .litabmas-info-box i {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .litabmas-info-box p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo"><span class="header-logo-text">SE<span>V</span>IMA</span></div>
+        <div class="header-title">
+          <h1>SIM Kerjasama</h1>
+          <h2>Universitas SEVIMA 1</h2>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-modul"><i data-lucide="grid-3x3"></i> Modul</button>
+        <div class="user-profile">
+          <button class="user-profile-btn">
+            <div class="user-avatar"><i data-lucide="user"></i></div>
+            <span class="user-name">Muham...</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="user-dropdown">
+            <div class="user-dropdown-header">
+              <div class="user-avatar"><i data-lucide="user"></i></div>
+              <div class="user-dropdown-info">
+                <h4>Muhammad Nur Fauzan</h4>
+                <p>Administrator PT</p>
+              </div>
+            </div>
+            <div class="user-dropdown-menu">
+              <a href="#" class="user-dropdown-item"><i data-lucide="repeat"></i> Ganti Role</a>
+              <a href="#" class="user-dropdown-item logout"><i data-lucide="log-out"></i> Keluar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></div>
+      <div class="nav-item"><a href="kerjasama.html" class="nav-link active">Kerjasama</a></div>
+      <div class="nav-item"><a href="kegiatan.html" class="nav-link">Kegiatan</a></div>
+      <div class="nav-item"><a href="mitra.html" class="nav-link">Mitra</a></div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Data Referensi <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="ref-jenis-dokumen.html" class="nav-dropdown-item">Jenis Dokumen</a>
+          <a href="ref-bentuk-kegiatan.html" class="nav-dropdown-item">Bentuk Kegiatan</a>
+          <a href="ref-sasaran-kinerja.html" class="nav-dropdown-item">Sasaran Kinerja</a>
+          <a href="ref-kriteria-mitra.html" class="nav-dropdown-item">Kriteria Mitra</a>
+          <a href="ref-sumber-dana.html" class="nav-dropdown-item">Sumber Dana</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Laporan <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="laporan-kerjasama.html" class="nav-dropdown-item">Laporan Kerjasama</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 0;">
+    <div class="form-layout-with-preview">
+      <!-- Left Side: Sidebar + Form -->
+      <div class="form-left-section">
+        <!-- Sidebar TOC (Sticky) -->
+        <aside class="form-sidebar">
+          <div class="form-sidebar-title">Table of Content</div>
+          <nav class="form-toc">
+            <a href="#upload-dokumen" class="form-toc-item active">Upload Dokumen</a>
+            <a href="#jenis-kerjasama" class="form-toc-item">Jenis & Kategori Kerjasama</a>
+            <a href="#bentuk-kerjasama" class="form-toc-item">Bentuk Kerjasama</a>
+            <a href="#litabmas-integration" class="form-toc-item">Terhubung ke LITABMAS</a>
+            <a href="#informasi-kerjasama" class="form-toc-item">Informasi Kerjasama</a>
+            <a href="#pihak-1" class="form-toc-item">Pihak 1# — Perguruan Tinggi</a>
+            <a href="#pihak-2" class="form-toc-item">Pihak 2# — Mitra</a>
+            <a href="#kelengkapan-perjanjian" class="form-toc-item">Kelengkapan Perjanjian</a>
+          </nav>
+        </aside>
+
+        <!-- Form Main -->
+        <div class="form-main">
+          <!-- Form Header -->
+          <div class="form-header">
+            <a href="kerjasama.html" class="btn-back"><i data-lucide="arrow-left"></i> Kembali</a>
+            <div class="breadcrumb" style="padding: 0; margin: 0;">
+              <a href="index.html"><i data-lucide="home" style="width: 16px; height: 16px;"></i></a>
+              <i data-lucide="chevron-right"></i>
+              <a href="kerjasama.html">Kerjasama</a>
+              <i data-lucide="chevron-right"></i>
+              <span>Tambah Kerjasama</span>
+            </div>
+          <button class="btn btn-primary" type="submit" id="btnSimpan">Simpan</button>
+        </div>
+
+        <h1 class="page-title" style="margin-bottom: 24px;">Tambah Kerjasama</h1>
+
+        <!-- Section: Upload Dokumen Kerjasama -->
+        <div class="form-card form-card-highlight" id="upload-dokumen">
+          <div class="form-card-header">
+            <i data-lucide="file-up"></i>
+            <h3>Upload Dokumen Kerjasama</h3>
+            <span class="badge-recommended">Direkomendasikan</span>
+          </div>
+          <div class="form-card-body">
+            <p class="section-description">Upload dokumen perjanjian kerjasama (MoU/MoA/IA) untuk memudahkan pengisian form. Dokumen akan ditampilkan di panel kanan sebagai referensi saat mengisi data.</p>
+            
+            <div class="upload-area" id="uploadArea">
+              <div class="upload-icon">
+                <i data-lucide="cloud-upload"></i>
+              </div>
+              <div class="upload-text">
+                <p class="upload-title">Drag & drop file di sini atau <span class="upload-browse">pilih file</span></p>
+                <p class="upload-hint">Format yang didukung: PDF, DOC, DOCX (Maks. 10MB)</p>
+              </div>
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx" style="display: none;">
+            </div>
+            
+            <!-- File Info (shown after upload) -->
+            <div class="uploaded-file-info" id="uploadedFileInfo" style="display: none;">
+              <div class="file-icon">
+                <span class="file-type-badge pdf">PDF</span>
+              </div>
+              <div class="file-details">
+                <span class="file-name" id="uploadedFileName">dokumen-kerjasama.pdf</span>
+                <span class="file-size" id="uploadedFileSize">2.4 MB</span>
+              </div>
+              <div class="file-actions">
+                <button type="button" class="btn-toggle-preview" id="btnTogglePreview" title="Tampilkan/Sembunyikan Preview">
+                  <i data-lucide="panel-right-open"></i>
+                  <span>Lihat Preview</span>
+                </button>
+                <button type="button" class="btn-file-action" id="btnPreviewDoc" title="Buka di Tab Baru">
+                  <i data-lucide="external-link"></i>
+                </button>
+                <button type="button" class="btn-file-action btn-remove" id="btnRemoveDoc" title="Hapus File">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="upload-tip">
+              <i data-lucide="lightbulb"></i>
+              <span>Tip: Dengan mengupload dokumen, Anda dapat melihat isi dokumen di panel kanan sambil mengisi form di sebelah kiri.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Jenis & Kategori Kerjasama (Fitur 2) -->
+        <div class="form-card" id="jenis-kerjasama">
+          <div class="form-card-header">
+            <i data-lucide="layers"></i>
+            <h3>Jenis & Kategori Kerjasama</h3>
+          </div>
+          <div class="form-card-body">
+            <!-- Field A: Jenis Kerjasama -->
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label class="form-label">Jenis Kerjasama <span class="required">*</span></label>
+              <div class="segmented-control" id="jenisKerjasamaControl">
+                <button type="button" class="segmented-btn" data-value="akademik">
+                  <i data-lucide="graduation-cap"></i> Akademik
+                </button>
+                <button type="button" class="segmented-btn" data-value="non-akademik">
+                  <i data-lucide="briefcase"></i> Non-Akademik
+                </button>
+              </div>
+              <div class="jenis-explanation" id="jenisExplanation">
+                <p class="explanation-text" id="explanationAkademik" style="display: none;">
+                  <i data-lucide="info"></i>
+                  Kerjasama yang berkaitan langsung dengan kegiatan pendidikan, penelitian, dan pengabdian masyarakat (Ps. 4 Permendikbud 14/2014)
+                </p>
+                <p class="explanation-text" id="explanationNonAkademik" style="display: none;">
+                  <i data-lucide="info"></i>
+                  Kerjasama di luar kegiatan akademik, mencakup pengelolaan aset, usaha, dan layanan lainnya (Ps. 4 Permendikbud 14/2014)
+                </p>
+              </div>
+              <div class="validation-message" id="validationJenis" style="display: none;">
+                <i data-lucide="alert-circle"></i> Jenis kerjasama wajib dipilih
+              </div>
+            </div>
+
+            <!-- Field B: Jenis Mitra -->
+            <div class="form-group">
+              <label class="form-label">Jenis Mitra <span class="required">*</span></label>
+              <p class="field-hint">Kategori mitra untuk keperluan pelaporan IKU dan BAN-PT</p>
+              <div class="radio-list" id="jenisMitraList">
+                <label class="radio-item-card">
+                  <input type="radio" name="jenis_mitra" value="antar-pt">
+                  <span class="radio-card-content">
+                    <i data-lucide="school"></i>
+                    <span class="radio-card-label">Antar Perguruan Tinggi</span>
+                  </span>
+                </label>
+                <label class="radio-item-card">
+                  <input type="radio" name="jenis_mitra" value="industri">
+                  <span class="radio-card-content">
+                    <i data-lucide="factory"></i>
+                    <span class="radio-card-label">Industri / Startup / UMKM</span>
+                    <span class="iku-badge">IKU 5</span>
+                  </span>
+                </label>
+                <label class="radio-item-card">
+                  <input type="radio" name="jenis_mitra" value="pemerintah">
+                  <span class="radio-card-content">
+                    <i data-lucide="landmark"></i>
+                    <span class="radio-card-label">Pemerintah / BUMN / BUMD</span>
+                  </span>
+                </label>
+                <label class="radio-item-card">
+                  <input type="radio" name="jenis_mitra" value="lembaga">
+                  <span class="radio-card-content">
+                    <i data-lucide="heart-handshake"></i>
+                    <span class="radio-card-label">Lembaga / Organisasi Nirlaba</span>
+                    <span class="iku-badge">IKU 5</span>
+                  </span>
+                </label>
+                <label class="radio-item-card">
+                  <input type="radio" name="jenis_mitra" value="internasional">
+                  <span class="radio-card-content">
+                    <i data-lucide="globe"></i>
+                    <span class="radio-card-label">Lembaga Internasional / Multilateral</span>
+                    <span class="iku-badge">IKU 5</span>
+                  </span>
+                </label>
+              </div>
+              <div class="validation-message" id="validationJenisMitra" style="display: none;">
+                <i data-lucide="alert-circle"></i> Jenis mitra wajib dipilih
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Bentuk Kerjasama (Fitur 3) -->
+        <div class="form-card" id="bentuk-kerjasama" style="display: none;">
+          <div class="form-card-header">
+            <i data-lucide="list-checks"></i>
+            <h3>Bentuk Kerjasama</h3>
+            <span class="counter-badge" id="bentukCounter">0 bentuk dipilih</span>
+          </div>
+          <div class="form-card-body">
+            <div class="form-group">
+              <label class="form-label">Pilih Bentuk Kerjasama <span class="required">*</span></label>
+              
+              <!-- Bentuk Akademik (14 opsi - Pasal 7) -->
+              <div class="checkbox-list" id="bentukAkademikList" style="display: none;">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="1" data-iku5="true">
+                  <span class="checkbox-label">Penyelenggaraan pendidikan, penelitian, dan pengabdian kepada masyarakat</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="2">
+                  <span class="checkbox-label">Penjaminan mutu internal</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="3">
+                  <span class="checkbox-label">Penerimaan dan/atau perpindahan mahasiswa</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="4">
+                  <span class="checkbox-label">Transfer kredit</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="5">
+                  <span class="checkbox-label">Penugasan dosen senior sebagai pembina</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="6">
+                  <span class="checkbox-label">Pertukaran dosen dan/atau mahasiswa</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="7">
+                  <span class="checkbox-label">Pemanfaatan bersama sumber daya</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="8" data-iku5="true">
+                  <span class="checkbox-label">Penerbitan berkala ilmiah</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="9">
+                  <span class="checkbox-label">Penyelenggaraan seminar bersama</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="10">
+                  <span class="checkbox-label">Pengembangan kurikulum</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="11" data-iku5="true">
+                  <span class="checkbox-label">Pengembangan sistem informasi</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="12">
+                  <span class="checkbox-label">Pemberian beasiswa dan/atau bantuan biaya pendidikan</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_akademik" value="13">
+                  <span class="checkbox-label">Layanan keahlian praktis oleh dosen tamu</span>
+                </label>
+                <label class="checkbox-item bentuk-lain-item">
+                  <input type="checkbox" name="bentuk_akademik" value="14" id="bentukAkademikLain">
+                  <span class="checkbox-label">Bentuk lain yang dianggap perlu</span>
+                </label>
+                <div class="bentuk-lain-input" id="bentukAkademikLainInput" style="display: none;">
+                  <input type="text" class="form-control" placeholder="Sebutkan bentuk kerjasama lainnya...">
+                </div>
+              </div>
+
+              <!-- Bentuk Non-Akademik (9 opsi - Pasal 23) -->
+              <div class="checkbox-list" id="bentukNonAkademikList" style="display: none;">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="1">
+                  <span class="checkbox-label">Pengembangan sumber daya manusia</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="2" data-iku5="true">
+                  <span class="checkbox-label">Penelitian dan pengembangan</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="3">
+                  <span class="checkbox-label">Pemanfaatan aset</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="4">
+                  <span class="checkbox-label">Penyelenggaraan kegiatan</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="5" data-iku5="true">
+                  <span class="checkbox-label">Pengembangan dan/atau pemanfaatan teknologi informasi dan komunikasi</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="6">
+                  <span class="checkbox-label">Kegiatan bisnis</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="7">
+                  <span class="checkbox-label">Pertukaran sumber daya</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="8">
+                  <span class="checkbox-label">Pelayanan kesehatan</span>
+                </label>
+                <label class="checkbox-item bentuk-lain-item">
+                  <input type="checkbox" name="bentuk_non_akademik" value="9" id="bentukNonAkademikLain">
+                  <span class="checkbox-label">Bentuk lain yang dianggap perlu</span>
+                </label>
+                <div class="bentuk-lain-input" id="bentukNonAkademikLainInput" style="display: none;">
+                  <input type="text" class="form-control" placeholder="Sebutkan bentuk kerjasama lainnya...">
+                </div>
+              </div>
+
+              <!-- IKU 5 Prompt -->
+              <div class="iku-prompt" id="ikuPrompt" style="display: none;">
+                <i data-lucide="lightbulb"></i>
+                <span>Kerjasama ini berpotensi menghasilkan luaran yang dapat dilaporkan sebagai <strong>IKU 5</strong>. Tambahkan luaran di tab <strong>Luaran Kerjasama</strong> setelah data tersimpan.</span>
+              </div>
+
+              <div class="validation-message" id="validationBentuk" style="display: none;">
+                <i data-lucide="alert-circle"></i> Minimal satu bentuk kerjasama wajib dipilih
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Hubungkan ke LITABMAS (conditional, muncul jika bentuk linkable dicentang) -->
+        <div class="form-card" id="litabmas-integration" style="display: none;">
+          <div class="form-card-header">
+            <i data-lucide="link"></i>
+            <h3>Terhubung ke LITABMAS</h3>
+            <span class="badge-litabmas-section">LITABMAS</span>
+          </div>
+          <div class="form-card-body">
+            <div class="litabmas-info-box">
+              <i data-lucide="info"></i>
+              <p>Kerjasama ini akan <strong>otomatis tersinkronisasi ke LITABMAS</strong> sebagai Sumber Pendanaan (kategori Kerjasama Kelembagaan MoU) saat disimpan. Data yang dikirim meliputi: Judul, Mitra, Nomor Dokumen, Durasi, Anggaran, dan Unit Kerja.</p>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+              <label class="form-label">Periode Pendanaan LITABMAS <span class="required">*</span></label>
+              <select class="form-control" id="litabmasPeriode">
+                <option value="">-- Pilih Periode Pendanaan --</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+              </select>
+              <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;">Pilih periode pendanaan di LITABMAS yang akan menjadi tujuan data kerjasama ini.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Informasi Kerjasama -->
+        <div class="form-card" id="informasi-kerjasama">
+          <div class="form-card-header">
+            <i data-lucide="file-text"></i>
+            <h3>Informasi Kerjasama</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Nomor Dokumen Kerjasama <span class="required">*</span></label>
+                <input type="text" class="form-control" placeholder="Masukkan Nomor Dokumen Kerjasama">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nomor Dokumen Mitra</label>
+                <input type="text" class="form-control" placeholder="Masukkan Nomor Dokumen Mitra (opsional)">
+              </div>
+              <div class="form-group" id="jenisDokumenGroup">
+                <label class="form-label">Jenis Dokumen <span class="required">*</span></label>
+                <div class="form-select-wrapper" id="jenisDokumenWrapper">
+                  <input type="text" class="form-control" id="jenisDokumenInput" placeholder="Pilih Jenis Dokumen" readonly>
+                  <div class="form-select-dropdown" id="jenisDokumenDropdown">
+                    <div class="form-select-option" data-value="">Pilih Jenis Dokumen</div>
+                    <div class="form-select-option" data-value="mou" data-hierarki="1">
+                      <span class="dokumen-hierarki">Level 1</span>
+                      Memorandum of Understanding (MoU)
+                    </div>
+                    <div class="form-select-option" data-value="moa" data-hierarki="2">
+                      <span class="dokumen-hierarki">Level 2</span>
+                      Memorandum of Agreement (MoA)
+                    </div>
+                    <div class="form-select-option" data-value="ia" data-hierarki="3">
+                      <span class="dokumen-hierarki">Level 3</span>
+                      Implementation Arrangement (IA)
+                    </div>
+                  </div>
+                </div>
+                <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;">Hierarki: MoU (tertinggi) → MoA → IA (terendah/operasional)</p>
+              </div>
+              
+              <!-- Dasar Dokumen Kerjasama (muncul jika MoA atau IA) -->
+              <div class="form-group" id="dasarDokumenGroup" style="display: none;">
+                <label class="form-label">Dasar Dokumen Kerjasama <span class="required">*</span></label>
+                <div class="form-select-wrapper" id="dasarDokumenWrapper">
+                  <input type="text" class="form-control" id="dasarDokumenInput" placeholder="Cari dokumen kerjasama induk..." readonly>
+                  <div class="form-select-dropdown" id="dasarDokumenDropdown">
+                    <div class="form-select-option" data-value="">Pilih Dasar Dokumen</div>
+                    <div class="form-select-option" data-value="mou-001">
+                      <div class="dokumen-option-content">
+                        <span class="dokumen-nomor">123</span>
+                        <span class="dokumen-judul">pengabdian masyarakat</span>
+                        <span class="dokumen-badge badge-mou">MoU</span>
+                      </div>
+                    </div>
+                    <div class="form-select-option" data-value="mou-002">
+                      <div class="dokumen-option-content">
+                        <span class="dokumen-nomor">MOU/SEVIMA/2026/001</span>
+                        <span class="dokumen-judul">Kerjasama Penelitian dan Pengembangan Sistem Informasi Akademik</span>
+                        <span class="dokumen-badge badge-mou">MoU</span>
+                      </div>
+                    </div>
+                    <div class="form-select-option" data-value="moa-001">
+                      <div class="dokumen-option-content">
+                        <span class="dokumen-nomor">MOA/SEVIMA/2026/001</span>
+                        <span class="dokumen-judul">Pelaksanaan Program Magang Industri</span>
+                        <span class="dokumen-badge badge-moa">MoA</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;" id="dasarDokumenHint">MoA/IA harus merujuk ke dokumen kerjasama induk (MoU/MoA)</p>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Unit Kerja <span class="required">*</span></label>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Unit Kerja" readonly>
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Unit Kerja</div>
+                    <div class="form-select-option">UNA - fakultas sains</div>
+                    <div class="form-select-option">S1 - testingprodirais</div>
+                    <div class="form-select-option">Universitas SEVIMA</div>
+                  </div>
+                </div>
+                <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;">Unit kerja yang bertanggung jawab atas kerjasama ini secara administratif</p>
+              </div>
+              
+              <!-- Unit Pelaksana (muncul jika MoA atau IA) -->
+              <div class="form-group" id="unitPelaksanaGroup" style="display: none;">
+                <label class="form-label">Unit Pelaksana <span class="required">*</span></label>
+                <div class="multi-select-wrapper" id="unitPelaksanaWrapper">
+                  <div class="multi-select-tags" id="unitPelaksanaTags">
+                    <!-- Tags akan ditambahkan di sini -->
+                  </div>
+                  <input type="text" class="form-control multi-select-input" id="unitPelaksanaInput" placeholder="Cari Fakultas, Program Studi, UPT...">
+                  <div class="multi-select-dropdown" id="unitPelaksanaDropdown">
+                    <div class="multi-select-option" data-value="fti">Fakultas Teknologi Informasi</div>
+                    <div class="multi-select-option" data-value="fe">Fakultas Ekonomi</div>
+                    <div class="multi-select-option" data-value="fk">Fakultas Kedokteran</div>
+                    <div class="multi-select-option" data-value="prodi-ti">Program Studi Teknik Informatika</div>
+                    <div class="multi-select-option" data-value="prodi-si">Program Studi Sistem Informasi</div>
+                    <div class="multi-select-option" data-value="prodi-akuntansi">Program Studi Akuntansi</div>
+                    <div class="multi-select-option" data-value="prodi-manajemen">Program Studi Manajemen</div>
+                    <div class="multi-select-option" data-value="prodi-kebidanan">Program Studi Kebidanan</div>
+                    <div class="multi-select-option" data-value="upt-perpus">UPT Perpustakaan</div>
+                    <div class="multi-select-option" data-value="upt-tik">UPT Teknologi Informasi</div>
+                  </div>
+                </div>
+                <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;">Unit yang melaksanakan kegiatan operasional (bisa lebih dari 1)</p>
+              </div>
+              
+              <div class="form-group form-grid-full">
+                <label class="form-label">Judul Kerjasama <span class="required">*</span></label>
+                <textarea class="form-control" placeholder="Masukkan Judul Kerjasama"></textarea>
+              </div>
+              <div class="form-group form-grid-full">
+                <label class="form-label">Deskripsi Kerjasama <span class="required">*</span></label>
+                <textarea class="form-control" placeholder="Masukkan Deskripsi Kerjasama"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sumber Dana</label>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Sumber Dana" readonly>
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Sumber Dana</div>
+                    <div class="form-select-option">Bantuan Swasta</div>
+                    <div class="form-select-option">Dana Pemerintah</div>
+                    <div class="form-select-option">Dana Mandiri</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Anggaran</label>
+                <input type="number" class="form-control" placeholder="0" value="0">
+              </div>
+              
+              <!-- Info khusus IA -->
+              <div class="form-group form-grid-full" id="iaInfoGroup" style="display: none;">
+                <div class="ia-info-box">
+                  <i data-lucide="info"></i>
+                  <div class="ia-info-content">
+                    <strong>Implementation Arrangement (IA)</strong>
+                    <p>IA adalah dokumen operasional yang hanya mencakup <strong>1 kegiatan spesifik</strong>. Setelah menyimpan data kerjasama ini, Anda akan diarahkan untuk menambahkan 1 kegiatan.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Reminder untuk Kelengkapan Perjanjian - Tanggal -->
+              <div class="form-group form-grid-full">
+                <div class="section-reminder">
+                  <i data-lucide="info"></i>
+                  <span>Field tanggal di bawah ini diperlukan untuk memenuhi <strong>Pasal 47 Permendikbud No. 14/2014</strong> tentang kelengkapan dokumen perjanjian kerjasama.</span>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Tanggal Penandatanganan</label>
+                <div class="field-with-tooltip">
+                  <input type="date" class="form-control" id="tanggalPenandatanganan">
+                  <div class="field-tooltip">
+                    <i data-lucide="info" class="tooltip-icon"></i>
+                    <div class="tooltip-content">
+                      <i data-lucide="alert-circle"></i>
+                      <span>Pastikan tanggal ini sesuai dengan tanggal penandatanganan yang tertera di dokumen perjanjian kerjasama. Cek ulang dokumen fisik/PDF sebelum mengisi.</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;">Tanggal saat dokumen kerjasama ditandatangani oleh para pihak</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tanggal Awal Berlaku <span class="required">*</span></label>
+                <input type="date" class="form-control" id="tanggalAwalBerlaku" value="2026-05-18">
+                <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;">Tanggal mulai berlakunya perjanjian kerjasama</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tanggal Akhir Berlaku <span class="required">*</span></label>
+                <input type="date" class="form-control" id="tanggalAkhirBerlaku" value="2029-05-18">
+                <p class="field-hint" style="margin-top: 6px; margin-bottom: 0;">Tanggal berakhirnya perjanjian kerjasama</p>
+              </div>
+              <div class="form-group form-grid-full">
+                <label class="form-label">Status Kerjasama <span class="required">*</span></label>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Status Kerjasama" value="Aktif" readonly>
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Status Kerjasama</div>
+                    <div class="form-select-option selected">Aktif</div>
+                    <div class="form-select-option">Draft</div>
+                    <div class="form-select-option">Kedaluwarsa</div>
+                    <div class="form-select-option">Perpanjangan</div>
+                    <div class="form-select-option">Tidak Aktif</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group form-grid-full">
+                <label class="form-label">Hasil Pelaksanaan (Output & Outcome)</label>
+                <textarea class="form-control" placeholder="Masukkan Hasil Pelaksanaan (Output & Outcome) (opsional)"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Pihak ke 1 (Perguruan Tinggi) -->
+        <div class="form-card" id="pihak-1">
+          <div class="form-card-header">
+            <i data-lucide="school"></i>
+            <h3>Pihak 1# — Perguruan Tinggi</h3>
+          </div>
+          <div class="form-card-body">
+            <!-- Reminder untuk Kelengkapan Perjanjian -->
+            <div class="section-reminder">
+              <i data-lucide="info"></i>
+              <span>Data pihak yang terlibat diperlukan untuk memenuhi <strong>Pasal 47 Permendikbud No. 14/2014</strong> tentang identitas para pihak dalam perjanjian kerjasama.</span>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label class="form-label">Nama Instansi <span class="required">*</span></label>
+              <div class="form-select-wrapper">
+                <input type="text" class="form-control" placeholder="Pilih Perguruan Tinggi" id="pihak1PJ" value="Universitas SEVIMA" readonly>
+                <div class="form-select-dropdown" id="pihak1Dropdown">
+                  <div class="form-select-option" data-value="">Pilih Perguruan Tinggi</div>
+                  <div class="form-select-option selected" data-value="universitas-sevima" data-alamat="Jl. Raya ITS No. 55, Keputih, Sukolilo, Surabaya, Jawa Timur 60111">Universitas SEVIMA</div>
+                  <div class="form-select-option" data-value="una-fakultas-sains" data-alamat="Jl. Pendidikan No. 10, Kampus UNA, Medan, Sumatera Utara 20155">UNA - Fakultas Sains</div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label class="form-label">Alamat</label>
+              <div class="alamat-autofill-wrapper">
+                <textarea class="form-control alamat-readonly" id="pihak1Alamat" placeholder="Alamat akan terisi otomatis setelah memilih instansi" readonly>Jl. Raya ITS No. 55, Keputih, Sukolilo, Surabaya, Jawa Timur 60111</textarea>
+                <span class="alamat-autofill-badge"><i data-lucide="lock"></i> Otomatis dari data instansi</span>
+              </div>
+            </div>
+            <div class="pj-section">
+              <div class="pj-header">
+                <h4 class="pj-title">Penandatangan</h4>
+                <button type="button" class="btn-ambil-kontak"><i data-lucide="user"></i> Ambil Dari Kontak</button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group form-grid-full">
+                  <label class="form-label">Nama <span class="required">*</span></label>
+                  <input type="text" class="form-control" placeholder="Masukkan Nama Penandatangan">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">NIP / NIK</label>
+                  <input type="text" class="form-control" placeholder="Masukkan NIP/NIK (opsional)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Jabatan</label>
+                  <input type="text" class="form-control" placeholder="Masukkan Jabatan (opsional)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="Masukkan Email (opsional)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nomor Telepon</label>
+                  <input type="tel" class="form-control" placeholder="Masukkan Nomor Telepon (opsional)">
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn-tambah-pj"><i data-lucide="plus"></i> Tambah Penandatangan Pihak 1#</button>
+          </div>
+        </div>
+
+        <!-- Section: Pihak ke 2 (Mitra) -->
+        <div class="form-card" id="pihak-2">
+          <div class="form-card-header">
+            <i data-lucide="building-2"></i>
+            <h3>Pihak 2# — Mitra</h3>
+          </div>
+          <div class="form-card-body">
+            <!-- Reminder untuk Kelengkapan Perjanjian -->
+            <div class="section-reminder">
+              <i data-lucide="info"></i>
+              <span>Data pihak yang terlibat diperlukan untuk memenuhi <strong>Pasal 47 Permendikbud No. 14/2014</strong> tentang identitas para pihak dalam perjanjian kerjasama.</span>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label class="form-label">Nama Instansi <span class="required">*</span></label>
+              <div class="form-select-wrapper">
+                <input type="text" class="form-control" placeholder="Pilih Mitra" id="pihak2PJ" value="LINCOLN UNIVERSITY COLLEGE (LUC)" readonly>
+                <div class="form-select-dropdown" id="pihak2Dropdown">
+                  <div class="form-select-option" data-value="">Pilih Mitra</div>
+                  <div class="form-select-option selected" data-value="luc" data-alamat="Wisma Lincoln, No. 12-18, Jalan SS 6/12, 47301 Petaling Jaya, Selangor, Malaysia">LINCOLN UNIVERSITY COLLEGE (LUC)</div>
+                  <div class="form-select-option" data-value="badan-keahlian-dpr" data-alamat="Gedung Nusantara II Lt. 2, Jl. Jend. Gatot Subroto, Senayan, Jakarta Pusat 10270">BADAN KEAHLIAN DPR RI</div>
+                  <div class="form-select-option" data-value="dhurakij-pundit" data-alamat="110/1-4 Prachachuen Road, Laksi, Bangkok 10210, Thailand">DHURAKIJ PUNDIT UNIVERSITY THAILAND</div>
+                  <div class="form-select-option" data-value="maejo-university" data-alamat="63 Moo 4, Nong Han, San Sai District, Chiang Mai 50290, Thailand">MAEJO UNIVERSITY</div>
+                  <div class="form-select-option" data-value="pt-foxtrot-jaya" data-alamat="Jl. Industri Raya No. 88, Kawasan Industri Jababeka, Cikarang, Bekasi 17530">PT FOXTROT JAYA</div>
+                </div>
+              </div>
+              <a href="mitra-tambah.html" class="link-add"><i data-lucide="plus"></i> Tambah Data Mitra Baru</a>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label class="form-label">Alamat</label>
+              <div class="alamat-autofill-wrapper">
+                <textarea class="form-control alamat-readonly" id="pihak2Alamat" placeholder="Alamat akan terisi otomatis setelah memilih mitra" readonly>Wisma Lincoln, No. 12-18, Jalan SS 6/12, 47301 Petaling Jaya, Selangor, Malaysia</textarea>
+                <span class="alamat-autofill-badge"><i data-lucide="lock"></i> Otomatis dari data mitra</span>
+              </div>
+            </div>
+            <div class="pj-section">
+              <div class="pj-header">
+                <h4 class="pj-title">Penandatangan</h4>
+                <button type="button" class="btn-ambil-kontak"><i data-lucide="user"></i> Ambil Dari Kontak</button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group form-grid-full">
+                  <label class="form-label">Nama <span class="required">*</span></label>
+                  <input type="text" class="form-control" placeholder="Masukkan Nama Penandatangan">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">NIP / NIK</label>
+                  <input type="text" class="form-control" placeholder="Masukkan NIP/NIK (opsional)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Jabatan</label>
+                  <input type="text" class="form-control" placeholder="Masukkan Jabatan (opsional)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="Masukkan Email (opsional)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nomor Telepon</label>
+                  <input type="tel" class="form-control" placeholder="Masukkan Nomor Telepon (opsional)">
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn-tambah-pj"><i data-lucide="plus"></i> Tambah Penandatangan Pihak 2#</button>
+          </div>
+        </div>
+
+        <!-- Section: Kelengkapan Perjanjian (Fitur 1 - Pasal 47) -->
+        <div class="form-card" id="kelengkapan-perjanjian">
+          <div class="form-card-header">
+            <i data-lucide="clipboard-check"></i>
+            <h3>Kelengkapan Perjanjian</h3>
+            <span class="progress-badge incomplete" id="elemenProgress">0 dari 8 elemen terpenuhi</span>
+          </div>
+          <div class="form-card-body">
+            <p class="section-description"><strong>Permendikbud No. 14 Tahun 2014 Pasal 47</strong> mewajibkan setiap dokumen perjanjian kerjasama memuat 8 elemen berikut. Pastikan semua elemen terpenuhi sebelum menyimpan data.</p>
+
+            <!-- Elemen Otomatis dari Form Ini (a, b, e) -->
+            <div class="elemen-group elemen-auto">
+              <h4 class="elemen-group-title"><i data-lucide="check-circle-2"></i> Elemen yang Terisi dari Data Form Ini</h4>
+              <div class="elemen-item elemen-disabled" id="elemenA">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="checkboxElemenA" disabled>
+                  <span class="checkbox-label">
+                    <strong>a. Waktu penandatanganan kerjasama</strong>
+                    <span class="elemen-auto-badge" id="elemenABadge"><i data-lucide="alert-circle"></i> Lengkapi field "Tanggal Penandatanganan" di section Informasi Kerjasama</span>
+                  </span>
+                </label>
+              </div>
+              <div class="elemen-item elemen-disabled" id="elemenB">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="checkboxElemenB" disabled>
+                  <span class="checkbox-label">
+                    <strong>b. Identitas para pihak</strong>
+                    <span class="elemen-auto-badge" id="elemenBBadge"><i data-lucide="alert-circle"></i> Lengkapi data Pihak ke 1 dan Pihak ke 2 di section sebelumnya</span>
+                  </span>
+                </label>
+              </div>
+              <div class="elemen-item elemen-disabled" id="elemenE">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="checkboxElemenE" disabled>
+                  <span class="checkbox-label">
+                    <strong>e. Jangka waktu kerjasama</strong>
+                    <span class="elemen-auto-badge" id="elemenEBadge"><i data-lucide="alert-circle"></i> Lengkapi Tanggal Awal & Akhir Berlaku di section Informasi Kerjasama</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Elemen dari Modul Kegiatan (c) -->
+            <div class="elemen-group elemen-kegiatan">
+              <h4 class="elemen-group-title"><i data-lucide="calendar-check"></i> Elemen yang Terisi dari Menu Kegiatan</h4>
+              <div class="elemen-item elemen-disabled elemen-pending">
+                <label class="checkbox-item">
+                  <input type="checkbox" disabled>
+                  <span class="checkbox-label">
+                    <strong>c. Ruang lingkup kerjasama</strong>
+                    <span class="elemen-auto-badge elemen-pending-badge"><i data-lucide="clock"></i> Akan terisi setelah Anda menambahkan Kegiatan di menu Kegiatan</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Elemen Manual (d, f, g, h) -->
+            <div class="elemen-group elemen-manual">
+              <h4 class="elemen-group-title"><i data-lucide="edit-3"></i> Konfirmasi Keberadaan Klausul dalam Dokumen Perjanjian</h4>
+              <p class="elemen-group-hint">Centang jika klausul berikut sudah tercantum dalam dokumen perjanjian kerjasama Anda:</p>
+              <div class="elemen-item" id="elemenD">
+                <label class="checkbox-item">
+                  <input type="checkbox" class="elemen-checkbox" data-elemen="d">
+                  <span class="checkbox-label">
+                    <strong>d. Hak dan kewajiban masing-masing pihak</strong>
+                    <span class="elemen-hint">Dokumen memuat klausul tentang hak dan kewajiban kedua belah pihak</span>
+                  </span>
+                </label>
+                <div class="elemen-textarea" style="display: none;">
+                  <textarea class="form-control" placeholder="Ringkasan singkat klausul hak dan kewajiban — opsional"></textarea>
+                </div>
+              </div>
+              <div class="elemen-item" id="elemenF">
+                <label class="checkbox-item">
+                  <input type="checkbox" class="elemen-checkbox" data-elemen="f">
+                  <span class="checkbox-label">
+                    <strong>f. Keadaan kahar (force majeure)</strong>
+                    <span class="elemen-hint">Dokumen memuat klausul tentang kondisi darurat/bencana yang membebaskan kewajiban</span>
+                  </span>
+                </label>
+                <div class="elemen-textarea" style="display: none;">
+                  <textarea class="form-control" placeholder="Ringkasan singkat klausul force majeure — opsional"></textarea>
+                </div>
+              </div>
+              <div class="elemen-item" id="elemenG">
+                <label class="checkbox-item">
+                  <input type="checkbox" class="elemen-checkbox" data-elemen="g">
+                  <span class="checkbox-label">
+                    <strong>g. Penyelesaian sengketa para pihak</strong>
+                    <span class="elemen-hint">Dokumen memuat klausul tentang mekanisme penyelesaian jika terjadi perselisihan</span>
+                  </span>
+                </label>
+                <div class="elemen-textarea" style="display: none;">
+                  <textarea class="form-control" placeholder="Ringkasan singkat klausul penyelesaian sengketa — opsional"></textarea>
+                </div>
+              </div>
+              <div class="elemen-item" id="elemenH">
+                <label class="checkbox-item">
+                  <input type="checkbox" class="elemen-checkbox" data-elemen="h">
+                  <span class="checkbox-label">
+                    <strong>h. Sanksi atas pelanggaran kerjasama</strong>
+                    <span class="elemen-hint">Dokumen memuat klausul tentang konsekuensi jika salah satu pihak melanggar perjanjian</span>
+                  </span>
+                </label>
+                <div class="elemen-textarea" style="display: none;">
+                  <textarea class="form-control" placeholder="Ringkasan singkat klausul sanksi — opsional"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Warning Message -->
+            <div class="warning-inline" id="warningElemen" style="display: none;">
+              <i data-lucide="alert-triangle"></i>
+              <span><strong>Perhatian:</strong> Masih ada elemen wajib Pasal 47 yang belum dikonfirmasi. Pastikan dokumen perjanjian Anda sudah memuat semua klausul yang dipersyaratkan.</span>
+            </div>
+          </div>
+        </div>
+        <!-- End of form cards -->
+      </div>
+      <!-- End of form-main -->
+    </div>
+    <!-- End of form-left-section -->
+
+    <!-- Right Side: Document Preview Panel -->
+    <aside class="document-preview-panel" id="documentPreviewPanel">
+      <div class="preview-panel-header">
+        <h3><i data-lucide="file-text"></i> Preview Dokumen</h3>
+        <div class="preview-panel-actions">
+          <button type="button" class="btn-preview-action" id="btnZoomOut" title="Perkecil">
+            <i data-lucide="zoom-out"></i>
+          </button>
+          <span class="zoom-level" id="zoomLevel">100%</span>
+          <button type="button" class="btn-preview-action" id="btnZoomIn" title="Perbesar">
+            <i data-lucide="zoom-in"></i>
+          </button>
+          <button type="button" class="btn-preview-action" id="btnFullscreen" title="Fullscreen">
+            <i data-lucide="maximize-2"></i>
+          </button>
+          <button type="button" class="btn-preview-action btn-close-panel" id="btnClosePreview" title="Tutup Preview">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+      <div class="preview-panel-body" id="previewPanelBody">
+        <!-- PDF Preview Container -->
+        <div class="preview-document-container" id="previewDocumentContainer">
+          <iframe id="pdfPreviewFrame" class="pdf-preview-frame"></iframe>
+          <div id="docxPreviewContainer" class="docx-preview-container" style="display: none;"></div>
+        </div>
+      </div>
+    </aside>
+  <!-- End of form-layout-with-preview -->
+  </div>
+  </main>
+
+  <!-- Modal: Pilih Kontak -->
+  <div class="modal" id="modalKontak">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h3>Pilih Penanggung Jawab Dari Kontak Mitra</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body"><p>Tidak ada kontak tersedia</p></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo"><span class="footer-logo-text">SE<span>V</span>IMA</span></div>
+    <p class="footer-copyright">© 2005-2026. All Rights Reserved</p>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script src="assets/kerjasama.js"></script>
+  <!-- Mammoth.js for DOCX preview -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // ========================================
+    // UPLOAD DOKUMEN & PREVIEW
+    // ========================================
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const uploadedFileInfo = document.getElementById('uploadedFileInfo');
+    const uploadedFileName = document.getElementById('uploadedFileName');
+    const uploadedFileSize = document.getElementById('uploadedFileSize');
+    const btnRemoveDoc = document.getElementById('btnRemoveDoc');
+    const btnPreviewDoc = document.getElementById('btnPreviewDoc');
+    const btnTogglePreview = document.getElementById('btnTogglePreview');
+    const btnClosePreview = document.getElementById('btnClosePreview');
+    const previewDocumentContainer = document.getElementById('previewDocumentContainer');
+    const pdfPreviewFrame = document.getElementById('pdfPreviewFrame');
+    const documentPreviewPanel = document.getElementById('documentPreviewPanel');
+    
+    let currentFile = null;
+    let currentZoom = 100;
+    let isPreviewVisible = false;
+    
+    // Click to upload
+    uploadArea.addEventListener('click', () => fileInput.click());
+    
+    // Drag and drop
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('drag-over');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('drag-over');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('drag-over');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) handleFileUpload(files[0]);
+    });
+    
+    // File input change
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) handleFileUpload(e.target.files[0]);
+    });
+    
+    function handleFileUpload(file) {
+      // Validate file type
+      const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      if (!validTypes.includes(file.type) && !file.name.match(/\.(pdf|doc|docx)$/i)) {
+        alert('Format file tidak didukung. Gunakan PDF, DOC, atau DOCX.');
+        return;
+      }
+      
+      // Validate file size (10MB)
+      if (file.size > 10 * 1024 * 1024) {
+        alert('Ukuran file terlalu besar. Maksimal 10MB.');
+        return;
+      }
+      
+      currentFile = file;
+      
+      // Update UI
+      uploadArea.style.display = 'none';
+      uploadedFileInfo.style.display = 'flex';
+      uploadedFileName.textContent = file.name;
+      uploadedFileSize.textContent = formatFileSize(file.size);
+      
+      // Update file type badge
+      const fileExt = file.name.split('.').pop().toUpperCase();
+      uploadedFileInfo.querySelector('.file-type-badge').textContent = fileExt;
+      uploadedFileInfo.querySelector('.file-type-badge').className = 'file-type-badge ' + fileExt.toLowerCase();
+      
+      // Load preview content (but don't show panel yet)
+      loadDocumentPreview(file);
+      
+      // Auto-show preview panel after upload
+      showPreviewPanel();
+      
+      lucide.createIcons();
+    }
+    
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+    
+    function loadDocumentPreview(file) {
+      const docxPreviewContainer = document.getElementById('docxPreviewContainer');
+      
+      // Hide all preview types first
+      pdfPreviewFrame.style.display = 'none';
+      docxPreviewContainer.style.display = 'none';
+      
+      if (file.type === 'application/pdf' || file.name.endsWith('.pdf')) {
+        // PDF Preview
+        pdfPreviewFrame.style.display = 'block';
+        const fileURL = URL.createObjectURL(file);
+        pdfPreviewFrame.src = fileURL;
+      } else if (file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || file.name.endsWith('.docx')) {
+        // DOCX Preview using mammoth.js
+        docxPreviewContainer.style.display = 'block';
+        docxPreviewContainer.innerHTML = '<div class="docx-loading"><i data-lucide="loader-2" class="spin"></i> Memuat preview dokumen...</div>';
+        lucide.createIcons();
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const arrayBuffer = e.target.result;
+          mammoth.convertToHtml({ arrayBuffer: arrayBuffer })
+            .then(function(result) {
+              docxPreviewContainer.innerHTML = '<div class="docx-content">' + result.value + '</div>';
+              if (result.messages.length > 0) {
+                console.log('Mammoth warnings:', result.messages);
+              }
+            })
+            .catch(function(err) {
+              console.error('Error converting DOCX:', err);
+              docxPreviewContainer.innerHTML = '<div class="docx-error"><i data-lucide="alert-circle"></i><p>Gagal memuat preview dokumen</p></div>';
+              lucide.createIcons();
+            });
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        // For DOC (old format), show a message (can't preview directly in browser)
+        previewDocumentContainer.innerHTML = `
+          <div class="preview-unsupported">
+            <i data-lucide="file-text"></i>
+            <h4>Preview tidak tersedia untuk format DOC (format lama)</h4>
+            <p>Untuk melihat isi dokumen, silakan download dan buka dengan aplikasi yang sesuai.</p>
+            <button type="button" class="btn btn-secondary" onclick="downloadCurrentFile()">
+              <i data-lucide="download"></i> Download Dokumen
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+      }
+    }
+    
+    function showPreviewPanel() {
+      documentPreviewPanel.classList.add('visible');
+      isPreviewVisible = true;
+      updateToggleButton();
+    }
+    
+    function hidePreviewPanel() {
+      documentPreviewPanel.classList.remove('visible');
+      isPreviewVisible = false;
+      updateToggleButton();
+    }
+    
+    function updateToggleButton() {
+      const icon = btnTogglePreview.querySelector('i');
+      const text = btnTogglePreview.querySelector('span');
+      if (isPreviewVisible) {
+        icon.setAttribute('data-lucide', 'panel-right-close');
+        text.textContent = 'Tutup Preview';
+      } else {
+        icon.setAttribute('data-lucide', 'panel-right-open');
+        text.textContent = 'Lihat Preview';
+      }
+      lucide.createIcons();
+    }
+    
+    function downloadCurrentFile() {
+      if (currentFile) {
+        const url = URL.createObjectURL(currentFile);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = currentFile.name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+    
+    // Toggle Preview Button
+    btnTogglePreview.addEventListener('click', () => {
+      if (isPreviewVisible) {
+        hidePreviewPanel();
+      } else {
+        showPreviewPanel();
+      }
+    });
+    
+    // Close Preview Button (in panel header)
+    btnClosePreview.addEventListener('click', () => {
+      hidePreviewPanel();
+    });
+    
+    // Remove document
+    btnRemoveDoc.addEventListener('click', () => {
+      currentFile = null;
+      fileInput.value = '';
+      uploadArea.style.display = 'flex';
+      uploadedFileInfo.style.display = 'none';
+      pdfPreviewFrame.src = '';
+      hidePreviewPanel();
+    });
+    
+    // Open in new tab button
+    btnPreviewDoc.addEventListener('click', () => {
+      if (currentFile) {
+        const fileURL = URL.createObjectURL(currentFile);
+        window.open(fileURL, '_blank');
+      }
+    });
+    
+    // Zoom controls
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      if (currentZoom < 200) {
+        currentZoom += 25;
+        updateZoom();
+      }
+    });
+    
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      if (currentZoom > 50) {
+        currentZoom -= 25;
+        updateZoom();
+      }
+    });
+    
+    function updateZoom() {
+      document.getElementById('zoomLevel').textContent = currentZoom + '%';
+      pdfPreviewFrame.style.transform = `scale(${currentZoom / 100})`;
+      pdfPreviewFrame.style.transformOrigin = 'top left';
+      pdfPreviewFrame.style.width = (100 / (currentZoom / 100)) + '%';
+      pdfPreviewFrame.style.height = (100 / (currentZoom / 100)) + '%';
+    }
+    
+    // Fullscreen
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (pdfPreviewFrame.requestFullscreen) {
+        pdfPreviewFrame.requestFullscreen();
+      }
+    });
+    
+    // ========================================
+    // FITUR 2: Jenis Kerjasama & Jenis Mitra
+    // ========================================
+    const jenisControl = document.getElementById('jenisKerjasamaControl');
+    const segmentedBtns = jenisControl.querySelectorAll('.segmented-btn');
+    const explanationAkademik = document.getElementById('explanationAkademik');
+    const explanationNonAkademik = document.getElementById('explanationNonAkademik');
+    const bentukSection = document.getElementById('bentuk-kerjasama');
+    const bentukAkademikList = document.getElementById('bentukAkademikList');
+    const bentukNonAkademikList = document.getElementById('bentukNonAkademikList');
+    const validationJenis = document.getElementById('validationJenis');
+    const validationJenisMitra = document.getElementById('validationJenisMitra');
+    const ikuPrompt = document.getElementById('ikuPrompt');
+    
+    let selectedJenis = null;
+    let selectedJenisMitra = null;
+    
+    // Jenis Kerjasama selection
+    segmentedBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        segmentedBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        selectedJenis = this.dataset.value;
+        validationJenis.style.display = 'none';
+        
+        if (selectedJenis === 'akademik') {
+          explanationAkademik.style.display = 'flex';
+          explanationNonAkademik.style.display = 'none';
+          bentukAkademikList.style.display = 'block';
+          bentukNonAkademikList.style.display = 'none';
+        } else {
+          explanationAkademik.style.display = 'none';
+          explanationNonAkademik.style.display = 'flex';
+          bentukAkademikList.style.display = 'none';
+          bentukNonAkademikList.style.display = 'block';
+        }
+        
+        bentukSection.style.display = 'block';
+        updateBentukCounter();
+        checkIkuPrompt();
+        lucide.createIcons();
+      });
+    });
+    
+    // Jenis Mitra selection
+    document.querySelectorAll('input[name="jenis_mitra"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        selectedJenisMitra = this.value;
+        validationJenisMitra.style.display = 'none';
+        checkIkuPrompt();
+      });
+    });
+
+    // ========================================
+    // FITUR 3: Bentuk Kerjasama Counter & IKU Prompt
+    // ========================================
+    const bentukCounter = document.getElementById('bentukCounter');
+    const validationBentuk = document.getElementById('validationBentuk');
+    
+    function updateBentukCounter() {
+      let count = 0;
+      const activeList = selectedJenis === 'akademik' ? bentukAkademikList : bentukNonAkademikList;
+      if (activeList) {
+        count = activeList.querySelectorAll('input[type="checkbox"]:checked').length;
+      }
+      bentukCounter.textContent = count + ' bentuk dipilih';
+      if (count > 0) validationBentuk.style.display = 'none';
+    }
+    
+    function checkIkuPrompt() {
+      // Show IKU prompt if: mitra is industri/lembaga/internasional AND relevant bentuk is selected
+      const ikuMitra = ['industri', 'lembaga', 'internasional'].includes(selectedJenisMitra);
+      const activeList = selectedJenis === 'akademik' ? bentukAkademikList : bentukNonAkademikList;
+      let hasIkuBentuk = false;
+      
+      if (activeList) {
+        const checkedIku = activeList.querySelectorAll('input[data-iku5="true"]:checked');
+        hasIkuBentuk = checkedIku.length > 0;
+      }
+      
+      ikuPrompt.style.display = (ikuMitra && hasIkuBentuk) ? 'flex' : 'none';
+      lucide.createIcons();
+    }
+    
+    // Listen to all bentuk checkboxes
+    document.querySelectorAll('input[name="bentuk_akademik"], input[name="bentuk_non_akademik"]').forEach(cb => {
+      cb.addEventListener('change', function() {
+        updateBentukCounter();
+        checkIkuPrompt();
+      });
+    });
+    
+    // Bentuk Lain - expand text input
+    document.getElementById('bentukAkademikLain').addEventListener('change', function() {
+      document.getElementById('bentukAkademikLainInput').style.display = this.checked ? 'block' : 'none';
+    });
+    document.getElementById('bentukNonAkademikLain').addEventListener('change', function() {
+      document.getElementById('bentukNonAkademikLainInput').style.display = this.checked ? 'block' : 'none';
+    });
+    
+    // ========================================
+    // FITUR 1: Kelengkapan Perjanjian
+    // ========================================
+    const elemenCheckboxes = document.querySelectorAll('.elemen-checkbox');
+    const elemenProgress = document.getElementById('elemenProgress');
+    const warningElemen = document.getElementById('warningElemen');
+    
+    // Element A - Tanggal Penandatanganan
+    const tanggalPenandatanganan = document.getElementById('tanggalPenandatanganan');
+    const checkboxElemenA = document.getElementById('checkboxElemenA');
+    const elemenABadge = document.getElementById('elemenABadge');
+    const elemenAItem = document.getElementById('elemenA');
+    
+    // Element B - Identitas Para Pihak
+    const pihak1PJ = document.getElementById('pihak1PJ');
+    const pihak2PJ = document.getElementById('pihak2PJ');
+    const checkboxElemenB = document.getElementById('checkboxElemenB');
+    const elemenBBadge = document.getElementById('elemenBBadge');
+    const elemenBItem = document.getElementById('elemenB');
+    
+    // Element E - Jangka Waktu Kerjasama
+    const tanggalAwalBerlaku = document.getElementById('tanggalAwalBerlaku');
+    const tanggalAkhirBerlaku = document.getElementById('tanggalAkhirBerlaku');
+    const checkboxElemenE = document.getElementById('checkboxElemenE');
+    const elemenEBadge = document.getElementById('elemenEBadge');
+    const elemenEItem = document.getElementById('elemenE');
+    
+    // Track fulfillment status
+    let isElemenAFulfilled = false;
+    let isElemenBFulfilled = false;
+    let isElemenEFulfilled = false;
+    
+    // ---- Element A: Waktu Penandatanganan ----
+    function updateElemenA() {
+      if (tanggalPenandatanganan.value) {
+        isElemenAFulfilled = true;
+        checkboxElemenA.checked = true;
+        elemenABadge.innerHTML = '<i data-lucide="check-circle"></i> Terpenuhi dari data Tanggal Penandatanganan';
+        elemenABadge.style.color = '#059669';
+        elemenAItem.querySelector('.checkbox-item').style.background = '#f0fdf4';
+        elemenAItem.querySelector('.checkbox-item').style.borderColor = '#bbf7d0';
+      } else {
+        isElemenAFulfilled = false;
+        checkboxElemenA.checked = false;
+        elemenABadge.innerHTML = '<i data-lucide="alert-circle"></i> Lengkapi field "Tanggal Penandatanganan" di section Informasi Kerjasama';
+        elemenABadge.style.color = '#dc2626';
+        elemenAItem.querySelector('.checkbox-item').style.background = '#fef2f2';
+        elemenAItem.querySelector('.checkbox-item').style.borderColor = '#fecaca';
+      }
+      lucide.createIcons();
+      updateElemenProgress();
+    }
+    
+    // ---- Element B: Identitas Para Pihak ----
+    function updateElemenB() {
+      // Check if both Pihak 1 and Pihak 2 have values (not placeholder)
+      const pihak1Filled = pihak1PJ.value && pihak1PJ.value !== 'Pilih Pihak Penanggung Jawab' && pihak1PJ.value.trim() !== '';
+      const pihak2Filled = pihak2PJ.value && pihak2PJ.value !== 'Pilih Pihak Penanggung Jawab' && pihak2PJ.value.trim() !== '';
+      
+      if (pihak1Filled && pihak2Filled) {
+        isElemenBFulfilled = true;
+        checkboxElemenB.checked = true;
+        elemenBBadge.innerHTML = '<i data-lucide="check-circle"></i> Terpenuhi dari data Pihak ke 1 dan Pihak ke 2';
+        elemenBBadge.style.color = '#059669';
+        elemenBItem.querySelector('.checkbox-item').style.background = '#f0fdf4';
+        elemenBItem.querySelector('.checkbox-item').style.borderColor = '#bbf7d0';
+      } else {
+        isElemenBFulfilled = false;
+        checkboxElemenB.checked = false;
+        let missingText = '';
+        if (!pihak1Filled && !pihak2Filled) {
+          missingText = 'Lengkapi data Pihak ke 1 dan Pihak ke 2 di section sebelumnya';
+        } else if (!pihak1Filled) {
+          missingText = 'Lengkapi data Pihak ke 1 di section sebelumnya';
+        } else {
+          missingText = 'Lengkapi data Pihak ke 2 di section sebelumnya';
+        }
+        elemenBBadge.innerHTML = '<i data-lucide="alert-circle"></i> ' + missingText;
+        elemenBBadge.style.color = '#dc2626';
+        elemenBItem.querySelector('.checkbox-item').style.background = '#fef2f2';
+        elemenBItem.querySelector('.checkbox-item').style.borderColor = '#fecaca';
+      }
+      lucide.createIcons();
+      updateElemenProgress();
+    }
+    
+    // ---- Element E: Jangka Waktu Kerjasama ----
+    function updateElemenE() {
+      const awalFilled = tanggalAwalBerlaku.value && tanggalAwalBerlaku.value.trim() !== '';
+      const akhirFilled = tanggalAkhirBerlaku.value && tanggalAkhirBerlaku.value.trim() !== '';
+      
+      if (awalFilled && akhirFilled) {
+        isElemenEFulfilled = true;
+        checkboxElemenE.checked = true;
+        elemenEBadge.innerHTML = '<i data-lucide="check-circle"></i> Terpenuhi dari Tanggal Awal & Akhir Berlaku';
+        elemenEBadge.style.color = '#059669';
+        elemenEItem.querySelector('.checkbox-item').style.background = '#f0fdf4';
+        elemenEItem.querySelector('.checkbox-item').style.borderColor = '#bbf7d0';
+      } else {
+        isElemenEFulfilled = false;
+        checkboxElemenE.checked = false;
+        let missingText = '';
+        if (!awalFilled && !akhirFilled) {
+          missingText = 'Lengkapi Tanggal Awal & Akhir Berlaku di section Informasi Kerjasama';
+        } else if (!awalFilled) {
+          missingText = 'Lengkapi Tanggal Awal Berlaku di section Informasi Kerjasama';
+        } else {
+          missingText = 'Lengkapi Tanggal Akhir Berlaku di section Informasi Kerjasama';
+        }
+        elemenEBadge.innerHTML = '<i data-lucide="alert-circle"></i> ' + missingText;
+        elemenEBadge.style.color = '#dc2626';
+        elemenEItem.querySelector('.checkbox-item').style.background = '#fef2f2';
+        elemenEItem.querySelector('.checkbox-item').style.borderColor = '#fecaca';
+      }
+      lucide.createIcons();
+      updateElemenProgress();
+    }
+    
+    // Listen to field changes
+    tanggalPenandatanganan.addEventListener('change', updateElemenA);
+    tanggalPenandatanganan.addEventListener('input', updateElemenA);
+    
+    tanggalAwalBerlaku.addEventListener('change', updateElemenE);
+    tanggalAwalBerlaku.addEventListener('input', updateElemenE);
+    tanggalAkhirBerlaku.addEventListener('change', updateElemenE);
+    tanggalAkhirBerlaku.addEventListener('input', updateElemenE);
+    
+    // For Pihak 1 & 2, we need to listen to the select dropdown clicks
+    // Since these are custom dropdowns, we'll use MutationObserver or check on dropdown selection
+    document.querySelectorAll('#pihak-1 .form-select-option, #pihak-2 .form-select-option').forEach(option => {
+      option.addEventListener('click', function() {
+        setTimeout(updateElemenB, 100); // Small delay to let the value update
+      });
+    });
+    
+    // ========================================
+    // JENIS DOKUMEN & HIERARKI (MoU > MoA > IA)
+    // ========================================
+    const jenisDokumenInput = document.getElementById('jenisDokumenInput');
+    const jenisDokumenDropdown = document.getElementById('jenisDokumenDropdown');
+    const jenisDokumenWrapper = document.getElementById('jenisDokumenWrapper');
+    const dasarDokumenGroup = document.getElementById('dasarDokumenGroup');
+    const dasarDokumenInput = document.getElementById('dasarDokumenInput');
+    const dasarDokumenDropdown = document.getElementById('dasarDokumenDropdown');
+    const dasarDokumenHint = document.getElementById('dasarDokumenHint');
+    const unitPelaksanaGroup = document.getElementById('unitPelaksanaGroup');
+    const iaInfoGroup = document.getElementById('iaInfoGroup');
+    
+    let selectedJenisDokumen = null;
+    let selectedDasarDokumen = null;
+    let selectedUnitPelaksana = [];
+    
+    // Jenis Dokumen dropdown toggle
+    jenisDokumenWrapper.addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.classList.toggle('active');
+    });
+    
+    // Jenis Dokumen selection
+    jenisDokumenDropdown.querySelectorAll('.form-select-option').forEach(option => {
+      option.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const value = this.getAttribute('data-value');
+        const hierarki = this.getAttribute('data-hierarki');
+        
+        // Update selected state
+        jenisDokumenDropdown.querySelectorAll('.form-select-option').forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+        
+        if (value) {
+          selectedJenisDokumen = value;
+          jenisDokumenInput.value = this.textContent.trim();
+          
+          // Show/hide Dasar Dokumen and Unit Pelaksana based on jenis
+          if (value === 'moa' || value === 'ia') {
+            dasarDokumenGroup.style.display = 'block';
+            unitPelaksanaGroup.style.display = 'block';
+            
+            // Update hint based on jenis
+            if (value === 'moa') {
+              dasarDokumenHint.textContent = 'MoA harus merujuk ke MoU induk';
+              iaInfoGroup.style.display = 'none';
+              // Filter dropdown to show only MoU
+              filterDasarDokumen(['mou']);
+            } else if (value === 'ia') {
+              dasarDokumenHint.textContent = 'IA harus merujuk ke MoU atau MoA induk';
+              iaInfoGroup.style.display = 'block';
+              // Filter dropdown to show MoU and MoA
+              filterDasarDokumen(['mou', 'moa']);
+            }
+          } else {
+            // MoU - hide Dasar Dokumen and Unit Pelaksana
+            dasarDokumenGroup.style.display = 'none';
+            unitPelaksanaGroup.style.display = 'none';
+            iaInfoGroup.style.display = 'none';
+          }
+        } else {
+          selectedJenisDokumen = null;
+          jenisDokumenInput.value = '';
+          dasarDokumenGroup.style.display = 'none';
+          unitPelaksanaGroup.style.display = 'none';
+          iaInfoGroup.style.display = 'none';
+        }
+        
+        jenisDokumenWrapper.classList.remove('active');
+        lucide.createIcons();
+      });
+    });
+    
+    // Filter Dasar Dokumen dropdown based on allowed types
+    function filterDasarDokumen(allowedTypes) {
+      dasarDokumenDropdown.querySelectorAll('.form-select-option').forEach(option => {
+        const value = option.getAttribute('data-value');
+        if (!value) {
+          option.style.display = 'block'; // Always show placeholder
+          return;
+        }
+        
+        // Check if option matches allowed types
+        const isMou = value.includes('mou');
+        const isMoa = value.includes('moa');
+        
+        if ((allowedTypes.includes('mou') && isMou) || (allowedTypes.includes('moa') && isMoa)) {
+          option.style.display = 'block';
+        } else {
+          option.style.display = 'none';
+        }
+      });
+    }
+    
+    // Dasar Dokumen dropdown toggle
+    document.getElementById('dasarDokumenWrapper').addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.classList.toggle('active');
+    });
+    
+    // Dasar Dokumen selection
+    dasarDokumenDropdown.querySelectorAll('.form-select-option').forEach(option => {
+      option.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const value = this.getAttribute('data-value');
+        
+        dasarDokumenDropdown.querySelectorAll('.form-select-option').forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+        
+        if (value) {
+          selectedDasarDokumen = value;
+          const content = this.querySelector('.dokumen-option-content');
+          if (content) {
+            const nomor = content.querySelector('.dokumen-nomor').textContent;
+            const judul = content.querySelector('.dokumen-judul').textContent;
+            dasarDokumenInput.value = nomor + ' - ' + judul;
+          }
+        } else {
+          selectedDasarDokumen = null;
+          dasarDokumenInput.value = '';
+        }
+        
+        document.getElementById('dasarDokumenWrapper').classList.remove('active');
+      });
+    });
+    
+    // ========================================
+    // UNIT PELAKSANA (Multi-Select)
+    // ========================================
+    const unitPelaksanaInput = document.getElementById('unitPelaksanaInput');
+    const unitPelaksanaDropdown = document.getElementById('unitPelaksanaDropdown');
+    const unitPelaksanaTags = document.getElementById('unitPelaksanaTags');
+    const unitPelaksanaWrapper = document.getElementById('unitPelaksanaWrapper');
+    
+    // Show dropdown on input focus
+    unitPelaksanaInput.addEventListener('focus', function() {
+      unitPelaksanaDropdown.style.display = 'block';
+    });
+    
+    // Filter options on input
+    unitPelaksanaInput.addEventListener('input', function() {
+      const filter = this.value.toLowerCase();
+      unitPelaksanaDropdown.querySelectorAll('.multi-select-option').forEach(option => {
+        const text = option.textContent.toLowerCase();
+        option.style.display = text.includes(filter) ? 'block' : 'none';
+      });
+      unitPelaksanaDropdown.style.display = 'block';
+    });
+    
+    // Select option
+    unitPelaksanaDropdown.querySelectorAll('.multi-select-option').forEach(option => {
+      option.addEventListener('click', function() {
+        const value = this.getAttribute('data-value');
+        const text = this.textContent;
+        
+        // Check if already selected
+        if (selectedUnitPelaksana.includes(value)) {
+          return;
+        }
+        
+        // Add to selected
+        selectedUnitPelaksana.push(value);
+        
+        // Create tag
+        const tag = document.createElement('span');
+        tag.className = 'multi-select-tag';
+        tag.setAttribute('data-value', value);
+        tag.innerHTML = text + ' <button type="button" class="tag-remove">&times;</button>';
+        unitPelaksanaTags.appendChild(tag);
+        
+        // Add remove handler
+        tag.querySelector('.tag-remove').addEventListener('click', function(e) {
+          e.stopPropagation();
+          const tagValue = tag.getAttribute('data-value');
+          selectedUnitPelaksana = selectedUnitPelaksana.filter(v => v !== tagValue);
+          tag.remove();
+        });
+        
+        // Mark option as selected
+        this.classList.add('selected');
+        
+        // Clear input
+        unitPelaksanaInput.value = '';
+        unitPelaksanaInput.focus();
+      });
+    });
+    
+    // Hide dropdown on click outside
+    document.addEventListener('click', function(e) {
+      if (!unitPelaksanaWrapper.contains(e.target)) {
+        unitPelaksanaDropdown.style.display = 'none';
+      }
+      if (!jenisDokumenWrapper.contains(e.target)) {
+        jenisDokumenWrapper.classList.remove('active');
+      }
+      if (!document.getElementById('dasarDokumenWrapper').contains(e.target)) {
+        document.getElementById('dasarDokumenWrapper').classList.remove('active');
+      }
+    });
+    
+    // ========================================
+    // AUTO-FILL ALAMAT (LAPORKERMA Compatibility)
+    // ========================================
+    const pihak1Dropdown = document.getElementById('pihak1Dropdown');
+    const pihak2Dropdown = document.getElementById('pihak2Dropdown');
+    const pihak1Alamat = document.getElementById('pihak1Alamat');
+    const pihak2Alamat = document.getElementById('pihak2Alamat');
+    
+    // Pihak 1 (Perguruan Tinggi) - Auto-fill alamat
+    if (pihak1Dropdown) {
+      pihak1Dropdown.querySelectorAll('.form-select-option').forEach(option => {
+        option.addEventListener('click', function() {
+          const alamat = this.getAttribute('data-alamat');
+          const value = this.getAttribute('data-value');
+          
+          if (alamat && value) {
+            pihak1Alamat.value = alamat;
+            pihak1Alamat.classList.remove('alamat-empty');
+          } else {
+            pihak1Alamat.value = '';
+            pihak1Alamat.placeholder = 'Alamat akan terisi otomatis setelah memilih instansi';
+            pihak1Alamat.classList.add('alamat-empty');
+          }
+        });
+      });
+    }
+    
+    // Pihak 2 (Mitra) - Auto-fill alamat
+    if (pihak2Dropdown) {
+      pihak2Dropdown.querySelectorAll('.form-select-option').forEach(option => {
+        option.addEventListener('click', function() {
+          const alamat = this.getAttribute('data-alamat');
+          const value = this.getAttribute('data-value');
+          
+          if (alamat && value) {
+            pihak2Alamat.value = alamat;
+            pihak2Alamat.classList.remove('alamat-empty');
+          } else {
+            pihak2Alamat.value = '';
+            pihak2Alamat.placeholder = 'Alamat akan terisi otomatis setelah memilih mitra';
+            pihak2Alamat.classList.add('alamat-empty');
+          }
+        });
+      });
+    }
+    
+    // Initialize all element states on page load
+    updateElemenA();
+    updateElemenB();
+    updateElemenE();
+    
+    function updateElemenProgress() {
+      const checkedCount = document.querySelectorAll('.elemen-checkbox:checked').length;
+      // Elements a, b, e depend on form fields in this page
+      // Element c depends on Kegiatan module (not counted here until kegiatan is added)
+      let autoChecked = 0;
+      if (isElemenAFulfilled) autoChecked++;
+      if (isElemenBFulfilled) autoChecked++;
+      if (isElemenEFulfilled) autoChecked++;
+      // Note: Element c is NOT counted here - it will be fulfilled via Kegiatan module
+      
+      const totalChecked = autoChecked + checkedCount;
+      elemenProgress.textContent = totalChecked + ' dari 8 elemen terpenuhi';
+      elemenProgress.classList.toggle('complete', totalChecked === 8);
+      elemenProgress.classList.toggle('incomplete', totalChecked < 8);
+    }
+    
+    elemenCheckboxes.forEach(cb => {
+      cb.addEventListener('change', function() {
+        const elemenItem = this.closest('.elemen-item');
+        const textarea = elemenItem.querySelector('.elemen-textarea');
+        if (textarea) textarea.style.display = this.checked ? 'block' : 'none';
+        updateElemenProgress();
+        if (document.querySelectorAll('.elemen-checkbox:checked').length === 4) {
+          warningElemen.style.display = 'none';
+        }
+      });
+    });
+
+    // ========================================
+    // FORM VALIDATION ON SAVE
+    // ========================================
+    document.getElementById('btnSimpan').addEventListener('click', function(e) {
+      let hasError = false;
+      
+      // Validate Jenis Kerjasama
+      if (!selectedJenis) {
+        validationJenis.style.display = 'flex';
+        document.getElementById('jenis-kerjasama').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        lucide.createIcons();
+        return;
+      }
+      
+      // Validate Jenis Mitra
+      if (!selectedJenisMitra) {
+        validationJenisMitra.style.display = 'flex';
+        document.getElementById('jenis-kerjasama').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        lucide.createIcons();
+        return;
+      }
+      
+      // Validate Bentuk Kerjasama
+      const activeList = selectedJenis === 'akademik' ? bentukAkademikList : bentukNonAkademikList;
+      const bentukCount = activeList.querySelectorAll('input[type="checkbox"]:checked').length;
+      if (bentukCount === 0) {
+        validationBentuk.style.display = 'flex';
+        document.getElementById('bentuk-kerjasama').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        lucide.createIcons();
+        return;
+      }
+      
+      // Check Kelengkapan Perjanjian (warning only, not blocking)
+      const elemenChecked = document.querySelectorAll('.elemen-checkbox:checked').length;
+      if (elemenChecked < 4) {
+        warningElemen.style.display = 'flex';
+        lucide.createIcons();
+      }
+      
+      // Simulate save - redirect to detail page
+      window.location.href = 'kerjasama-detail.html';
+    });
+    
+    // ========================================
+    // LITABMAS INTEGRATION — Conditional Info Section
+    // ========================================
+    (function() {
+      var litabmasSection = document.getElementById('litabmas-integration');
+
+      // 5 bentuk linkable: akademik 1, 7, 8 | non-akademik 2, 5
+      var linkableAkademik = ['1', '7', '8'];
+      var linkableNonAkademik = ['2', '5'];
+
+      function hasLinkableChecked() {
+        var found = false;
+        linkableAkademik.forEach(function(v) {
+          var cb = document.querySelector('input[name="bentuk_akademik"][value="' + v + '"]');
+          if (cb && cb.checked) found = true;
+        });
+        linkableNonAkademik.forEach(function(v) {
+          var cb = document.querySelector('input[name="bentuk_non_akademik"][value="' + v + '"]');
+          if (cb && cb.checked) found = true;
+        });
+        return found;
+      }
+
+      function toggleLitabmasSection() {
+        if (!litabmasSection) return;
+        litabmasSection.style.display = hasLinkableChecked() ? '' : 'none';
+      }
+
+      // Listen to all bentuk checkboxes
+      document.querySelectorAll('input[name="bentuk_akademik"], input[name="bentuk_non_akademik"]').forEach(function(cb) {
+        cb.addEventListener('change', toggleLitabmasSection);
+      });
+    })();
+
+    // ========================================
+    // TOC scroll spy
+    // ========================================
+    const tocItems = document.querySelectorAll('.form-toc-item');
+    const sections = document.querySelectorAll('.form-card[id]');
+    
+    window.addEventListener('scroll', function() {
+      let current = '';
+      sections.forEach(function(section) {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+      tocItems.forEach(function(item) {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

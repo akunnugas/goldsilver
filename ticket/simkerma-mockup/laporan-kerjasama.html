@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Kerjasama - SIMKERMA | SIM Kerjasama</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/kerjasama.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Print Styles */
+    @media print {
+      /* Hide elements when printing */
+      .header,
+      .nav-menu,
+      .breadcrumb,
+      .no-print,
+      .btn,
+      .filter-card,
+      .footer,
+      .floating-chat {
+        display: none !important;
+      }
+
+      /* Remove link URL display */
+      a[href]:after {
+        content: none !important;
+      }
+
+      /* Reset page margins */
+      @page {
+        margin: 15mm;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .main-content {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-container {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-header {
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+      }
+
+      .print-header h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+
+      .print-header .kop {
+        display: block !important;
+      }
+
+      .print-filter-info {
+        margin-bottom: 15px;
+        font-size: 11px;
+      }
+
+      .print-filter-info p {
+        margin: 2px 0;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #000;
+        padding: 6px 8px;
+        text-align: left;
+      }
+
+      .print-table th {
+        background: #f0f0f0 !important;
+        font-weight: 600;
+      }
+    }
+
+    /* Screen Styles for Report */
+    .filter-card {
+      background: var(--bg-white);
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .filter-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-card-header .icon {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-primary);
+      border-radius: var(--border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .filter-card-header .icon i {
+      width: 20px;
+      height: 20px;
+    }
+
+    .filter-card-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .filter-card-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-grid-full {
+      grid-column: 1 / -1;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-color);
+    }
+
+    .checkbox-group label {
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .filter-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-tampilkan {
+      background: var(--accent-color);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-tampilkan:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-tab-baru {
+      background: var(--bg-white);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-tab-baru:hover {
+      background: var(--bg-primary);
+    }
+
+    /* Print Preview Container (hidden on screen, shown on print) */
+    .print-container {
+      display: none;
+    }
+
+    .print-header .kop {
+      display: none;
+    }
+
+    /* Report Preview (shown after filter) */
+    .report-preview {
+      background: var(--bg-white);
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-primary);
+    }
+
+    .report-header h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .report-body {
+      padding: 20px;
+    }
+
+    .report-filter-summary {
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .report-filter-summary p {
+      margin: 4px 0;
+    }
+
+    .report-filter-summary strong {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo"><span class="header-logo-text">SE<span>V</span>IMA</span></div>
+        <div class="header-title">
+          <h1>SIM Kerjasama</h1>
+          <h2>Universitas SEVIMA 1</h2>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-modul"><i data-lucide="grid-3x3"></i> Modul</button>
+        <div class="user-profile">
+          <button class="user-profile-btn">
+            <div class="user-avatar"><i data-lucide="user"></i></div>
+            <span class="user-name">Muham...</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></div>
+      <div class="nav-item"><a href="kerjasama.html" class="nav-link">Kerjasama</a></div>
+      <div class="nav-item"><a href="kegiatan.html" class="nav-link">Kegiatan</a></div>
+      <div class="nav-item"><a href="mitra.html" class="nav-link">Mitra</a></div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Data Referensi <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="ref-jenis-dokumen.html" class="nav-dropdown-item">Jenis Dokumen</a>
+          <a href="ref-bentuk-kegiatan.html" class="nav-dropdown-item">Bentuk Kegiatan</a>
+          <a href="ref-sasaran-kinerja.html" class="nav-dropdown-item">Sasaran Kinerja</a>
+          <a href="ref-kriteria-mitra.html" class="nav-dropdown-item">Kriteria Mitra</a>
+          <a href="ref-sumber-dana.html" class="nav-dropdown-item">Sumber Dana</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown active">
+        <a href="#" class="nav-link active">Laporan <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="laporan-kerjasama.html" class="nav-dropdown-item active">Laporan Kerjasama</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html"><i data-lucide="home" style="width: 16px; height: 16px;"></i></a>
+    <i data-lucide="chevron-right"></i>
+    <span>Laporan</span>
+    <i data-lucide="chevron-right"></i>
+    <span>Laporan Kerjasama</span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="page-title" style="margin-bottom: 20px;">Laporan Kerjasama</h1>
+
+    <!-- Filter Card -->
+    <div class="filter-card no-print">
+      <div class="filter-card-header">
+        <div class="icon">
+          <i data-lucide="printer"></i>
+        </div>
+        <div>
+          <h2>Cetak Laporan Kerjasama</h2>
+          <p>Anda dapat mencetak laporan kerjasama sesuai dengan filter</p>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <div class="form-group">
+          <label class="form-label">Tanggal Awal Kerjasama <span class="required">*</span></label>
+          <input type="date" class="form-control" value="2026-05-18">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal Akhir Kerjasama <span class="required">*</span></label>
+          <input type="date" class="form-control" value="2045-08-30">
+        </div>
+        <div class="form-group filter-grid-full">
+          <label class="form-label">Jenis Dokumen Kerjasama <span class="required">*</span></label>
+          <select class="form-control">
+            <option value="">Semua Jenis Dokumen Kerjasama</option>
+            <option value="mou">Memorandum of Understanding (MoU)</option>
+            <option value="moa">Memorandum of Agreement (MoA)</option>
+            <option value="ia">Implementation of Arrangement (IA)</option>
+          </select>
+        </div>
+        <div class="form-group filter-grid-full">
+          <label class="form-label">Unit Kerja</label>
+          <select class="form-control">
+            <option value="">Semua Unit Kerja</option>
+            <option value="1">Universitas SEVIMA</option>
+            <option value="2">Fakultas Teknik</option>
+            <option value="3">Fakultas Ekonomi</option>
+          </select>
+        </div>
+        <div class="form-group filter-grid-full">
+          <label class="form-label">Status Kerjasama</label>
+          <select class="form-control">
+            <option value="">Semua Status Kerjasama</option>
+            <option value="aktif">Aktif</option>
+            <option value="draft">Draft</option>
+            <option value="kedaluwarsa">Kedaluwarsa</option>
+            <option value="perpanjangan">Perpanjangan</option>
+            <option value="tidak_aktif">Tidak Aktif</option>
+          </select>
+        </div>
+        <div class="form-group filter-grid-full">
+          <label class="form-label">Gunakan Kop</label>
+          <div class="checkbox-group">
+            <input type="checkbox" id="gunakanKop" checked>
+            <label for="gunakanKop">Menggunakan KOP Laporan</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn btn-tampilkan" onclick="showReport()">
+          <i data-lucide="eye"></i> Tampilkan
+        </button>
+        <button class="btn btn-tab-baru" onclick="openInNewTab()">
+          <i data-lucide="external-link"></i> Lihat di Tab Baru
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <div class="footer-logo"><span class="footer-logo-text">SE<span>V</span>IMA</span></div>
+    <p class="footer-copyright">© 2005-2026. All Rights Reserved</p>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script>
+    lucide.createIcons();
+
+    function showReport() {
+      window.location.href = 'laporan-kerjasama-hasil.html';
+    }
+
+    function openInNewTab() {
+      window.open('laporan-kerjasama-hasil.html', '_blank');
+    }
+  </script>
+</body>
+</html>

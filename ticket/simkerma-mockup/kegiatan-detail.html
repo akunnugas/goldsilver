@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Kegiatan - SIMKERMA | SIM Kerjasama</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/kerjasama.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo"><span class="header-logo-text">SE<span>V</span>IMA</span></div>
+        <div class="header-title"><h1>SIM Kerjasama</h1><h2>Universitas SEVIMA 1</h2></div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-modul"><i data-lucide="grid-3x3"></i> Modul</button>
+        <div class="user-profile">
+          <button class="user-profile-btn">
+            <div class="user-avatar"><i data-lucide="user"></i></div>
+            <span class="user-name">Muham...</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></div>
+      <div class="nav-item"><a href="kerjasama.html" class="nav-link">Kerjasama</a></div>
+      <div class="nav-item"><a href="kegiatan.html" class="nav-link active">Kegiatan</a></div>
+      <div class="nav-item"><a href="mitra.html" class="nav-link">Mitra</a></div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Data Referensi <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="ref-jenis-dokumen.html" class="nav-dropdown-item">Jenis Dokumen</a>
+          <a href="ref-bentuk-kegiatan.html" class="nav-dropdown-item">Bentuk Kegiatan</a>
+          <a href="ref-sasaran-kinerja.html" class="nav-dropdown-item">Sasaran Kinerja</a>
+          <a href="ref-kriteria-mitra.html" class="nav-dropdown-item">Kriteria Mitra</a>
+          <a href="ref-sumber-dana.html" class="nav-dropdown-item">Sumber Dana</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Laporan <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="laporan-kerjasama.html" class="nav-dropdown-item">Laporan Kerjasama</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <!-- Back Button -->
+    <div style="margin-bottom: 16px;">
+      <a href="kegiatan.html" class="btn-back" style="display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary);">
+        <i data-lucide="x-circle" style="width: 18px; height: 18px;"></i> Kembali ke Daftar
+      </a>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" style="padding-left: 0;">
+      <a href="index.html"><i data-lucide="home" style="width: 16px; height: 16px;"></i></a>
+      <i data-lucide="chevron-right"></i>
+      <a href="kegiatan.html">Kegiatan</a>
+      <i data-lucide="chevron-right"></i>
+      <span>Detail Kegiatan</span>
+    </div>
+
+    <h1 class="page-title" style="margin-bottom: 20px;">Kegiatan</h1>
+
+    <!-- Alert Success -->
+    <div class="alert alert-success">
+      <i data-lucide="check-circle"></i>
+      <span>Berhasil menambahkan data Kegiatan</span>
+      <button class="alert-close">&times;</button>
+    </div>
+
+    <!-- Detail Card -->
+    <div class="detail-card">
+      <div class="detail-card-header">
+        <div class="detail-card-info">
+          <div class="detail-card-icon">
+            <i data-lucide="file-text"></i>
+          </div>
+          <div class="detail-card-title">
+            <h2>Pelatihan Bersama Mahasiswa dan Teknisi Migas</h2>
+            <p>Detail informasi terkait data kegiatan dan penanggung jawab</p>
+          </div>
+        </div>
+        <div class="detail-card-actions">
+          <button class="btn btn-cetak-laporan" id="btnCetakLaporan">
+            <i data-lucide="printer"></i> Cetak Laporan
+          </button>
+          <button class="btn-outline">
+            <i data-lucide="edit"></i> Ubah Data
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">Induk Kerjasama</span>
+          <span class="detail-value">: <a href="kerjasama-detail.html">Pelatihan Migas</a></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Indikator Sasaran</span>
+          <span class="detail-value">: IKK 2.5.2.1 Persentase Prodi bekerjasama dengan mitra</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Nomor Dokumen Kegiatan</span>
+          <span class="detail-value">: IA/SEVIMA/2026/001</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Tanggal Awal Kegiatan</span>
+          <span class="detail-value">: 18 Mei 2026</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Nomor Dokumen Mitra</span>
+          <span class="detail-value">: ST/001/2026</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Tanggal Akhir Kegiatan</span>
+          <span class="detail-value">: 18 Mei 2026</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Unit Kerja Pengusul</span>
+          <span class="detail-value">: D4 - Teknik Elektro Industri</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Ruang Lingkup</span>
+          <span class="detail-value">: Pelatihan teknis pengelolaan migas untuk mahasiswa dan teknisi</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Mitra</span>
+          <span class="detail-value">: <a href="mitra-detail.html">Solo Technopark</a></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Hasil Pelaksanaan (Output & Outcome)</span>
+          <span class="detail-value">: 25 mahasiswa dan 10 teknisi tersertifikasi</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Judul Kegiatan</span>
+          <span class="detail-value">: Pelatihan Bersama Mahasiswa dan Teknisi Migas</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Nilai Kontrak (Rp)</span>
+          <span class="detail-value">: Rp 75.000.000</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Bentuk Kegiatan</span>
+          <span class="detail-value">: Pelatihan</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Tautan / Link Dokumentasi Kegiatan</span>
+          <span class="detail-value">: <a href="#">https://drive.google.com/pelatihan-migas</a></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Sasaran Kinerja</span>
+          <span class="detail-value">: Meningkatnya program studi yang berkualitas</span>
+        </div>
+      </div>
+
+      <!-- Laporan Pelaksanaan Kerjasama Section (untuk LAPORKERMA) -->
+      <div class="section-title">Laporan Pelaksanaan Kerjasama</div>
+      <div class="laporan-section">
+        <div class="laporan-section-header">
+          <div class="laporan-section-title">
+            <i data-lucide="file-check"></i>
+            <span>Upload Laporan untuk LAPORKERMA</span>
+          </div>
+          <div class="laporan-actions">
+            <a href="#" class="btn-outline" id="btnDownloadTemplate">
+              <i data-lucide="download"></i> Unduh Format
+            </a>
+          </div>
+        </div>
+        
+        <!-- Laporan yang sudah diupload -->
+        <div class="laporan-uploaded-item" id="laporanUploaded">
+          <div class="file-icon">
+            <span class="file-type-badge pdf">PDF</span>
+          </div>
+          <div class="file-info">
+            <div class="file-name">Laporan_Pelaksanaan_Pelatihan_Migas_2026.pdf</div>
+            <div class="file-meta">Diupload: 18 Mei 2026, 15:30 WIB • 1.2 MB</div>
+          </div>
+          <span class="laporan-status status-uploaded">
+            <i data-lucide="check-circle"></i> Sudah Diupload
+          </span>
+          <div class="file-actions">
+            <button class="btn-action" title="Download"><i data-lucide="download"></i></button>
+            <button class="btn-action" title="Preview"><i data-lucide="eye"></i></button>
+            <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+          </div>
+        </div>
+        
+        <!-- Upload area (hidden jika sudah ada laporan) -->
+        <div class="upload-laporan-area" id="uploadLaporanArea" style="display: none;">
+          <i data-lucide="upload-cloud"></i>
+          <p>Drag & Drop atau Klik area ini untuk upload laporan pelaksanaan</p>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">Format: PDF (Maks. 10MB)</p>
+        </div>
+        
+        <div class="section-reminder" style="margin-top: 16px;">
+          <i data-lucide="info"></i>
+          <span>Laporan ini akan digunakan untuk pelaporan ke <strong>LAPORKERMA Kemdikti</strong>. Pastikan format sesuai dengan template yang disediakan.</span>
+        </div>
+      </div>
+
+      <!-- Kontribusi SDGs Section -->
+      <div class="section-title">Kontribusi SDGs (IKU 7)</div>
+      <div class="sdg-section">
+        <div class="sdg-chips">
+          <span class="sdg-chip chip-auto">
+            <span class="sdg-chip-number">17</span>
+            Kemitraan untuk Mencapai Tujuan
+          </span>
+          <span class="sdg-chip chip-wajib">
+            <span class="sdg-chip-number">4</span>
+            Pendidikan Berkualitas
+          </span>
+          <span class="sdg-chip">
+            <span class="sdg-chip-number">9</span>
+            Industri, Inovasi, dan Infrastruktur
+          </span>
+          <span class="sdg-chip">
+            <span class="sdg-chip-number">11</span>
+            Kota dan Komunitas Berkelanjutan
+          </span>
+        </div>
+      </div>
+
+      <!-- Dokumen Kegiatan Section -->
+      <div class="section-title">Dokumen Kegiatan</div>
+      <div class="empty-state">
+        <i data-lucide="file-x"></i>
+        <p>Belum ada dokumen kegiatan</p>
+      </div>
+
+      <!-- Pihak 1# — Perguruan Tinggi Section -->
+      <div class="section-title">Pihak 1# — Perguruan Tinggi</div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">Nama Instansi</span>
+          <span class="detail-value">: Universitas SEVIMA</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Alamat</span>
+          <span class="detail-value">: Jl. Raya ITS No. 55, Keputih, Sukolilo, Surabaya, Jawa Timur 60111</span>
+        </div>
+      </div>
+      <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color);">
+        <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Penandatangan</h4>
+        <div class="detail-grid" style="padding: 0;">
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Nama</span>
+            <span class="detail-value">: Fauzan</span>
+          </div>
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Jabatan</span>
+            <span class="detail-value">: Kabiro Kerjasama</span>
+          </div>
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">NIP / NIK</span>
+            <span class="detail-value">: 11223344</span>
+          </div>
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Nomor Telepon</span>
+            <span class="detail-value">: 082122324798</span>
+          </div>
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">: fauzan@sevima.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pihak 2# — Mitra Section -->
+      <div class="section-title">Pihak 2# — Mitra</div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">Nama Instansi</span>
+          <span class="detail-value">: <a href="mitra-detail.html">Solo Technopark</a></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Alamat</span>
+          <span class="detail-value">: Jl. Ki Hajar Dewantara No. 19, Jebres, Surakarta, Jawa Tengah 57126</span>
+        </div>
+      </div>
+      <div style="padding: 16px 20px;">
+        <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Penandatangan</h4>
+        <div class="detail-grid" style="padding: 0;">
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Nama</span>
+            <span class="detail-value">: Ani Suryani</span>
+          </div>
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Jabatan</span>
+            <span class="detail-value">: Direktur</span>
+          </div>
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">: ani@solotechnopark.id</span>
+          </div>
+          <div class="detail-item" style="border: none; padding: 8px 0;">
+            <span class="detail-label">Nomor Telepon</span>
+            <span class="detail-value">: 0271-123456</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logo"><span class="footer-logo-text">SE<span>V</span>IMA</span></div>
+    <p class="footer-copyright">© 2005-2026. All Rights Reserved</p>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script>
+    lucide.createIcons();
+    document.querySelector('.alert-close').addEventListener('click', function() {
+      this.closest('.alert').style.display = 'none';
+    });
+    
+    // ========================================
+    // CETAK LAPORAN PELAKSANAAN KERJASAMA
+    // ========================================
+    document.getElementById('btnCetakLaporan').addEventListener('click', function() {
+      // Data kegiatan (dalam implementasi nyata, ini dari database)
+      const dataKegiatan = {
+        judulKegiatan: 'Pelatihan Bersama Mahasiswa dan Teknisi Migas',
+        referensiKerjasama: 'Pelatihan Migas (MoA)',
+        mitraKerjasama: 'Solo Technopark',
+        ruangLingkup: 'Pelatihan teknis pengelolaan migas untuk mahasiswa dan teknisi',
+        hasilPelaksanaan: '25 mahasiswa dan 10 teknisi tersertifikasi',
+        tautanDokumentasi: 'https://drive.google.com/pelatihan-migas',
+        penanggungJawab: {
+          nama: 'Fauzan',
+          nip: '11223344',
+          jabatan: 'Kabiro Kerjasama'
+        },
+        mitra: {
+          nama: 'Ani Suryani',
+          nip: '-'
+        },
+        mengetahui: {
+          jabatan: 'Dekan/Pejabat Setara Eselon 2',
+          nip: '-'
+        },
+        tanggal: 'Senin, 18 Mei 2026'
+      };
+      
+      // Generate print content
+      const printContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Laporan Pelaksanaan Kerjasama</title>
+          <style>
+            @page { size: landscape; margin: 1.5cm; }
+            body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.4; }
+            .header { text-align: right; font-size: 10pt; color: #666; margin-bottom: 20px; }
+            h1 { text-align: center; font-size: 14pt; font-weight: bold; margin-bottom: 24px; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+            table td, table th { border: 1px solid #333; padding: 8px 12px; vertical-align: top; }
+            table td:first-child { width: 30px; text-align: center; }
+            table td:nth-child(2) { width: 250px; }
+            .signatures { display: flex; justify-content: space-between; margin-top: 40px; }
+            .signature-box { text-align: center; width: 30%; }
+            .signature-box .title { font-weight: bold; margin-bottom: 60px; }
+            .signature-box .line { border-top: 1px solid #333; padding-top: 4px; }
+            .date { margin-bottom: 8px; }
+          </style>
+        </head>
+        <body>
+          <div class="header">SEVIMA Platform<br>${new Date().toLocaleString('id-ID')}</div>
+          <h1>LAPORAN PELAKSANAAN KERJASAMA</h1>
+          <table>
+            <tr>
+              <td>1.</td>
+              <td>Judul Kegiatan</td>
+              <td>: ${dataKegiatan.judulKegiatan}</td>
+            </tr>
+            <tr>
+              <td>2.</td>
+              <td>Referensi Kerjasama (MoA/IA)</td>
+              <td>: ${dataKegiatan.referensiKerjasama}</td>
+            </tr>
+            <tr>
+              <td>3.</td>
+              <td>Mitra Kerja Sama</td>
+              <td>: ${dataKegiatan.mitraKerjasama}</td>
+            </tr>
+            <tr>
+              <td>4.</td>
+              <td>Ruang Lingkup</td>
+              <td>: ${dataKegiatan.ruangLingkup}</td>
+            </tr>
+            <tr>
+              <td>5.</td>
+              <td>Hasil Pelaksanaan (Output & Outcome)</td>
+              <td>: ${dataKegiatan.hasilPelaksanaan}</td>
+            </tr>
+            <tr>
+              <td>6.</td>
+              <td>Tautan/Link Dokumentasi Kegiatan</td>
+              <td>: ${dataKegiatan.tautanDokumentasi}</td>
+            </tr>
+          </table>
+          
+          <div class="signatures">
+            <div class="signature-box">
+              <div class="title">PENANGGUNG JAWAB KEGIATAN</div>
+              <div class="date">${dataKegiatan.tanggal}</div>
+              <div class="date">Jabatan: ${dataKegiatan.penanggungJawab.jabatan}</div>
+              <br><br><br>
+              <div>TTD</div>
+              <br><br>
+              <div class="line">${dataKegiatan.penanggungJawab.nama}</div>
+              <div>NIP: ${dataKegiatan.penanggungJawab.nip}</div>
+            </div>
+            <div class="signature-box">
+              <div class="title">Mitra</div>
+              <br><br><br><br><br>
+              <div>TTD</div>
+              <br><br>
+              <div class="line">${dataKegiatan.mitra.nama}</div>
+              <div>NIP: ${dataKegiatan.mitra.nip}</div>
+            </div>
+            <div class="signature-box">
+              <div class="title">Mengetahui,</div>
+              <div>(${dataKegiatan.mengetahui.jabatan})</div>
+              <br><br><br><br>
+              <div>TTD</div>
+              <br><br>
+              <div class="line">................................</div>
+              <div>NIP: ${dataKegiatan.mengetahui.nip}</div>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+      
+      // Open print window
+      const printWindow = window.open('', '_blank');
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      printWindow.focus();
+      
+      // Trigger print after content loads
+      printWindow.onload = function() {
+        printWindow.print();
+      };
+    });
+  </script>
+</body>
+</html>

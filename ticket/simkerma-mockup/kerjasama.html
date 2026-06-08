@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Kerjasama - SIMKERMA | SIM Kerjasama</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/kerjasama.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo">
+          <span class="header-logo-text">SE<span>V</span>IMA</span>
+        </div>
+        <div class="header-title">
+          <h1>SIM Kerjasama</h1>
+          <h2>Universitas SEVIMA 1</h2>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-modul"><i data-lucide="grid-3x3"></i> Modul</button>
+        <div class="user-profile">
+          <button class="user-profile-btn">
+            <div class="user-avatar"><i data-lucide="user"></i></div>
+            <span class="user-name">Muham...</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="user-dropdown">
+            <div class="user-dropdown-header">
+              <div class="user-avatar"><i data-lucide="user"></i></div>
+              <div class="user-dropdown-info">
+                <h4>Muhammad Nur Fauzan</h4>
+                <p>Administrator PT</p>
+              </div>
+            </div>
+            <div class="user-dropdown-menu">
+              <a href="#" class="user-dropdown-item"><i data-lucide="repeat"></i> Ganti Role</a>
+              <a href="#" class="user-dropdown-item logout"><i data-lucide="log-out"></i> Keluar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+      <div class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></div>
+      <div class="nav-item"><a href="kerjasama.html" class="nav-link active">Kerjasama</a></div>
+      <div class="nav-item"><a href="kegiatan.html" class="nav-link">Kegiatan</a></div>
+      <div class="nav-item"><a href="mitra.html" class="nav-link">Mitra</a></div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Data Referensi <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="ref-jenis-dokumen.html" class="nav-dropdown-item">Jenis Dokumen</a>
+          <a href="ref-bentuk-kegiatan.html" class="nav-dropdown-item">Bentuk Kegiatan</a>
+          <a href="ref-sasaran-kinerja.html" class="nav-dropdown-item">Sasaran Kinerja</a>
+          <a href="ref-kriteria-mitra.html" class="nav-dropdown-item">Kriteria Mitra</a>
+          <a href="ref-sumber-dana.html" class="nav-dropdown-item">Sumber Dana</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Laporan <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="laporan-kerjasama.html" class="nav-dropdown-item">Laporan Kerjasama</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html"><i data-lucide="home" style="width: 16px; height: 16px;"></i></a>
+    <i data-lucide="chevron-right"></i>
+    <span>Kerjasama</span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Daftar Kerjasama</h1>
+      <div class="page-actions">
+        <button class="btn btn-icon btn-danger" id="btnBulkDelete" title="Hapus Data Terpilih">
+          <i data-lucide="trash-2"></i>
+        </button>
+        <button class="btn btn-icon btn-secondary" id="btnExport" title="Export Data">
+          <i data-lucide="user"></i>
+        </button>
+        <button class="btn btn-icon btn-secondary" id="btnImport" title="Import Data">
+          <i data-lucide="download"></i>
+        </button>
+        <a href="kerjasama-tambah.html" class="btn btn-primary">
+          <i data-lucide="plus"></i> Tambah Data
+        </a>
+      </div>
+    </div>
+
+    <!-- Filter & Search -->
+    <div class="filter-section">
+      <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="text" placeholder="Cari data ..." id="searchInput">
+      </div>
+      <div class="filter-group">
+        <select class="filter-select" id="filterMitra">
+          <option value="">-- Semua Mitra Kerjasama --</option>
+          <option value="solo-technopark">Solo Technopark</option>
+          <option value="badan-keahlian-dpr">BADAN KEAHLIAN DEWAN PERWAKILAN RAKYAT REPUBLIK INDONESIA</option>
+          <option value="pt-angkat-besi">PT Angkat Besi Sejati</option>
+          <option value="pt-sevima">PT SEVIMA</option>
+        </select>
+        <select class="filter-select" id="filterStatus">
+          <option value="">-- Semua Status Kerjasama --</option>
+          <option value="aktif">Aktif</option>
+          <option value="draft">Draft</option>
+          <option value="kedaluwarsa">Kedaluwarsa</option>
+          <option value="perpanjangan">Perpanjangan</option>
+          <option value="tidak-aktif">Tidak Aktif</option>
+        </select>
+        <select class="filter-select" id="filterKedaluwarsa">
+          <option value="">-- Semua Filter Kedaluwarsa --</option>
+          <option value="30">30 Hari Lagi</option>
+          <option value="60">60 Hari Lagi</option>
+          <option value="90">90 Hari Lagi</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-checkbox"><input type="checkbox" id="checkAll"></th>
+            <th class="col-sortable">Unit Kerja <i data-lucide="arrow-up-down"></i></th>
+            <th class="col-sortable">Judul Kerjasama <i data-lucide="arrow-up-down"></i></th>
+            <th class="col-sortable">Mitra <i data-lucide="arrow-up-down"></i></th>
+            <th class="col-sortable">Jenis Dokumen <i data-lucide="arrow-up-down"></i></th>
+            <th class="col-sortable">Nomor Dokumen Kerjasama <i data-lucide="arrow-up-down"></i></th>
+            <th class="col-sortable">Durasi Kerjasama <i data-lucide="arrow-up-down"></i></th>
+            <th class="col-sortable">Status Kerjasama <i data-lucide="arrow-up-down"></i></th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td>Universitas SEVIMA</td>
+            <td>Testing SIMKERMA Foxtrot</td>
+            <td>LINCOLN UNIVERSITY COLLEGE (LUC)</td>
+            <td>Memorandum of Understanding (MoU)</td>
+            <td>Tes</td>
+            <td><strong>18 Mei 2026</strong> s.d. 24 Agt 2045</td>
+            <td><span class="status-badge status-aktif"><i data-lucide="check-square"></i> Aktif</span></td>
+            <td class="col-actions">
+              <button class="btn-action btn-doc" title="Lihat Dokumen"><i data-lucide="file-text"></i></button>
+              <a href="kerjasama-detail.html" class="btn-action" title="Lihat Detail"><i data-lucide="eye"></i></a>
+              <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td>S1 - Sistem Bisnis Informatika</td>
+            <td>Magang Bersertifikat</td>
+            <td>Solo Technopark</td>
+            <td>Memorandum of Agreement (MoA)</td>
+            <td>STP/1/2026</td>
+            <td><strong>05 Mei 2026</strong> s.d. 31 Des 2026</td>
+            <td><span class="status-badge status-aktif"><i data-lucide="check-square"></i> Aktif</span></td>
+            <td class="col-actions">
+              <button class="btn-action btn-doc" title="Lihat Dokumen"><i data-lucide="file-text"></i></button>
+              <a href="kerjasama-detail.html" class="btn-action" title="Lihat Detail"><i data-lucide="eye"></i></a>
+              <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td>S1 - testingprodirais</td>
+            <td>kerjasama testing</td>
+            <td>BADAN KEAHLIAN DEWAN PERWAKILAN RAKYAT REPUBLIK INDONESIA</td>
+            <td>Implementation of Arrangement (IA)</td>
+            <td>1121</td>
+            <td><strong>04 Mei 2026</strong> s.d. 29 Mei 2026</td>
+            <td><span class="status-badge status-aktif"><i data-lucide="check-square"></i> Aktif</span></td>
+            <td class="col-actions">
+              <a href="kerjasama-detail.html" class="btn-action" title="Lihat Detail"><i data-lucide="eye"></i></a>
+              <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td>Universitas SEVIMA</td>
+            <td>Kerjasama Coba 33</td>
+            <td>PT Angkat Besi Sejati</td>
+            <td>Memorandum of Understanding (MoU)</td>
+            <td>1655/14/Sevima/XI/2021</td>
+            <td><strong>21 Apr 2026</strong> s.d. 02 Mei 2026</td>
+            <td><span class="status-badge status-tidak-aktif"><i data-lucide="x-circle"></i> Tidak Aktif</span></td>
+            <td class="col-actions">
+              <a href="kerjasama-detail.html" class="btn-action" title="Lihat Detail"><i data-lucide="eye"></i></a>
+              <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td>S1 - Teknik Mesin - S1</td>
+            <td>Pelatihan AWS</td>
+            <td>PT SEVIMA</td>
+            <td>Memorandum of Understanding (MoU)</td>
+            <td>KERJ/09/04/2026</td>
+            <td><strong>15 Apr 2026</strong> s.d. 31 Mei 2026</td>
+            <td><span class="status-badge status-aktif"><i data-lucide="check-square"></i> Aktif</span></td>
+            <td class="col-actions">
+              <a href="kerjasama-detail.html" class="btn-action" title="Lihat Detail"><i data-lucide="eye"></i></a>
+              <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td>UNA - S2 Pendidikan Rosa</td>
+            <td>MoA Bidang Pendidikan Bahasa Inggris</td>
+            <td>BADAN KEAHLIAN DEWAN PERWAKILAN RAKYAT REPUBLIK INDONESIA</td>
+            <td>Memorandum of Agreement (MoA)</td>
+            <td>304856329201</td>
+            <td><strong>09 Mar 2026</strong> s.d. 13 Mar 2027</td>
+            <td><span class="status-badge status-draft">Draft</span></td>
+            <td class="col-actions">
+              <a href="kerjasama-detail.html" class="btn-action" title="Lihat Detail"><i data-lucide="eye"></i></a>
+              <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td>Universitas SEVIMA</td>
+            <td>kerjasama</td>
+            <td>Pemda</td>
+            <td>Implementation of Arrangement (IA)</td>
+            <td>121/KRJ</td>
+            <td><strong>27 Feb 2026</strong> s.d. 27 Apr 2026</td>
+            <td><span class="status-badge status-draft">Draft</span></td>
+            <td class="col-actions">
+              <a href="kerjasama-detail.html" class="btn-action" title="Lihat Detail"><i data-lucide="eye"></i></a>
+              <button class="btn-action btn-delete" title="Hapus"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+      <div class="pagination-info">Menampilkan <strong>1-10</strong> dari total <strong>41</strong> data</div>
+      <div class="pagination-controls">
+        <select class="pagination-select">
+          <option value="10" selected>10 Baris</option>
+          <option value="25">25 Baris</option>
+          <option value="50">50 Baris</option>
+          <option value="100">100 Baris</option>
+        </select>
+        <div class="pagination-buttons">
+          <button class="pagination-btn" disabled>&larr; Sebelumnya</button>
+          <button class="pagination-btn active">1</button>
+          <button class="pagination-btn">2</button>
+          <button class="pagination-btn">3</button>
+          <button class="pagination-btn">4</button>
+          <button class="pagination-btn">5</button>
+          <button class="pagination-btn">Selanjutnya &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Pilih Kerjasama Terlebih Dahulu -->
+  <div class="modal" id="modalSelectFirst">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h3>Pilih Kerjasama Terlebih Dahulu</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Silakan centang kerjasama yang ingin dihapus terlebih dahulu.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close-btn">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Konfirmasi Hapus -->
+  <div class="modal" id="modalDelete">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h3>Hapus Kerjasama</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Apakah Anda yakin ingin menghapus data Kerjasama? Karena data yang telah dihapus tidak dapat dikembalikan lagi.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close-btn">Batal</button>
+        <button class="btn btn-danger">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import Data -->
+  <div class="modal" id="modalImport">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h3>Import Data Data-kerjasama</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Silahkan Unduh Terlebih dahulu format file import data</p>
+        <a href="#" class="link-download">Download</a>
+        <div class="file-upload">
+          <input type="file" id="importFile" accept=".xlsx,.xls,.csv">
+          <label for="importFile" class="file-upload-label">
+            <span>Choose File</span>
+            <span class="file-name">No file chosen</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close-btn">Tutup</button>
+        <button class="btn btn-primary">Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <span class="footer-logo-text">SE<span>V</span>IMA</span>
+    </div>
+    <p class="footer-copyright">© 2005-2026. All Rights Reserved</p>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script src="assets/kerjasama.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

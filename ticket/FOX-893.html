@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>FOX-893</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="379e039b-d7dc-8043-b512-dd731aad5157" class="page sans"><header><h1 class="page-title" dir="auto">FOX-893</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8077-99a2-e9ab9e1d42ba" class="">Status: New</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8087-9e60-d38facaef3e4" class="">1. Narasi Bisnis</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80aa-9204-f1488191dea9" class="">Latar Belakang: Sumber Pendanaan LITABMAS berkategori Kerjasama Kelembagaan (MoU) merepresentasikan kegiatan penelitian/pengabdian yang melibatkan mitra eksternal dan sudah memiliki dokumen perjanjian. Agar data kerjasama di SIMKERMA konsisten dengan data pendanaan di LITABMAS (terutama untuk pelaporan IKU 5), SIMKERMA perlu dapat menarik (pull) data dari LITABMAS langsung pada saat pengisian form Tambah/Edit Kerjasama.</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8038-880d-dbe56f055384" class="">Pendekatan yang dipakai adalah Pull via Form: ketika user mencentang salah satu dari 5 Bentuk Kerjasama linkable, muncul section dinamis &quot;Hubungkan ke LITABMAS&quot; yang memungkinkan user memilih Sumber Pendanaan LITABMAS, kemudian field-field kerjasama ter-autofill dari data LITABMAS.</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-800d-b2cf-caca04fdf016" class="">Hipotesis / Expected Outcome:</p></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-806b-ab1d-d290174d3b15" class="bulleted-list"><li style="list-style-type:disc">Tidak ada input ganda — data MoU/MoA, mitra, durasi, dan anggaran otomatis terisi dari LITABMAS</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8035-92aa-f1f73b624570" class="bulleted-list"><li style="list-style-type:disc">Konsistensi data antar dua sistem terjaga (LITABMAS = single source of truth untuk pendanaan)</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8071-9eef-f7ab39293992" class="bulleted-list"><li style="list-style-type:disc">User tidak perlu meninggalkan halaman form atau menggunakan modal sync terpisah</li></ul></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8088-8ef2-fc271769f37a" class="">Dampak jika tidak dibuat:</p></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-809f-8d01-fc7aea18c5ab" class="bulleted-list"><li style="list-style-type:disc">Data kerjasama di SIMKERMA bisa berbeda/inkonsisten dengan data pendanaan di LITABMAS</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8070-9943-cea5b9a751ba" class="bulleted-list"><li style="list-style-type:disc">Admin harus input ulang data yang sama di dua sistem</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8069-a743-f1c99d49ee19" class="bulleted-list"><li style="list-style-type:disc">Risiko nomor MoU/MoA salah ketik atau tidak cocok</li></ul></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8077-b623-e8ed4158c254" class="">2. User Stories</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8052-a79b-e5ff2457588b" class="">Sebagai Administrator PT (SIMKERMA), saya ingin melihat section &quot;Hubungkan ke LITABMAS&quot; muncul secara otomatis ketika saya mencentang salah satu dari 5 Bentuk Kerjasama linkable, agar saya tahu bahwa kerjasama ini dapat dihubungkan ke data LITABMAS.</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8053-97cf-c53ae131fda0" class="">Sebagai Administrator PT (SIMKERMA), saya ingin memilih Periode Pendanaan LITABMAS dan Sumber Pendanaan dari dropdown pada section integrasi, agar field kerjasama (Nomor MoU/MoA, Mitra, Durasi, Anggaran, Unit Kerja) terisi otomatis dari data LITABMAS tanpa perlu ketik manual.</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80f1-abb7-e65e4f952977" class="">Sebagai Administrator PT (SIMKERMA), saya ingin dropdown Sumber Pendanaan hanya menampilkan Sumber Pendanaan LITABMAS berkategori &quot;Kerjasama Kelembagaan (MoU)&quot;, agar hanya data yang relevan yang muncul dan saya tidak bingung.</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80e1-a3ac-dc2de002858d" class="">Sebagai Administrator PT (SIMKERMA), saya ingin section integrasi LITABMAS bersifat opsional (tidak wajib diisi), agar kerjasama tetap dapat disimpan tanpa harus terhubung ke LITABMAS jika datanya belum ada di sana.</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80af-aa6b-f37dfb530924" class="">3. Key Data Dictionary</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80bd-a655-ce1d12925952" class="">3.1 Section Dinamis &quot;Hubungkan ke LITABMAS&quot;</p></div><div style="display:contents" dir="ltr"><table id="379e039b-d7dc-8064-99ec-f0adf3eb21cb" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8034-9b60-db368a226136"><td id="sDwW" class="">UI Component / Field</td><td id="BRJ?" class="">Variable Name</td><td id="oVz~" class="">Data Type</td><td id="A&gt;jT" class="">Mandatory?</td><td id="MzFq" class="">Validation Rules &amp; Business Logic</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8095-acba-cf8660d06fc1"><td id="sDwW" class="">Section visibility</td><td id="BRJ?" class="">show_litabmas_section</td><td id="oVz~" class="">Boolean</td><td id="A&gt;jT" class="">Ya (auto)</td><td id="MzFq" class="">Muncul jika minimal 1 dari 5 bentuk linkable dicentang; hilang jika semua uncheck</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8027-8837-c3560f07f404"><td id="sDwW" class="">Periode Pendanaan LITABMAS</td><td id="BRJ?" class="">litabmas_periode_id</td><td id="oVz~" class="">Integer</td><td id="A&gt;jT" class="">Tidak</td><td id="MzFq" class="">Dropdown, diisi dari API LITABMAS: daftar periode pendanaan yang tersedia</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8076-ba99-de656f63ab68"><td id="sDwW" class="">Sumber Pendanaan LITABMAS</td><td id="BRJ?" class="">litabmas_sumber_id</td><td id="oVz~" class="">Integer</td><td id="A&gt;jT" class="">Tidak</td><td id="MzFq" class="">Dropdown, filtered: hanya Sumber Pendanaan dengan kategori = &quot;Kerjasama Kelembagaan (MoU)&quot; pada periode terpilih</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80a0-89c4-f1ade21fe0e0" class="">3.2 Autofill Fields (read-only, terisi setelah Sumber Pendanaan dipilih)</p></div><div style="display:contents" dir="ltr"><table id="379e039b-d7dc-80a9-834b-f46e09187327" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8022-a96e-f2b63b09f5db"><td id="J|bO" class="">UI Component / Field</td><td id="g:]:" class="">Variable Name</td><td id="qT}w" class="">Data Type</td><td id="X{_=" class="">Source Field (LITABMAS)</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80a7-8e4d-db355473443c"><td id="J|bO" class="">Nomor MoU/MoA</td><td id="g:]:" class="">autofill_nomor_mou</td><td id="qT}w" class="">String</td><td id="X{_=" class="">nomor_mou_moa pada Sumber Pendanaan</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8092-a50c-d32bf0c879d5"><td id="J|bO" class="">Nama Mitra</td><td id="g:]:" class="">autofill_nama_mitra</td><td id="qT}w" class="">String</td><td id="X{_=" class="">nama_mitra pada Sumber Pendanaan</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80c6-990b-dfa9d2d62c23"><td id="J|bO" class="">Durasi (Tanggal Awal – Akhir)</td><td id="g:]:" class="">autofill_durasi</td><td id="qT}w" class="">DateRange</td><td id="X{_=" class="">tanggal_awal_berlaku s.d. tanggal_akhir_kerjasama</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8039-93b4-f1e92709935f"><td id="J|bO" class="">Anggaran</td><td id="g:]:" class="">autofill_anggaran</td><td id="qT}w" class="">Decimal</td><td id="X{_=" class="">total_pendanaan</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80ab-93d7-f968993887a8"><td id="J|bO" class="">Unit Kerja</td><td id="g:]:" class="">autofill_unit_kerja</td><td id="qT}w" class="">String</td><td id="X{_=" class="">pengelola_pendanaan (nama unit)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8090-ab46-fe022024cd2d" class="">3.3 Filter Logic (Backend)</p></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8074-a4d3-e42eb82d95a2" class="bulleted-list"><li style="list-style-type:disc">Dropdown Sumber Pendanaan di-filter oleh:</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-80c2-9c96-fcd360002c4b" class="bulleted-list"><li style="list-style-type:disc">periode_id = periode yang dipilih user di dropdown Periode Pendanaan</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8024-a793-c00edee1ec2b" class="bulleted-list"><li style="list-style-type:disc">kategori = &quot;Kerjasama Kelembagaan (MoU)&quot; (hardcoded filter, user tidak melihat/memilih kategori ini)</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8045-a755-f30f733ed77c" class="bulleted-list"><li style="list-style-type:disc">User SIMKERMA tidak perlu tahu soal &quot;Kategori Pendanaan&quot; — filter sudah di-handle backend</li></ul></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8077-bdb1-fb4c1b4878de" class="">4. Acceptance Criteria &amp; Gherkin Scenarios</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8099-8f93-c35b3e31aa65" class="">Fitur: Integrasi LITABMAS pada Form Kerjasama</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-801a-a286-ff65ceba88f7" class="">AC EPIC7-01: Section &quot;Hubungkan ke LITABMAS&quot; muncul kondisional</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-802c-b77f-f575c4ba3eb0" class="">Scenario EPIC7-01.1 Positive: Section muncul setelah centang bentuk linkable</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8032-a67e-decf1002b5b9" class="">Scenario: Section integrasi LITABMAS muncul setelah centang bentuk linkable</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8082-8a02-c43b65b31398" class="">Given pengguna berada di form Tambah Kerjasama</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-809a-972c-fbc17f6aa7b6" class="">And section &quot;Hubungkan ke LITABMAS&quot; belum terlihat</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80a3-a054-da732cfd4558" class="">When pengguna mencentang Bentuk Kerjasama &quot;Penelitian dan pengembangan&quot; (Non-Akademik, value=2)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80d0-9c92-dde54ba5b107" class="">Then sistem menampilkan section &quot;Hubungkan ke LITABMAS&quot; di bawah section Bentuk Kerjasama</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8027-a1af-ca71c5ad5876" class="">And section berisi badge &quot;LITABMAS&quot; untuk menandai asal data</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80dc-8416-f5f38467f763" class="">And section berisi dropdown &quot;Periode Pendanaan LITABMAS&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80ef-ae69-dff49da7b534" class="">And section berisi dropdown &quot;Sumber Pendanaan LITABMAS&quot; (disabled, menunggu periode dipilih)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80f8-ad86-dff10a16ebc4" class="">Scenario EPIC7-01.2 Positive: Section hilang setelah uncheck semua bentuk linkable</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8030-9f5f-c3da6531485d" class="">Scenario: Section integrasi LITABMAS hilang setelah uncheck semua bentuk linkable</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-801d-a0e4-dba2ddda6729" class="">Given section &quot;Hubungkan ke LITABMAS&quot; sedang tampil</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80e2-9ce7-d6273e532340" class="">And pengguna hanya mencentang 1 bentuk linkable</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-808d-be33-eb5f13aafb54" class="">When pengguna meng-uncheck bentuk linkable tersebut</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80cd-89d4-ed89475de9c3" class="">Then section &quot;Hubungkan ke LITABMAS&quot; menghilang</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-808f-9418-cc09427541ba" class="">And data autofill (jika sudah terisi) direset ke kosong</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80da-bca9-ca96a4fb0ede" class="">Scenario EPIC7-01.3 Positive: Section tetap tampil walau bentuk non-linkable juga dicentang</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80c9-8f9d-c04f447eeaa0" class="">Scenario: Section tetap tampil selama minimal 1 bentuk linkable aktif</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80a0-b56c-c3a19f65ff9e" class="">Given pengguna sudah mencentang &quot;Pemanfaatan bersama sumber daya&quot; (Akademik, value=7)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80b9-bc74-cbafe89426fe" class="">And section &quot;Hubungkan ke LITABMAS&quot; sudah tampil</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-807d-bdd5-eca041b6077e" class="">When pengguna juga mencentang &quot;Penjaminan mutu internal&quot; (Akademik, value=2, non-linkable)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8063-bba3-d9abda93bf05" class="">Then section &quot;Hubungkan ke LITABMAS&quot; tetap tampil</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8068-9834-d80b02525390" class="">AC EPIC7-02: Dropdown Periode dan Sumber Pendanaan berfungsi dengan cascading filter</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-803e-98e2-da3ff882a049" class="">Scenario EPIC7-02.1 Positive: Memilih Periode lalu Sumber Pendanaan</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8079-8beb-d82a27201e9a" class="">Scenario: Cascading dropdown Periode → Sumber Pendanaan</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80a4-b78b-d2a5c40efc14" class="">Given section &quot;Hubungkan ke LITABMAS&quot; sedang tampil</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8081-bf4d-d888ab70470c" class="">When pengguna memilih Periode Pendanaan &quot;2026&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80ef-ab89-ee69ab945f64" class="">Then dropdown Sumber Pendanaan menjadi enabled</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8044-bc0e-cdd2424a8e9a" class="">And dropdown Sumber Pendanaan hanya menampilkan Sumber Pendanaan LITABMAS yang:</p></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-804b-be3e-c0df4ac20042" class="bulleted-list"><li style="list-style-type:disc">Berada pada periode 2026</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-80d0-bd3e-f3852f6a4455" class="bulleted-list"><li style="list-style-type:disc">Berkategori &quot;Kerjasama Kelembagaan (MoU)&quot;</li></ul></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8032-8641-d1ab5a3989bf" class="">Scenario EPIC7-02.2 Positive: Tidak ada Sumber Pendanaan yang cocok</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80ce-a98a-c7f15a939e45" class="">Scenario: Dropdown Sumber Pendanaan kosong</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8033-8b63-f738acf56a52" class="">Given pengguna memilih Periode Pendanaan &quot;2025&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-803a-8346-cc0187b8e7b9" class="">And tidak ada Sumber Pendanaan berkategori &quot;Kerjasama Kelembagaan (MoU)&quot; pada periode 2025</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-800e-ba2f-deb1ca296008" class="">Then dropdown Sumber Pendanaan menampilkan pesan &quot;Tidak ada data Sumber Pendanaan pada periode ini&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80e9-9f2f-efd3177fdbaf" class="">And dropdown Sumber Pendanaan tetap disabled</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-808d-aee4-dd0b404b42dd" class="">AC EPIC7-03: Autofill data kerjasama setelah Sumber Pendanaan dipilih</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-800b-9fcf-fc26ffb685ff" class="">Scenario EPIC7-03.1 Positive: Autofill berhasil</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80a6-929f-ed3b2f31cd0c" class="">Scenario: Field kerjasama terisi otomatis dari data LITABMAS</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8026-ad9f-d2fe57fe2c68" class="">Given pengguna sudah memilih Periode Pendanaan &quot;2026&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8063-86db-e8678c6db843" class="">And dropdown Sumber Pendanaan menampilkan opsi</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-807e-90b7-ea922439e0e6" class="">When pengguna memilih Sumber Pendanaan &quot;Riset Kolaborasi Energi Terbarukan&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8015-b893-d4f27fa0ebf2" class="">Then field berikut terisi otomatis (read-only):</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8005-bfb7-e4d32a96b7ca" class="">| Field | Nilai |</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-800e-b13d-ebe78abc98b5" class="">| Nomor MoU/MoA | MoA/LIT/012/2026 |</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8079-97dc-c45fc10ec09d" class="">| Nama Mitra | PT Energi Baru Nusantara |</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8068-8f30-f70510d92e26" class="">| Durasi | 01 Jan 2026 s.d. 31 Des 2026 |</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8064-a7b5-d7127c65b2a0" class="">| Anggaran | Rp250.000.000 |</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-800f-91bf-c644ed8e4042" class="">| Unit Kerja | Universitas SEVIMA |</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-803b-ad7e-cc9c69e89a1e" class="">And field autofill ditampilkan dengan style read-only (background abu-abu)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8066-8805-f0700056703f" class="">Scenario EPIC7-03.2 Positive: Ganti Sumber Pendanaan menimpa autofill sebelumnya</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-801f-a4fd-f489389d892f" class="">Scenario: Mengganti pilihan Sumber Pendanaan</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8021-907e-e967cceac132" class="">Given field autofill sudah terisi dari pilihan sebelumnya</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8040-a2ca-f86291f22c62" class="">When pengguna mengganti pilihan Sumber Pendanaan ke opsi lain</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-809b-92f8-e01b202dcc9d" class="">Then field autofill diperbarui sesuai data Sumber Pendanaan yang baru dipilih</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-806a-8fdc-e89740823bf2" class="">AC EPIC7-04: Section integrasi bersifat opsional</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80c5-8997-fa3c0a77359d" class="">Scenario EPIC7-04.1 Positive: Simpan kerjasama tanpa mengisi section LITABMAS</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8035-ba03-c1481d5bb505" class="">Scenario: Simpan kerjasama tanpa hubungkan ke LITABMAS</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8007-a9a2-d3bb5f724553" class="">Given section &quot;Hubungkan ke LITABMAS&quot; sedang tampil</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8055-b068-e3a080da1fbd" class="">And pengguna TIDAK memilih Periode maupun Sumber Pendanaan</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80fe-9fac-c5136fd9656d" class="">And semua field wajib lainnya sudah terisi</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8002-9f6f-e633c3f27c64" class="">When pengguna klik tombol &quot;Simpan&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8048-85bb-f9e15391aa4c" class="">Then sistem menyimpan kerjasama tanpa data LITABMAS</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8053-acd7-f5b9c6cc3f59" class="">And kerjasama disimpan seperti biasa tanpa asosiasi ke Sumber Pendanaan LITABMAS</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80ec-9a8d-f32c3b5b5bb0" class="">5. Flow Integrasi</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8001-adc9-f0791c24e4ad" class="">Form Tambah/Edit Kerjasama (SIMKERMA):</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8032-b58a-c7ce1d430736" class="">│</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8067-9003-d5ac94cb3b7d" class="">├── Step: Bentuk Kerjasama</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8053-bf0c-ce3244fc3881" class="">│     └── User centang salah satu dari 5 bentuk linkable</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80c5-b88a-f5ad363e43a4" class="">│         ↓ (trigger conditional section)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8067-9297-f3bb6db86cce" class="">│</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8018-86aa-de19cbba8bff" class="">├── [DINAMIS] Section: &quot;Hubungkan ke LITABMAS&quot;</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-808a-9fbc-e8db36ab4566" class="">│     ├── Periode Pendanaan LITABMAS (dropdown, dari data LITABMAS)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80cd-8d50-f92752c5aafe" class="">│     ├── Sumber Pendanaan (dropdown, filtered: periode + kategori Kerjasama MoU only)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8026-82e6-ce3a40d4e28d" class="">│     └── [AUTO-FILL dari Sumber Pendanaan terpilih]:</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80a3-91ed-fa451ea1e82a" class="">│         ├── Nomor MoU/MoA</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8042-88a7-c8e111323f33" class="">│         ├── Nama Mitra</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80d9-8807-f88289652a4d" class="">│         ├── Durasi (Tanggal Awal – Akhir)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8008-99a5-d88279c69d05" class="">│         ├── Anggaran (Total Pendanaan)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8040-87c4-e60eecc43d0f" class="">│         └── Unit Kerja (Pengelola Pendanaan)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-806f-b074-c8fe7b0ab751" class="">│</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-807a-8c26-eb1898e2ed2d" class="">└── ...field kerjasama lainnya (Informasi Kerjasama, Pihak 1, Pihak 2)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80be-b55a-c79d3d83b078" class="">6. Open Questions / Dependencies</p></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-80e2-bfeb-d4903c7a805e" class="bulleted-list"><li style="list-style-type:disc">Apakah kerjasama yang sudah terhubung ke Sumber Pendanaan LITABMAS boleh diedit field autofill-nya secara manual?</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8035-b420-ca12829e3153" class="bulleted-list"><li style="list-style-type:disc">Jika Sumber Pendanaan di LITABMAS diubah/dihapus setelah kerjasama di SIMKERMA tersimpan, apakah perlu ada notifikasi/warning?</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8047-bc6d-c574608f3e70" class="bulleted-list"><li style="list-style-type:disc">Apakah perlu menampilkan status &quot;Terhubung ke LITABMAS&quot; pada halaman Daftar Kerjasama dan Detail Kerjasama?</li></ul></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-8029-94a1-eafb3ebf2ccd" class="">Catatan Integrasi</p></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8003-9d44-c9066999e5ae" class="bulleted-list"><li style="list-style-type:disc">LITABMAS adalah master data. Data harus exist dulu di LITABMAS (Admin LPPM membuat Sumber Pendanaan) sebelum bisa di-pull dari SIMKERMA.</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-8011-b602-eff388d80446" class="bulleted-list"><li style="list-style-type:disc">Gerbang kelayakan: 5 Bentuk Kerjasama linkable (F-007.6) di sisi SIMKERMA + kategori pendanaan Kerjasama Kelembagaan (MoU) di sisi LITABMAS.</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-80e8-bc97-d8611330ad75" class="bulleted-list"><li style="list-style-type:disc">Tidak ada tombol &quot;Sync dari LITABMAS&quot; di halaman Daftar Kerjasama — integrasi hanya melalui form.</li></ul></div><div style="display:contents" dir="auto"><ul id="379e039b-d7dc-805c-875f-fc975607f045" class="bulleted-list"><li style="list-style-type:disc">Lihat juga: PRD-LITABMAS — Story Sumber Pendanaan, section &quot;6. Integrasi SIMKERMA&quot;.</li></ul></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-807c-9c04-e9214d971ca7" class="">Rekomendasi Pengembangan (Backlog)</p></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80d3-8f78-c050245a40d0" class="">Berikut adalah rekomendasi fitur yang dapat dikembangkan di masa depan:</p></div><div style="display:contents" dir="ltr"><table id="379e039b-d7dc-80fc-91c7-df0ea67f0c2a" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8021-b1d9-c0b59882a35e"><td id="&gt;K~o" class="">No</td><td id="~U@Y" class="">Rekomendasi</td><td id="=m?r" class="">Deskripsi</td><td id="OnVh" class="">Prioritas</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80fd-b047-d92f5c35b706"><td id="&gt;K~o" class="">1</td><td id="~U@Y" class="">Clickable Summary Cards</td><td id="=m?r" class="">Summary cards di Dashboard dapat diklik untuk navigasi ke daftar kerjasama yang sudah difilter sesuai status</td><td id="OnVh" class="">Medium</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8048-bb54-eb4e6d9469ac"><td id="&gt;K~o" class="">2</td><td id="~U@Y" class="">Export Dashboard</td><td id="=m?r" class="">Fitur export dashboard ke PDF/Image untuk keperluan pelaporan</td><td id="OnVh" class="">Low</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80a7-a552-cd483d7121cc"><td id="&gt;K~o" class="">3</td><td id="~U@Y" class="">Dashboard Caching</td><td id="=m?r" class="">Implementasi caching untuk data dashboard agar performa lebih baik</td><td id="OnVh" class="">Medium</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80b3-9be8-d018da73e88b"><td id="&gt;K~o" class="">4</td><td id="~U@Y" class="">Filter Periode Waktu</td><td id="=m?r" class="">Filter berdasarkan tahun akademik atau rentang waktu tertentu di Dashboard</td><td id="OnVh" class="">Medium</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80c4-82f5-cca8dac3e8b6" class="">Referensi Regulasi</p></div><div style="display:contents" dir="ltr"><table id="379e039b-d7dc-808e-98e1-c9d0ee11e0b2" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80e4-ba92-c255236fdab0"><td id="?]TM" class="">Regulasi</td><td id="y^qN" class="">Pasal / IKU</td><td id="{VKv" class="">Isi Singkat</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8040-b169-d0f13f1f6a6d"><td id="?]TM" class="">Permendikbud 14/2014</td><td id="y^qN" class="">Ps. 4</td><td id="{VKv" class="">Jenis kerjasama: Akademik dan Non-Akademik</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8095-9d7d-cba736248e10"><td id="?]TM" class="">Permendikbud 14/2014</td><td id="y^qN" class="">Ps. 7</td><td id="{VKv" class="">14 sub-bentuk kerjasama akademik antar-PT</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8094-b92d-e076d8ecc1b0"><td id="?]TM" class="">Permendikbud 14/2014</td><td id="y^qN" class="">Ps. 23</td><td id="{VKv" class="">9 bentuk kerjasama PT dengan Dunia Usaha</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-806c-9836-dbbdb6ef023d"><td id="?]TM" class="">Permendikbud 14/2014</td><td id="y^qN" class="">Ps. 47(2)</td><td id="{VKv" class="">8 elemen wajib dalam setiap perjanjian kerjasama</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80bc-81c2-f6a10a8beb82"><td id="?]TM" class="">Kepmendikti 358/2025</td><td id="y^qN" class="">IKU 5 (WAJIB)</td><td id="{VKv" class="">Persentase luaran hasil kerjasama PT dengan industri/lembaga</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-807a-b01d-eda77733ae83"><td id="?]TM" class="">Kepmendikti 358/2025</td><td id="y^qN" class="">IKU 7 (WAJIB)</td><td id="{VKv" class="">Persentase keterlibatan PT dalam SDGs — wajib SDG 1, 4, 17</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8019-977c-f97a0dadcddc"><td id="?]TM" class="">Panduan Litabmas 2026</td><td id="y^qN" class="">Bab V &amp; VI</td><td id="{VKv" class="">Pembagian Penelitian (Skema Dasar &amp; Terapan) dan Pengabdian kepada Masyarakat; Penelitian Terapan wajib bermitra — dasar penentuan Bentuk Kerjasama linkable LITABMAS (F-007.6)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-80a2-b8cd-fdb658690691" class="">Referensi Mockup (Konsolidasi)</p></div><div style="display:contents" dir="ltr"><table id="379e039b-d7dc-80fc-9931-e6bc318ebaf1" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-808d-8a1d-c25acd455ebe"><td id="ot&lt;J" class="">Halaman</td><td id="Nyi?" class="">File</td><td id="n&lt;CI" class="">Deskripsi</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-804a-bc1e-db5bed009256"><td id="ot&lt;J" class="">Dashboard</td><td id="Nyi?" class="">index.html</td><td id="n&lt;CI" class="">Halaman utama dengan summary cards dan charts</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8022-b5f2-dc88b27b7b7b"><td id="ot&lt;J" class="">Daftar Kerjasama</td><td id="Nyi?" class="">kerjasama.html</td><td id="n&lt;CI" class="">Tabel daftar kerjasama dengan filter, search, pagination</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80e7-a6ef-d44a9e9e2256"><td id="ot&lt;J" class="">Tambah Kerjasama</td><td id="Nyi?" class="">kerjasama-tambah.html</td><td id="n&lt;CI" class="">Form multi-section untuk menambah kerjasama baru</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8064-af9d-dd7e72739f7a"><td id="ot&lt;J" class="">Detail Kerjasama</td><td id="Nyi?" class="">kerjasama-detail.html</td><td id="n&lt;CI" class="">Halaman detail kerjasama dengan sidebar navigasi</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-8060-a3d2-cb071cf69b3c"><td id="ot&lt;J" class="">Daftar Kegiatan</td><td id="Nyi?" class="">kegiatan.html</td><td id="n&lt;CI" class="">Tabel daftar kegiatan dengan filter, search, pagination</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-802b-a063-d0457d576b37"><td id="ot&lt;J" class="">Tambah Kegiatan</td><td id="Nyi?" class="">kegiatan-tambah.html</td><td id="n&lt;CI" class="">Form multi-section untuk menambah kegiatan baru</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80f9-8d4b-d2e87deb886d"><td id="ot&lt;J" class="">Detail Kegiatan</td><td id="Nyi?" class="">kegiatan-detail.html</td><td id="n&lt;CI" class="">Halaman detail kegiatan dengan tombol cetak laporan</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80c8-a488-d33b36bc387c"><td id="ot&lt;J" class="">Daftar Mitra</td><td id="Nyi?" class="">mitra.html</td><td id="n&lt;CI" class="">Tabel daftar mitra dengan filter, search, pagination</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-800d-b625-d7e4d36b8806"><td id="ot&lt;J" class="">Tambah Mitra</td><td id="Nyi?" class="">mitra-tambah.html</td><td id="n&lt;CI" class="">Form multi-section untuk menambah mitra baru</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80d6-9310-fb03bfda571d"><td id="ot&lt;J" class="">Detail Mitra</td><td id="Nyi?" class="">mitra-detail.html</td><td id="n&lt;CI" class="">Halaman detail mitra dengan tabel kontak</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80fe-acd0-cac53abfd549"><td id="ot&lt;J" class="">Daftar Kerjasama Mitra</td><td id="Nyi?" class="">mitra-kerjasama.html</td><td id="n&lt;CI" class="">Tabel daftar kerjasama per mitra dengan filter dan pagination</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80cf-8a13-d985aa4cdc86"><td id="ot&lt;J" class="">Bentuk Kegiatan</td><td id="Nyi?" class="">ref-bentuk-kegiatan.html</td><td id="n&lt;CI" class="">Daftar bentuk kegiatan dengan inline add</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-808f-8ef7-e6bf2e19140b"><td id="ot&lt;J" class="">Sasaran Kinerja</td><td id="Nyi?" class="">ref-sasaran-kinerja.html</td><td id="n&lt;CI" class="">Daftar sasaran kinerja dengan link ke form tambah</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80c0-a363-d20dd832ac6a"><td id="ot&lt;J" class="">Tambah Sasaran Kinerja</td><td id="Nyi?" class="">ref-sasaran-kinerja-tambah.html</td><td id="n&lt;CI" class="">Form tambah sasaran kinerja dengan section indikator</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-800b-8757-d03a546c8ba1"><td id="ot&lt;J" class="">Detail Sasaran Kinerja</td><td id="Nyi?" class="">ref-sasaran-kinerja-detail.html</td><td id="n&lt;CI" class="">Detail sasaran kinerja dengan tabel indikator</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-80eb-ac99-d8417e8395fe"><td id="ot&lt;J" class="">Kriteria Mitra</td><td id="Nyi?" class="">ref-kriteria-mitra.html</td><td id="n&lt;CI" class="">Daftar kriteria mitra dengan inline add</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-804c-aece-db3b72aa50b4"><td id="ot&lt;J" class="">Sumber Dana</td><td id="Nyi?" class="">ref-sumber-dana.html</td><td id="n&lt;CI" class="">Daftar sumber dana dengan inline add</td></tr></div><div style="display:contents" dir="ltr"><tr id="379e039b-d7dc-801b-b5d4-c9d45a1f411b"><td id="ot&lt;J" class="">Jenis Dokumen</td><td id="Nyi?" class="">ref-jenis-dokumen.html</td><td id="n&lt;CI" class="">Daftar jenis dokumen dengan inline add</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="379e039b-d7dc-809b-b744-c94373a19d54" class=""><strong>Sumber PRD: </strong><a href="https://docs.google.com/open?id=1YDKM1TPMWKeASFOsw9ZJrUatwiQdujtZhS07Qd8Crw0">t</a>icket/prd.md</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Mitra - SIMKERMA | SIM Kerjasama</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/kerjasama.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo"><span class="header-logo-text">SE<span>V</span>IMA</span></div>
+        <div class="header-title">
+          <h1>SIM Kerjasama</h1>
+          <h2>Universitas SEVIMA 1</h2>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-modul"><i data-lucide="grid-3x3"></i> Modul</button>
+        <div class="user-profile">
+          <button class="user-profile-btn">
+            <div class="user-avatar"><i data-lucide="user"></i></div>
+            <span class="user-name">Muham...</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="user-dropdown">
+            <div class="user-dropdown-header">
+              <div class="user-avatar"><i data-lucide="user"></i></div>
+              <div class="user-dropdown-info">
+                <h4>Muhammad Nur Fauzan</h4>
+                <p>Administrator PT</p>
+              </div>
+            </div>
+            <div class="user-dropdown-menu">
+              <a href="#" class="user-dropdown-item"><i data-lucide="repeat"></i> Ganti Role</a>
+              <a href="#" class="user-dropdown-item logout"><i data-lucide="log-out"></i> Keluar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></div>
+      <div class="nav-item"><a href="kerjasama.html" class="nav-link">Kerjasama</a></div>
+      <div class="nav-item"><a href="kegiatan.html" class="nav-link">Kegiatan</a></div>
+      <div class="nav-item"><a href="mitra.html" class="nav-link active">Mitra</a></div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Data Referensi <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="ref-jenis-dokumen.html" class="nav-dropdown-item">Jenis Dokumen</a>
+          <a href="ref-bentuk-kegiatan.html" class="nav-dropdown-item">Bentuk Kegiatan</a>
+          <a href="ref-sasaran-kinerja.html" class="nav-dropdown-item">Sasaran Kinerja</a>
+          <a href="ref-kriteria-mitra.html" class="nav-dropdown-item">Kriteria Mitra</a>
+          <a href="ref-sumber-dana.html" class="nav-dropdown-item">Sumber Dana</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a href="#" class="nav-link">Laporan <i data-lucide="chevron-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="laporan-kerjasama.html" class="nav-dropdown-item">Laporan Kerjasama</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 0;">
+    <div class="form-layout">
+      <!-- Sidebar TOC -->
+      <aside class="form-sidebar">
+        <div class="form-sidebar-title">Table of Content</div>
+        <nav class="form-toc">
+          <a href="#informasi-mitra" class="form-toc-item active">Informasi Mitra</a>
+          <a href="#informasi-kontak" class="form-toc-item">Informasi Kontak Mitra</a>
+        </nav>
+      </aside>
+
+      <!-- Form Main -->
+      <div class="form-main">
+        <!-- Form Header -->
+        <div class="form-header">
+          <a href="mitra.html" class="btn-back">
+            <i data-lucide="arrow-left"></i> Kembali
+          </a>
+          <div class="breadcrumb" style="padding: 0; margin: 0;">
+            <a href="index.html"><i data-lucide="home" style="width: 16px; height: 16px;"></i></a>
+            <i data-lucide="chevron-right"></i>
+            <a href="mitra.html">Mitra</a>
+            <i data-lucide="chevron-right"></i>
+            <span>Tambah Mitra</span>
+          </div>
+          <button class="btn btn-primary" type="submit">Simpan</button>
+        </div>
+
+        <h1 class="page-title" style="margin-bottom: 24px;">Tambah Mitra</h1>
+
+        <!-- Section: Informasi Mitra -->
+        <div class="form-card" id="informasi-mitra">
+          <div class="form-card-header">
+            <i data-lucide="building-2"></i>
+            <h3>Informasi Mitra</h3>
+          </div>
+          <div class="form-card-body">
+            <div class="form-grid">
+              <!-- Jenis Mitra -->
+              <div class="form-group form-grid-full">
+                <label class="form-label">Jenis Mitra <span class="required">*</span></label>
+                <div class="radio-group">
+                  <div class="radio-item">
+                    <input type="radio" name="jenis_mitra" id="jenis_pt" value="perguruan_tinggi">
+                    <label for="jenis_pt">Perguruan Tinggi</label>
+                  </div>
+                  <div class="radio-item">
+                    <input type="radio" name="jenis_mitra" id="jenis_non_pt" value="non_perguruan_tinggi" checked>
+                    <label for="jenis_non_pt">Non Perguruan Tinggi</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nama Mitra -->
+              <div class="form-group form-grid-full">
+                <label class="form-label">Nama Mitra <span class="required">*</span></label>
+                <input type="text" class="form-control" placeholder="Masukkan Nama Mitra" value="PT Foxtrot Jaya">
+              </div>
+
+              <!-- Kriteria Mitra -->
+              <div class="form-group form-grid-full">
+                <label class="form-label">Kriteria Mitra <span class="required">*</span></label>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Kriteria Mitra" value="Badan Usaha Swasta" readonly>
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Kriteria Mitra</div>
+                    <div class="form-select-option selected">Badan Usaha Swasta</div>
+                    <div class="form-select-option">Dunia Usaha</div>
+                    <div class="form-select-option">Instansi pemerintah Pusat dan/atau Daerah BUMN dan/atau BUMD</div>
+                    <div class="form-select-option">Institusi Pendidikan</div>
+                    <div class="form-select-option">Organisasi / Instansi pemerintahan</div>
+                    <div class="form-select-option">Organisasi Nirlaba</div>
+                    <div class="form-select-option">Organisasi Profesi</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nomor Izin Operasional -->
+              <div class="form-group">
+                <label class="form-label">Nomor Izin Operasional</label>
+                <input type="text" class="form-control" placeholder="Masukkan Nomor Izin Operasional (opsional)">
+              </div>
+
+              <!-- NPWP -->
+              <div class="form-group">
+                <label class="form-label">NPWP</label>
+                <input type="text" class="form-control" placeholder="Masukkan NPWP (opsional)">
+              </div>
+
+              <!-- Negara -->
+              <div class="form-group">
+                <label class="form-label">Negara <span class="required">*</span></label>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Negara" value="Indonesia" readonly id="inputNegara">
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Negara</div>
+                    <div class="form-select-option selected">Indonesia</div>
+                    <div class="form-select-option">Malaysia</div>
+                    <div class="form-select-option">Thailand</div>
+                    <div class="form-select-option">Singapura</div>
+                    <div class="form-select-option">Filipina</div>
+                    <div class="form-select-option">Vietnam</div>
+                    <div class="form-select-option">Jepang</div>
+                    <div class="form-select-option">Korea Selatan</div>
+                    <div class="form-select-option">Tiongkok</div>
+                    <div class="form-select-option">Australia</div>
+                    <div class="form-select-option">Amerika Serikat</div>
+                    <div class="form-select-option">Inggris</div>
+                    <div class="form-select-option">Jerman</div>
+                    <div class="form-select-option">Belanda</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Provinsi -->
+              <div class="form-group" id="provinsiGroup">
+                <label class="form-label">Provinsi <span class="required" id="provinsiRequired">*</span></label>
+                <p class="field-hint" style="margin-bottom: 8px;">Wajib diisi jika Negara = Indonesia</p>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Provinsi" readonly>
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Provinsi</div>
+                    <div class="form-select-option">Jawa Timur</div>
+                    <div class="form-select-option">Jawa Tengah</div>
+                    <div class="form-select-option">Jawa Barat</div>
+                    <div class="form-select-option">DKI Jakarta</div>
+                    <div class="form-select-option">Bali</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kota/Kabupaten -->
+              <div class="form-group">
+                <label class="form-label">Kota/Kabupaten</label>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Kota/Kabupaten" readonly disabled>
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Kota/Kabupaten</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kecamatan -->
+              <div class="form-group">
+                <label class="form-label">Kecamatan</label>
+                <div class="form-select-wrapper">
+                  <input type="text" class="form-control" placeholder="Pilih Kecamatan" readonly disabled>
+                  <div class="form-select-dropdown">
+                    <div class="form-select-option">Pilih Kecamatan</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kode POS -->
+              <div class="form-group">
+                <label class="form-label">Kode POS</label>
+                <input type="text" class="form-control" placeholder="Masukkan Kode POS (opsional)">
+              </div>
+
+              <!-- Alamat -->
+              <div class="form-group form-grid-full">
+                <label class="form-label">Alamat</label>
+                <textarea class="form-control" placeholder="Masukkan Alamat (opsional)"></textarea>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="Masukkan Email (opsional)">
+              </div>
+
+              <!-- Telepon -->
+              <div class="form-group">
+                <label class="form-label">Telepon</label>
+                <input type="tel" class="form-control" placeholder="Masukkan Telepon (opsional)">
+              </div>
+
+              <!-- Website -->
+              <div class="form-group form-grid-full">
+                <label class="form-label">Website</label>
+                <input type="url" class="form-control" placeholder="Masukkan Website (opsional)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Informasi Kontak Mitra -->
+        <div class="form-card" id="informasi-kontak">
+          <div class="form-card-header">
+            <i data-lucide="contact"></i>
+            <h3>Informasi Kontak Mitra</h3>
+          </div>
+          <div class="form-card-body">
+            <!-- Kontak 1 -->
+            <div class="pj-section" id="kontak-1">
+              <div class="pj-header">
+                <h4 class="pj-title">Kontak 1</h4>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Nama Kontak <span class="required">*</span></label>
+                  <input type="text" class="form-control" placeholder="Masukkan Nama Kontak" value="Budi Santoso">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Jabatan <span class="required">*</span></label>
+                  <input type="text" class="form-control" placeholder="Masukkan Jabatan" value="Direktur Utama">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nomor Handphone <span class="required">*</span></label>
+                  <input type="tel" class="form-control" placeholder="Masukkan Nomor Handphone" value="081234567890">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email <span class="required">*</span></label>
+                  <input type="email" class="form-control" placeholder="Masukkan Email" value="budi.santoso@foxtrotjaya.com">
+                </div>
+              </div>
+            </div>
+
+            <!-- Kontak 2 (contoh tambahan) -->
+            <div class="pj-section" id="kontak-2">
+              <div class="pj-header">
+                <h4 class="pj-title">Kontak 2</h4>
+                <button type="button" class="btn-hapus-pj">
+                  <i data-lucide="trash-2"></i> Hapus
+                </button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Nama Kontak <span class="required">*</span></label>
+                  <input type="text" class="form-control" placeholder="Masukkan Nama Kontak" value="Siti Rahayu">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Jabatan <span class="required">*</span></label>
+                  <input type="text" class="form-control" placeholder="Masukkan Jabatan" value="HRD Manager">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nomor Handphone <span class="required">*</span></label>
+                  <input type="tel" class="form-control" placeholder="Masukkan Nomor Handphone" value="082345678901">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email <span class="required">*</span></label>
+                  <input type="email" class="form-control" placeholder="Masukkan Email" value="siti.rahayu@foxtrotjaya.com">
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-tambah-pj">
+              <i data-lucide="plus"></i> Tambah Kontak
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <span class="footer-logo-text">SE<span>V</span>IMA</span>
+    </div>
+    <p class="footer-copyright">© 2005-2026. All Rights Reserved</p>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script src="assets/kerjasama.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // TOC scroll spy
+    const tocItems = document.querySelectorAll('.form-toc-item');
+    const sections = document.querySelectorAll('.form-card[id]');
+    
+    window.addEventListener('scroll', function() {
+      let current = '';
+      sections.forEach(function(section) {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      tocItems.forEach(function(item) {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Cascading dropdown simulation for Provinsi -> Kota -> Kecamatan
+    const provinsiInput = document.querySelector('input[placeholder="Pilih Provinsi"]');
+    const kotaInput = document.querySelector('input[placeholder="Pilih Kota/Kabupaten"]');
+    const kecamatanInput = document.querySelector('input[placeholder="Pilih Kecamatan"]');
+
+    // This would be handled by actual JS logic in production
+  </script>
+</body>
+</html>
