@@ -47,7 +47,7 @@ class Dashboard extends MainComponent
     public $jenisOutput;
     public $jenisOutcome;
     public $chartData;
-    
+
     // filter
     public $filterOptions = [];
     #[Url]
@@ -64,11 +64,11 @@ class Dashboard extends MainComponent
     {
         $this->loadService();
 
-        $this->isDosen = in_array(auth()->user()?->kode_role, [Role::ROLE_DOSEN, Role::ROLE_DOSEN_EKSTERNAL]);
+        $this->isDosen = in_array(auth()->user()?->kode_role, [Role::ROLE_DOSEN]);
         $this->isPimpinan = in_array(auth()->user()?->kode_role, [
-            Role::ROLE_LITABMAS_ADMIN_LPPM, 
-            Role::ROLE_LITABMAS_KETUA_LPPM, 
-            Role::ROLE_REKTOR, 
+            Role::ROLE_LITABMAS_ADMIN_LPPM,
+            Role::ROLE_LITABMAS_KETUA_LPPM,
+            Role::ROLE_REKTOR,
             Role::ROLE_DEKAN,
             Role::ROLE_KAPRODI,
             Role::ROLE_WAKIL_REKTOR_1,
@@ -94,13 +94,13 @@ class Dashboard extends MainComponent
             $optPeriodePendanaan = PeriodePendanaan::options();
 
             $this->filterOptions = [
-                'periode_pendanaan' => !empty($optPeriodePendanaan) ? $optPeriodePendanaan : ['0' => 'Belum Tersedia'],
-                'jenis_pendanaan' => JenisPendanaanEnum::CODES,
+                'periode_pendanaan' => ['' => 'Semua'] + (!empty($optPeriodePendanaan) ? $optPeriodePendanaan : []),
+                'jenis_pendanaan' => ['' => 'Semua'] + JenisPendanaanEnum::CODES,
                 'unit' => ['' => 'Semua'] + UnitKerja::optionByType([UnitKerja::FACULTY]),
             ];
 
-            $this->filterPeriode = !empty($this->filterPeriode) ? $this->selectValue($this->filterPeriode) : array_key_first($this->filterOptions['periode_pendanaan']);
-            $this->filterJenisPendanaan = !empty($this->filterJenisPendanaan) ? $this->selectValue($this->filterJenisPendanaan) : array_key_first($this->filterOptions['jenis_pendanaan']);
+            $this->filterPeriode = $this->filterPeriode ?? '';
+            $this->filterJenisPendanaan = $this->filterJenisPendanaan ?? '';
 
             $this->loadPageDataPimpinan();
         }
@@ -120,11 +120,30 @@ class Dashboard extends MainComponent
             'unit' => $this->selectValue($this->filterUnit),
         ];
 
-        $this->periodePendanaan = PeriodePendanaan::find($filter['periode_pendanaan'], ['id', 'tahun', 'tanggal_mulai', 'tanggal_akhir']);
-        if (!empty($this->periodePendanaan)){
-            $this->periodePendanaan = $this->periodePendanaan->toArray();
+        // Logika Tanggal untuk Filter 'Semua Periode'
+        if (!empty($filter['periode_pendanaan'])) {
+            // Jika memilih periode spesifik
+            $this->periodePendanaan = PeriodePendanaan::find($filter['periode_pendanaan'], ['id', 'tahun', 'tanggal_mulai', 'tanggal_akhir']);
+            if (!empty($this->periodePendanaan)) {
+                $this->periodePendanaan = $this->periodePendanaan->toArray();
+            } else {
+                $this->periodePendanaan = [];
+            }
         } else {
-            $this->periodePendanaan = [];
+            // Jika 'Semua Periode' (filter kosong), ambil range dari tanggal paling awal s/d paling akhir di database
+            $minDate = PeriodePendanaan::min('tanggal_mulai');
+            $maxDate = PeriodePendanaan::max('tanggal_akhir');
+
+            if ($minDate && $maxDate) {
+                $this->periodePendanaan = [
+                    'id' => null,
+                    'tahun' => 'Semua',
+                    'tanggal_mulai' => $minDate,
+                    'tanggal_akhir' => $maxDate,
+                ];
+            } else {
+                $this->periodePendanaan = [];
+            }
         }
 
         $this->sumberPendanaan = $this->dashboardManagementService->getSumberPendanaanDashboard($filter);
@@ -153,7 +172,7 @@ class Dashboard extends MainComponent
     }
 
     private function loadPageData()
-    {   
+    {
         $this->dataKlaster = $this->klasterService->getListPengumumanKlaster(4);
 
         $this->dataPengumuman = PengumumanPendanaan::where('status_pengumuman', PengumumanPendanaan::STATUS_TERPUBLIKASI)->limit(3)->get();
@@ -261,7 +280,7 @@ class Dashboard extends MainComponent
     public function updatedFilterPeriode($value)
     {
         $this->filterPeriode = $this->selectValue($value);
-        $this->loadPageDataPimpinan();   
+        $this->loadPageDataPimpinan();
     }
     public function updatedFilterJenisPendanaan($value)
     {

@@ -2,6 +2,19 @@
     $agendaReviewer = array_filter($timelines, function ($item) {
         return $item->kode_agenda === \Modules\Litabmas\Models\AgendaKegiatan::STEP_FEEDBACK_REVIEWER;
     });
+
+    // Cek apakah similarity lolos - bisa dari field status_similarity atau dari status agenda kegiatan
+    // Jika status_similarity NULL tapi sudah lolos administrasi atau lebih tinggi, berarti similarity sudah lolos
+    $isSimilarityLolos = $currentData['status_similarity'] == Modules\Litabmas\Models\PengajuanPendanaan::LOLOS_SIMILARITY_AI ||
+        ($currentData['status_similarity'] === null && in_array($currentData['status_agenda_kegiatan'], [
+            Modules\Litabmas\Models\PengajuanPendanaanStatus2::LEVEL5_LOLOS_ADMINISTRASI,
+            Modules\Litabmas\Models\PengajuanPendanaanStatus2::LEVEL7_PENINJAUAN_PROPOSAL,
+            Modules\Litabmas\Models\PengajuanPendanaanStatus2::LEVEL8_LOLOS_NOMINASI,
+            Modules\Litabmas\Models\PengajuanPendanaanStatus2::LEVEL10_LOLOS_PENDANAAN,
+            Modules\Litabmas\Models\PengajuanPendanaanStatus2::LEVEL12_PENGUMPULAN_HASIL,
+        ]));
+
+    $canAddReviewer = $isLolosAdministrasi && $isSimilarityLolos;
 @endphp
 @if (!empty($agendaReviewer))
     <div class="alert alert_helper">
@@ -20,7 +33,7 @@
                 <p style="color: #697586; margin-top: 5px;">Silakan tentukan hingga 3 reviewer per tugas untuk memberikan
                     penilaian proposal</p>
             </div>
-            @if ($isLolosAdministrasi && $currentData['status_similarity'] == Modules\Litabmas\Models\PengajuanPendanaan::LOLOS_SIMILARITY_AI)
+            @if ($canAddReviewer)
                 <div>
                     <a href="javascript::void(0)" wire:click="reviewer_addForm" class="btn btn_primary btn_xs" style="">
                         <span class="icon icon-plus"></span>
@@ -39,7 +52,7 @@
                             <th>Nama Reviewer</th>
                             <th>Bertugas sebagai</th>
                             <th style="width: 30%;">Dokumen SK Reviewer</th>
-                            @if ($isLolosAdministrasi && $currentData['status_similarity'] == Modules\Litabmas\Models\PengajuanPendanaan::LOLOS_SIMILARITY_AI)
+                            @if ($canAddReviewer)
                                 <th class="cell-action cell-center" style="width: 10%;">Aksi</th>
                             @endif
                         </tr>
@@ -92,7 +105,7 @@
                                         Belum diunggah
                                     </td>
                                 @endif
-                                @if ($isLolosAdministrasi && $currentData['status_similarity'] == Modules\Litabmas\Models\PengajuanPendanaan::LOLOS_SIMILARITY_AI)
+                                @if ($canAddReviewer)
                                     <td class="cell-action cell-center">
                                         <div class="dropdown-group" style="display: flex; align-items: center; gap: 4px;">
                                             <button type="button" class="btn btn_outline btn_xs"
@@ -122,7 +135,7 @@
                                 <p style="text-align: start; max-width: 550px;">Proposal ini telah disetujui pendanaannya,
                                     sehingga Anda dapat menugaskan reviewer
                                     untuk memberikan penilaian dalam kegiatan yang akan dilakukan oleh peneliti.</p>
-                                @if ($isLolosAdministrasi && $currentData['status_similarity'] == Modules\Litabmas\Models\PengajuanPendanaan::LOLOS_SIMILARITY_AI)
+                                @if ($canAddReviewer)
                                     <a href="javascript::void(0)" wire:click="reviewer_addForm" class="btn btn_outline btn_xs"
                                         style="width: fit-content; margin-top: 20px;">
                                         <span class="icon icon-plus"></span>
@@ -157,7 +170,8 @@
                             Batalkan
                         </x-core::button>
 
-                        <x-core::button variant="primary" class="util_ml-8" :disabled="$disableSubmit" wire:click="reviewer_submitForm">
+                        <x-core::button variant="primary" class="util_ml-8" :disabled="$disableSubmit"
+                            wire:click="reviewer_submitForm">
                             {{ $isEdit ? 'Ubah' : 'Tambah' }} Reviewer
                         </x-core::button>
                     </div>
@@ -176,7 +190,8 @@
                             Tidak ada Tahapan Kegiatan Peninjauan Proposal
                         </h1>
                         <p style="text-align: start; max-width: 550px;">
-                            Klaster pada proposal ini tidak menggunakan agenda Peninjauan Proposal, Anda bisa mengabaikan halaman ini
+                            Klaster pada proposal ini tidak menggunakan agenda Peninjauan Proposal, Anda bisa mengabaikan
+                            halaman ini
                         </p>
                     </div>
                 </div>

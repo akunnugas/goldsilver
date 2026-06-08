@@ -52,8 +52,8 @@ class KlasterPendanaanController extends Controller
             ],
         ];
 
-         // default sorting by tahun
-         if (empty($request->sort)) {
+        // default sorting by tahun
+        if (empty($request->sort)) {
             $request->merge(['sort' => '6', 'sortDesc' => true]);
         }
 
@@ -106,13 +106,18 @@ class KlasterPendanaanController extends Controller
         // mapping outcome dan bidang ilmu
         list($outcomeMapping, $bidangIlmuTemaMapping) = $this->service->getFormattedOutcomeAndBidangIlmu($klasterPendanaan, $outcomeMapping, $bidangIlmuTemaMapping);
 
-        $viewData['page_conf'][] = ['custom_page' => ['component' => 'custom-show', 'data' => [
-            'klasterPendanaan' => $klasterPendanaan,
-            'bidangIlmuTemaMapping' => $bidangIlmuTemaMapping,
-            'outputMapping' => $outputMapping,
-            'outcomeMapping' => $outcomeMapping,
-            'agendaMapping' => $agendaMapping,
-        ]]];
+        $viewData['page_conf'][] = [
+            'custom_page' => [
+                'component' => 'custom-show',
+                'data' => [
+                    'klasterPendanaan' => $klasterPendanaan,
+                    'bidangIlmuTemaMapping' => $bidangIlmuTemaMapping,
+                    'outputMapping' => $outputMapping,
+                    'outcomeMapping' => $outcomeMapping,
+                    'agendaMapping' => $agendaMapping,
+                ]
+            ]
+        ];
 
         return WebController::show($this->service, $id, $cards, KlasterPendanaan::class, viewBlade: $showBlade, viewData: $viewData);
 
@@ -147,6 +152,8 @@ class KlasterPendanaanController extends Controller
             ['field' => 'kategori_klaster', 'label' => 'Kategori Pendanaan'],
             ['field' => 'minimal_anggota', 'options' => KlasterPendanaan::minMemberOptions()],
             ['field' => 'maksimal_anggota', 'options' => KlasterPendanaan::maxMemberOptions()],
+            ['field' => 'apakah_bisa_multi_ajuan', 'label' => 'Apakah Bisa Multi Ajuan'],
+            ['field' => 'maksimal_ajuan_per_user', 'label' => 'Maksimal Pengajuan Proposal'],
         ];
 
         //if role dosen or dosen eksternal
@@ -162,8 +169,8 @@ class KlasterPendanaanController extends Controller
                 ];
         }
 
-        $fields['id_dokumen_template_rab'] = ['field' => 'id_dokumen_template_rab', 'showSimpleFile' => true, 'label'=>'Dokumen Template RAB'];
-        $fields['apakah_sudah_publikasi'] = ['field' => 'apakah_sudah_publikasi', 'type'=>'select', 'label'=>'Status Klaster', 'options' => [true => 'Dibuka', false=>'Draft'], 'badge' => KlasterPendanaan::PUBLIKASI_BADGE];
+        $fields['id_dokumen_template_rab'] = ['field' => 'id_dokumen_template_rab', 'showSimpleFile' => true, 'label' => 'Dokumen Template RAB'];
+        $fields['apakah_sudah_publikasi'] = ['field' => 'apakah_sudah_publikasi', 'type' => 'select', 'label' => 'Status Klaster', 'options' => [true => 'Dibuka', false => 'Draft'], 'badge' => KlasterPendanaan::PUBLIKASI_BADGE];
 
         return $fields;
     }

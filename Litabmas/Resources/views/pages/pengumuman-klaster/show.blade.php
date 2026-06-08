@@ -83,7 +83,7 @@
                         </a>
 
                         @if ($urlCreatePengajuan)
-                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
+                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua || $isLimitAjuan) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
                                 Ajukan Pendanaan
                             </button>
                         @endif
@@ -117,6 +117,16 @@
                             <div class="alert__content">
                                 <p>
                                     Anda sudah mencapai batas limit menjadi ketua yaitu <b>{{ $maxKetua }} kali</b> dalam periode ini.
+                                </p>
+                            </div>
+                        </div>
+                        <br>
+                    @endif
+                    @if ($isLimitAjuan)
+                        <div class="alert alert_warning">
+                            <div class="alert__content">
+                                <p>
+                                    {!! $messageLimit !!}
                                 </p>
                             </div>
                         </div>
@@ -180,6 +190,13 @@
                                         <label class="row-data__name">Proposal Sudah Mengajukan</label>
                                         <span class="row-data__value"><span
                                                 class="row-data__colon">:</span>{{ $totalPendanaan->total_pendanaan }}</span>
+                                    </div>
+                                    <div class="row-data">
+                                        <label class="row-data__name">Maksimal Pengajuan Proposal</label>
+                                        <span class="row-data__value">
+                                            <span class="row-data__colon">:</span>
+                                            <strong>{{ $klasterPendanaan->maksimal_ajuan_per_user }}x</strong>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -311,7 +328,7 @@
 
                     @if ($urlCreatePengajuan)
                         <div class="button-group" style="justify-content: center; padding-top: 1.5rem;">
-                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
+                            <button class="btn btn_primary btn_xs" @if ($isLimitKetua || $isLimitAjuan) disabled @endif onclick="location.href = '{{ $urlCreatePengajuan }}'">
                                 Ajukan Pendanaan
                             </button>
                         </div>

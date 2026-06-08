@@ -115,7 +115,45 @@ class PenilaianReviewerManagementService
         ]);
 
         $fieldMap = [
-            'kode_jenis_pendanaan' => 'pp.kode_jenis_pendanaan',
+            'kode_jenis_pendanaan'   => 'kp.kode_jenis_pendanaan',
+            'id_periode_pendanaan'   => 'sp.id_periode_pendanaan',
+            'nama_periode_pendanaan' => 'fp.tahun',
+            'judul_penelitian'       => 'pp.judul_penelitian',
+            'nama_klaster'           => 'kp.nama_klaster',
+            'bertugas_sebagai'       => "(SELECT
+                    string_agg(CONCAT(
+                        CASE
+                            WHEN ak.kode_agenda = 'feedback_reviewer' AND ppr.apakah_review_proposal THEN 'Review Proposal'
+                            WHEN ak.kode_agenda = 'penilaian_luaran' AND ppr.apakah_review_luaran THEN 'Review Luaran'
+                            WHEN ak.kode_agenda = 'penilaian_laporan_antara' AND ppr.apakah_review_antara THEN 'Review Antara'
+                        ELSE null END,
+                        ' (', 
+                        TO_CHAR(kk.waktu_mulai, 'DD'), ' ',
+                        CASE EXTRACT(MONTH FROM kk.waktu_mulai)
+                            WHEN 1 THEN 'Jan' WHEN 2 THEN 'Feb' WHEN 3 THEN 'Mar' WHEN 4 THEN 'Apr'
+                            WHEN 5 THEN 'Mei' WHEN 6 THEN 'Jun' WHEN 7 THEN 'Jul' WHEN 8 THEN 'Agt'
+                            WHEN 9 THEN 'Sep' WHEN 10 THEN 'Okt' WHEN 11 THEN 'Nov' WHEN 12 THEN 'Des'
+                        END, ' ', TO_CHAR(kk.waktu_mulai, 'YYYY'),
+                        ' - ', 
+                        TO_CHAR(kk.waktu_selesai, 'DD'), ' ',
+                        CASE EXTRACT(MONTH FROM kk.waktu_selesai)
+                            WHEN 1 THEN 'Jan' WHEN 2 THEN 'Feb' WHEN 3 THEN 'Mar' WHEN 4 THEN 'Apr'
+                            WHEN 5 THEN 'Mei' WHEN 6 THEN 'Jun' WHEN 7 THEN 'Jul' WHEN 8 THEN 'Agt'
+                            WHEN 9 THEN 'Sep' WHEN 10 THEN 'Okt' WHEN 11 THEN 'Nov' WHEN 12 THEN 'Des'
+                        END, ' ', TO_CHAR(kk.waktu_selesai, 'YYYY'),
+                        ')'
+                    ), ', ')
+                FROM litabmas.klaster_pendanaan kp
+                JOIN litabmas.klaster_pendanaan_agenda_kegiatan kk ON kk.id_klaster_pendanaan = kp.id
+                JOIN litabmas.agenda_kegiatan ak ON kk.id_agenda_kegiatan = ak.id
+                WHERE kp.id = pp.id_klaster_pendanaan
+                AND ak.kode_agenda IN ('feedback_reviewer', 'penilaian_luaran', 'penilaian_laporan_antara')
+                AND (
+                    (ak.kode_agenda = 'feedback_reviewer' AND ppr.apakah_review_proposal)
+                    OR (ak.kode_agenda = 'penilaian_luaran' AND ppr.apakah_review_luaran)
+                    OR (ak.kode_agenda = 'penilaian_laporan_antara' AND ppr.apakah_review_antara)
+                )
+            )",
         ];
 
         [$sql, $bindings] = Pagination::buildQuery(

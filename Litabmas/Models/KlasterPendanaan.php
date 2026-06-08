@@ -43,7 +43,9 @@ class KlasterPendanaan extends IndonesianModel
         'maksimal_anggaran',
         'mata_uang',
         'apakah_sudah_publikasi',
-        'id_dokumen_template_rab'
+        'id_dokumen_template_rab',
+        'apakah_bisa_multi_ajuan',
+        'maksimal_ajuan_per_user'
     ];
 
     /**
@@ -63,7 +65,9 @@ class KlasterPendanaan extends IndonesianModel
         'maksimal_anggaran' => ['required' => true, 'type' => 'numeric', 'min' => 1, 'control' => 'currency'],          // Maksimal Anggaran
         'mata_uang' => ['required' => true, 'maxlength' => 3, 'options' => SumberPendanaan::LIST_CURRENCY],             // Mata Uang
         'apakah_sudah_publikasi' => ['type' => 'boolean'],                                                              // Apakah klaster sudah dipublikasi? & INI JUGA FLAGGING BUAT DRAFT
-        'id_dokumen_template_rab' => ['file_type' => ['xls','xlsx'], 'max_size' => (1024 * 2)],            // Dokumen Template RAB
+        'id_dokumen_template_rab' => ['file_type' => ['xls', 'xlsx'], 'max_size' => (1024 * 2)],                         // Dokumen Template RAB
+        'apakah_bisa_multi_ajuan' => ['type' => 'boolean'],                                                             // Apakah klaster ini memungkinkan pengajuan lebih dari 1x per user
+        'maksimal_ajuan_per_user' => ['type' => 'numeric', 'min' => 1, 'max' => 10],                                       // Maksimal ajuan pada klaster ini
     ];
 
     /**
@@ -84,6 +88,49 @@ class KlasterPendanaan extends IndonesianModel
         false => 'default',
         true => 'success',
     ];
+
+    /**
+     * Multi Ajuan Options.
+     */
+    const MULTI_AJUAN_OPTIONS = [
+        false => 'Tidak Bisa Multi Ajuan (1x per user)',
+        true => 'Bisa Multi Ajuan (Lebih dari 1x per user)',
+    ];
+
+    /**
+     * Maksimal Ajuan Per User Options.
+     */
+    const MAX_SUBMISSION_OPTIONS = [
+        1 => '1 Pengajuan Proposal',
+        2 => '2 Pengajuan Proposal',
+        3 => '3 Pengajuan Proposal',
+        4 => '4 Pengajuan Proposal',
+        5 => '5 Pengajuan Proposal',
+        6 => '6 Pengajuan Proposal',
+        7 => '7 Pengajuan Proposal',
+        8 => '8 Pengajuan Proposal',
+        9 => '9 Pengajuan Proposal',
+        10 => '10 Pengajuan Proposal',
+    ];
+
+    /**
+     * Accessor untuk mendapatkan maksimal ajuan secara dinamis.
+     */
+    public function getMaksimalAjuanPerUserAttribute($value)
+    {
+        // Jika klaster diatur tidak bisa multi ajuan, paksa kembalikan angka 1
+        if (!$this->apakah_bisa_multi_ajuan) {
+            return 1;
+        }
+
+        // Jika bisa multi ajuan dan nilai di DB adalah NULL
+        if (is_null($value)) {
+            // Ambil nilai terbaru dari Periode Pendanaan melalui relasi Sumber Pendanaan
+            return $this->sumberPendanaan?->periodePendanaan?->maksimal_ketua_mendaftar ?? 1;
+        }
+
+        return $value;
+    }
 
     /**
      * Utk validasi unique composite.
@@ -127,7 +174,7 @@ class KlasterPendanaan extends IndonesianModel
                 $query->join('litabmas.sumber_pendanaan as sp', 'sp.id', '=', 'litabmas.klaster_pendanaan.id_sumber_pendanaan')
                     ->join('core.unit_kerja as uk', 'uk.id', '=', 'sp.id_unit_kerja')
                     ->where('uk.apakah_aktif', true)
-                    ->where(function($query) use ($userUnitKerja) {
+                    ->where(function ($query) use ($userUnitKerja) {
                         $query->where('uk.info_left', '>=', $userUnitKerja->info_left)
                             ->where('uk.info_right', '<=', $userUnitKerja->info_right)
                             ->orWhere('uk.id', $userUnitKerja->id); // klo pengelola univ maka semua fakultas bisa lihat
@@ -331,6 +378,16 @@ class KlasterPendanaan extends IndonesianModel
             9 => '9 Anggota',
             10 => '10 Anggota',
         ];
+    }
+
+    /**
+     * Get options maksimal pengajuan per user
+     *
+     * @return string[]
+     */
+    public static function maxSubmissionOptions()
+    {
+        return self::MAX_SUBMISSION_OPTIONS;
     }
 
     /**

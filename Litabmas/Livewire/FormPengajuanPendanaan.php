@@ -282,6 +282,25 @@ class FormPengajuanPendanaan extends CreateEditComponent
         $this->setPropertySideEffectKlaster($result);
         // [END] Klaster Pendanaan
 
+        // [START] Cek limitasi pengajuan per klaster
+        if (!empty($this->idKlasterPendanaan) && empty($this->edit)) {
+            $infoKlaster = $this->pengajuanPendanaanAnggotaService->cekMaksimalPengajuanPerKlaster(
+                $this->idKlasterPendanaan,
+                $this->currentIdBiodata
+            );
+
+            if (!empty($infoKlaster['isFull'])) {
+                $this->alertGeneralInfo = [
+                    'type' => 'warning',
+                    'title' => 'Tidak Bisa Membuat Pengajuan',
+                    'message' => $infoKlaster['message'] ?? 'Anda sudah mencapai batas maksimal pengajuan pada klaster ini.',
+                ];
+                $this->forceCannotCreate = true;
+                $this->dispatch('scroll-to-top');
+            }
+        }
+        // [END] Cek limitasi pengajuan per klaster
+
         // [START] Sumber Pendanaan
         // cek sudah jadi reviewer di sumber pendanaan ini atau belum
         $alreadyReviewer = false;

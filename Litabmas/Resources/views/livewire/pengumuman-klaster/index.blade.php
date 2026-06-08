@@ -153,10 +153,8 @@
                         <span class="card__item-total">
                             Proposal yang sudah mengajukan : {{ $item->total_pengajuan }}
                         </span>
-                        @if (!in_array($item->id, $listIdProposalDiajukan))
                             <a href="{{ route('litabmas.pengumuman-klaster.show', $item->id) }}"
                                 class="btn btn_link btn_xs">Lihat Detail</a>
-                        @endif
                     </div>
                 </div>
             @endforeach

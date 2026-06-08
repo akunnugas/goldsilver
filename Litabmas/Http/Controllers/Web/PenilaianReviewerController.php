@@ -117,13 +117,13 @@ class PenilaianReviewerController extends Controller
     private function defineFormFields()
     {
         return [
-            ['field' => 'nama_periode_pendanaan', 'sortable', 'label' => 'Periode Pendanaan'],
-            ['field' => 'judul_penelitian', 'sortable', 'label' => 'Judul Proposal'],
-            ['field' => 'nama_klaster', 'sortable', 'label' => 'Klaster Pendanaan'],
-            ['field' => 'kode_jenis_pendanaan', 'sortable', 'label' => 'Jenis Pendanaan'],
-            ['field' => 'bertugas_sebagai', 'component' => 'bertugas_sebagai_reviewer', 'sortable' => false,],
-            ['field' => 'status_penilaian', 'component' => 'status_penilaian_reviewer', 'sortable' => false,],
-            ['field' => 'action', 'component' => 'penilaian_reviewer', 'sortable' => false]
+            ['field' => 'nama_periode_pendanaan', 'sortable' => true, 'label' => 'Periode Pendanaan'],
+            ['field' => 'judul_penelitian', 'sortable' => true, 'label' => 'Judul Proposal'],
+            ['field' => 'nama_klaster', 'sortable' => true, 'label' => 'Klaster Pendanaan'],
+            ['field' => 'kode_jenis_pendanaan', 'sortable' => true, 'label' => 'Jenis Pendanaan', 'searchable' => false],
+            ['field' => 'bertugas_sebagai', 'component' => 'bertugas_sebagai_reviewer', 'sortable' => false],
+            ['field' => 'status_penilaian', 'component' => 'status_penilaian_reviewer', 'sortable' => false, 'searchable' => false],
+            ['field' => 'action', 'component' => 'penilaian_reviewer', 'sortable' => false, 'searchable' => false]
         ];
     }
 }

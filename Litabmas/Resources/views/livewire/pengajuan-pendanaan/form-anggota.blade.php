@@ -150,8 +150,7 @@
                     @if ($memberType == PengajuanPendanaanAnggota::JENIS_DOSEN_EKSTERNAL)
                         @if ($externalDosenHaveAccount == 'belum')
                             <div class="form-control" wire:ignore>
-                                <label class="form-control__label">Asal Institusi<span
-                                        class="important">*</span></label>
+                                <label class="form-control__label">Asal Institusi</label>
                                 <div class="form-control__group">
                                     <select data-select="autocomplete" id="idPerguruanTinggi"
                                         name="id_perguruan_tinggi_luar"

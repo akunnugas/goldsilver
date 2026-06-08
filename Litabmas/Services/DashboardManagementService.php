@@ -69,9 +69,13 @@ class DashboardManagementService
     public function getSebaranStatusProposal(array $filter = [])
     {
         $sqlWhere = " where pp.waktu_dihapus is null";
+        $sqlWhere .= " AND pp.status_agenda_kegiatan <> '" . PengajuanPendanaanStatus2::LEVEL1_DRAFT . "'";
+        $sqlBinding = [];
 
-        $sqlWhere .= " AND pp.kode_jenis_pendanaan = :jenis_pendanaan AND pp.status_agenda_kegiatan <> '" . PengajuanPendanaanStatus2::LEVEL1_DRAFT . "'";
-        $sqlBinding = ['jenis_pendanaan' => $filter['jenis_pendanaan']];
+        if (!empty($filter['jenis_pendanaan'])) {
+            $sqlWhere .= " AND pp.kode_jenis_pendanaan = :jenis_pendanaan";
+            $sqlBinding['jenis_pendanaan'] = $filter['jenis_pendanaan'];
+        }
 
         if (!empty($filter['unit'])) {
             $sqlWhere .= " AND sp.id_unit_kerja = :unit_kerja";
@@ -82,7 +86,6 @@ class DashboardManagementService
             $sqlWhere .= " AND sp.id_periode_pendanaan = :periode_pendanaan";
             $sqlBinding['periode_pendanaan'] = $filter['periode_pendanaan'];
         }
-
 
         $sql = "select
                     pp.id,
@@ -132,6 +135,14 @@ class DashboardManagementService
      */
     public function getSumberPendanaanDashboard(array $filter = [])
     {
+        $sqlBinding = [];
+        $joinCondition = "";
+        
+        if (!empty($filter['jenis_pendanaan'])) {
+            $joinCondition .= " AND kp.kode_jenis_pendanaan = :jenis_pendanaan";
+            $sqlBinding['jenis_pendanaan'] = $filter['jenis_pendanaan'];
+        }
+
         $sql = " SELECT
                 f.id id_sumber_pendanaan,
                 f.nama_sumber_pendanaan,
@@ -150,13 +161,12 @@ class DashboardManagementService
                 pp.nominal_anggaran_disetujui,
                 pp.status_agenda_kegiatan
             FROM  litabmas.sumber_pendanaan f
-            join litabmas.klaster_pendanaan kp on kp.id_sumber_pendanaan  = f.id and kp.waktu_dihapus is null and kp.kode_jenis_pendanaan = :jenis_pendanaan
+            join litabmas.klaster_pendanaan kp on kp.id_sumber_pendanaan  = f.id and kp.waktu_dihapus is null {$joinCondition}
             left join litabmas.pengajuan_pendanaan pp on pp.id_klaster_pendanaan = kp.id and pp.id_sumber_pendanaan = f.id  and pp.waktu_dihapus is null
             ";
 
         $sqlWhere = " WHERE f.waktu_dihapus IS NULL";
-        $sqlBinding = ['jenis_pendanaan' => $filter['jenis_pendanaan']];
-
+        
         if (!empty($filter['unit'])) {
             $sqlWhere .= " AND f.id_unit_kerja = :unit_kerja";
             $sqlBinding['unit_kerja'] = $filter['unit'];
@@ -228,13 +238,18 @@ class DashboardManagementService
 
     public function getStatusOutputProposal(array $filter = [])
     {
-
         $sqlWhere = " where pp.waktu_dihapus is null
             and
             (pp.status_agenda_kegiatan = '" . PengajuanPendanaanStatus2::LEVEL10_LOLOS_PENDANAAN . "'
             or pp.status_agenda_kegiatan = '" . PengajuanPendanaanStatus2::LEVEL12_PENGUMPULAN_HASIL . "')";
 
-        $sqlBinding = ['jenis_pendanaan' => $filter['jenis_pendanaan']];
+        $sqlBinding = [];
+
+        $joinKlaster = " join litabmas.klaster_pendanaan kp on kp.id = pp.id_klaster_pendanaan and kp.waktu_dihapus is null";
+        if (!empty($filter['jenis_pendanaan'])) {
+            $joinKlaster .= " AND kp.kode_jenis_pendanaan = :jenis_pendanaan";
+            $sqlBinding['jenis_pendanaan'] = $filter['jenis_pendanaan'];
+        }
 
         if (!empty($filter['unit'])) {
             $sqlWhere .= " AND sp.id_unit_kerja = :unit_kerja";
@@ -264,7 +279,7 @@ class DashboardManagementService
                     )) output_penelitian
                 from litabmas.pengajuan_pendanaan pp
                 join litabmas.sumber_pendanaan sp on pp.id_sumber_pendanaan = sp.id and sp.waktu_dihapus is null
-                join litabmas.klaster_pendanaan kp on kp.id = pp.id_klaster_pendanaan and kp.waktu_dihapus is null and kp.kode_jenis_pendanaan = :jenis_pendanaan
+                " . $joinKlaster . "
                 join litabmas.klaster_pendanaan_output_penelitian op on op.id_klaster_pendanaan = kp.id and op.waktu_dihapus is null
                 join litabmas.jenis_output_penelitian jo on jo.id = op.id_jenis_output_penelitian and jo.waktu_dihapus is null
                 left join (
@@ -354,7 +369,13 @@ class DashboardManagementService
             (pp.status_agenda_kegiatan = '" . PengajuanPendanaanStatus2::LEVEL10_LOLOS_PENDANAAN . "'
             or pp.status_agenda_kegiatan = '" . PengajuanPendanaanStatus2::LEVEL12_PENGUMPULAN_HASIL . "')";
 
-        $sqlBinding = ['jenis_pendanaan' => $filter['jenis_pendanaan']];
+        $sqlBinding = [];
+
+        $joinOutcome = " join litabmas.klaster_pendanaan_outcome_penelitian op on op.id_klaster_pendanaan = kp.id and op.waktu_dihapus is null ";
+        if (!empty($filter['jenis_pendanaan'])) {
+            $joinOutcome .= " AND kp.kode_jenis_pendanaan = :jenis_pendanaan";
+            $sqlBinding['jenis_pendanaan'] = $filter['jenis_pendanaan'];
+        }
 
         if (!empty($filter['unit'])) {
             $sqlWhere .= " AND sp.id_unit_kerja = :unit_kerja";
@@ -379,7 +400,7 @@ class DashboardManagementService
                     from litabmas.pengajuan_pendanaan pp
                     join litabmas.sumber_pendanaan sp on pp.id_sumber_pendanaan = sp.id and sp.waktu_dihapus is null
                     join litabmas.klaster_pendanaan kp on kp.id = pp.id_klaster_pendanaan and kp.waktu_dihapus is null
-                    join litabmas.klaster_pendanaan_outcome_penelitian op on op.id_klaster_pendanaan = kp.id and op.waktu_dihapus is null and kp.kode_jenis_pendanaan = :jenis_pendanaan
+                    " . $joinOutcome . "
                     join litabmas.jenis_outcome_penelitian jo on jo.id = op.id_jenis_outcome_penelitian and jo.waktu_dihapus is null
                     left join (
                         select concat('A', id) id, id_pengajuan_pendanaan, id_jenis_outcome_penelitian from litabmas.pengajuan_pendanaan_publikasi_artikel

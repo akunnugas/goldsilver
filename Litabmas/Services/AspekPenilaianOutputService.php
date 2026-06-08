@@ -102,6 +102,7 @@ class AspekPenilaianOutputService
         DB::beginTransaction();
 
         try {
+            $data['pertanyaan_penilaian_output'] = htmlspecialchars_decode($data['pertanyaan_penilaian_output']);
             // save pertanyaan dulu
             $lastNo = $this->model->where('id_periode_pendanaan', $data['id_periode_pendanaan'])
                 ->select('no')
@@ -142,6 +143,7 @@ class AspekPenilaianOutputService
         DB::beginTransaction();
 
         try {
+            $data['pertanyaan_penilaian_output'] = htmlspecialchars_decode($data['pertanyaan_penilaian_output']);
             $pertanyaan = $this->model->findOrFail($id);
             $pertanyaan->update(Arr::only($data, ['pertanyaan_penilaian_output']));
 

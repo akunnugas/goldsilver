@@ -301,8 +301,8 @@ class RoleData
                 'nama_resource' => 'Pengajuan Pendanaan',
                 'segmen_url' => 'pengajuan-pendanaan',
                 'permissions' => [
-                    Role::ROLE_LITABMAS_ADMIN_LPPM => $this->getRolePermissions('get', 'create', 'update', 'delete'),
-                    Role::ROLE_LITABMAS_KETUA_LPPM => $this->getRolePermissions('get', 'create', 'update', 'delete'),
+                    Role::ROLE_LITABMAS_ADMIN_LPPM => $this->getRolePermissions('get', 'update', 'delete'),
+                    Role::ROLE_LITABMAS_KETUA_LPPM => $this->getRolePermissions('get', 'update', 'delete'),
                     Role::ROLE_ADMINPT => $this->getRolePermissions('get'),
                     Role::ROLE_DOSEN => $this->getRolePermissions('get', 'create', 'update', 'delete'),
                     Role::ROLE_DOSEN_EKSTERNAL => $this->getRolePermissions('get', 'create', 'update', 'delete'),
@@ -312,7 +312,7 @@ class RoleData
                 'nama_resource' => 'Proposal Pengabdian',
                 'segmen_url' => 'pengajuan-pengabdian',
                 'permissions' => [
-                    Role::ROLE_LITABMAS_ADMIN_LPPM => $this->getRolePermissions('get', 'create', 'update', 'delete'),
+                    Role::ROLE_LITABMAS_ADMIN_LPPM => $this->getRolePermissions('get', 'update', 'delete'),
                     Role::ROLE_LITABMAS_KETUA_LPPM => $this->getRolePermissions('get'),
                     Role::ROLE_ADMINPT => $this->getRolePermissions('get'),
                     Role::ROLE_DOSEN => $this->getRolePermissions('get', 'create', 'update', 'delete'),
