@@ -1,0 +1,274 @@
+FOX-893
+FOX-893
+Status: New
+1. Narasi Bisnis
+Latar Belakang: Sumber Pendanaan LITABMAS berkategori Kerjasama Kelembagaan (MoU) merepresentasikan kegiatan penelitian/pengabdian yang melibatkan mitra eksternal dan sudah memiliki dokumen perjanjian. Agar data kerjasama di SIMKERMA konsisten dengan data pendanaan di LITABMAS (terutama untuk pelaporan IKU 5), SIMKERMA perlu dapat menarik (pull) data dari LITABMAS langsung pada saat pengisian form Tambah/Edit Kerjasama.
+Pendekatan yang dipakai adalah Pull via Form: ketika user mencentang salah satu dari 5 Bentuk Kerjasama linkable, muncul section dinamis "Hubungkan ke LITABMAS" yang memungkinkan user memilih Sumber Pendanaan LITABMAS, kemudian field-field kerjasama ter-autofill dari data LITABMAS.
+Hipotesis / Expected Outcome:
+Tidak ada input ganda — data MoU/MoA, mitra, durasi, dan anggaran otomatis terisi dari LITABMAS
+Konsistensi data antar dua sistem terjaga (LITABMAS = single source of truth untuk pendanaan)
+User tidak perlu meninggalkan halaman form atau menggunakan modal sync terpisah
+Dampak jika tidak dibuat:
+Data kerjasama di SIMKERMA bisa berbeda/inkonsisten dengan data pendanaan di LITABMAS
+Admin harus input ulang data yang sama di dua sistem
+Risiko nomor MoU/MoA salah ketik atau tidak cocok
+2. User Stories
+Sebagai Administrator PT (SIMKERMA), saya ingin melihat section "Hubungkan ke LITABMAS" muncul secara otomatis ketika saya mencentang salah satu dari 5 Bentuk Kerjasama linkable, agar saya tahu bahwa kerjasama ini dapat dihubungkan ke data LITABMAS.
+Sebagai Administrator PT (SIMKERMA), saya ingin memilih Periode Pendanaan LITABMAS dan Sumber Pendanaan dari dropdown pada section integrasi, agar field kerjasama (Nomor MoU/MoA, Mitra, Durasi, Anggaran, Unit Kerja) terisi otomatis dari data LITABMAS tanpa perlu ketik manual.
+Sebagai Administrator PT (SIMKERMA), saya ingin dropdown Sumber Pendanaan hanya menampilkan Sumber Pendanaan LITABMAS berkategori "Kerjasama Kelembagaan (MoU)", agar hanya data yang relevan yang muncul dan saya tidak bingung.
+Sebagai Administrator PT (SIMKERMA), saya ingin section integrasi LITABMAS bersifat opsional (tidak wajib diisi), agar kerjasama tetap dapat disimpan tanpa harus terhubung ke LITABMAS jika datanya belum ada di sana.
+3. Key Data Dictionary
+3.1 Section Dinamis "Hubungkan ke LITABMAS"
+UI Component / Field
+Variable Name
+Data Type
+Mandatory?
+Validation Rules & Business Logic
+Section visibility
+show_litabmas_section
+Boolean
+Ya (auto)
+Muncul jika minimal 1 dari 5 bentuk linkable dicentang; hilang jika semua uncheck
+Periode Pendanaan LITABMAS
+litabmas_periode_id
+Integer
+Tidak
+Dropdown, diisi dari API LITABMAS: daftar periode pendanaan yang tersedia
+Sumber Pendanaan LITABMAS
+litabmas_sumber_id
+Integer
+Tidak
+Dropdown, filtered: hanya Sumber Pendanaan dengan kategori = "Kerjasama Kelembagaan (MoU)" pada periode terpilih
+3.2 Autofill Fields (read-only, terisi setelah Sumber Pendanaan dipilih)
+UI Component / Field
+Variable Name
+Data Type
+Source Field (LITABMAS)
+Nomor MoU/MoA
+autofill_nomor_mou
+String
+nomor_mou_moa pada Sumber Pendanaan
+Nama Mitra
+autofill_nama_mitra
+String
+nama_mitra pada Sumber Pendanaan
+Durasi (Tanggal Awal – Akhir)
+autofill_durasi
+DateRange
+tanggal_awal_berlaku s.d. tanggal_akhir_kerjasama
+Anggaran
+autofill_anggaran
+Decimal
+total_pendanaan
+Unit Kerja
+autofill_unit_kerja
+String
+pengelola_pendanaan (nama unit)
+3.3 Filter Logic (Backend)
+Dropdown Sumber Pendanaan di-filter oleh:
+periode_id = periode yang dipilih user di dropdown Periode Pendanaan
+kategori = "Kerjasama Kelembagaan (MoU)" (hardcoded filter, user tidak melihat/memilih kategori ini)
+User SIMKERMA tidak perlu tahu soal "Kategori Pendanaan" — filter sudah di-handle backend
+4. Acceptance Criteria & Gherkin Scenarios
+Fitur: Integrasi LITABMAS pada Form Kerjasama
+AC EPIC7-01: Section "Hubungkan ke LITABMAS" muncul kondisional
+Scenario EPIC7-01.1 Positive: Section muncul setelah centang bentuk linkable
+Scenario: Section integrasi LITABMAS muncul setelah centang bentuk linkable
+Given pengguna berada di form Tambah Kerjasama
+And section "Hubungkan ke LITABMAS" belum terlihat
+When pengguna mencentang Bentuk Kerjasama "Penelitian dan pengembangan" (Non-Akademik, value=2)
+Then sistem menampilkan section "Hubungkan ke LITABMAS" di bawah section Bentuk Kerjasama
+And section berisi badge "LITABMAS" untuk menandai asal data
+And section berisi dropdown "Periode Pendanaan LITABMAS"
+And section berisi dropdown "Sumber Pendanaan LITABMAS" (disabled, menunggu periode dipilih)
+Scenario EPIC7-01.2 Positive: Section hilang setelah uncheck semua bentuk linkable
+Scenario: Section integrasi LITABMAS hilang setelah uncheck semua bentuk linkable
+Given section "Hubungkan ke LITABMAS" sedang tampil
+And pengguna hanya mencentang 1 bentuk linkable
+When pengguna meng-uncheck bentuk linkable tersebut
+Then section "Hubungkan ke LITABMAS" menghilang
+And data autofill (jika sudah terisi) direset ke kosong
+Scenario EPIC7-01.3 Positive: Section tetap tampil walau bentuk non-linkable juga dicentang
+Scenario: Section tetap tampil selama minimal 1 bentuk linkable aktif
+Given pengguna sudah mencentang "Pemanfaatan bersama sumber daya" (Akademik, value=7)
+And section "Hubungkan ke LITABMAS" sudah tampil
+When pengguna juga mencentang "Penjaminan mutu internal" (Akademik, value=2, non-linkable)
+Then section "Hubungkan ke LITABMAS" tetap tampil
+AC EPIC7-02: Dropdown Periode dan Sumber Pendanaan berfungsi dengan cascading filter
+Scenario EPIC7-02.1 Positive: Memilih Periode lalu Sumber Pendanaan
+Scenario: Cascading dropdown Periode → Sumber Pendanaan
+Given section "Hubungkan ke LITABMAS" sedang tampil
+When pengguna memilih Periode Pendanaan "2026"
+Then dropdown Sumber Pendanaan menjadi enabled
+And dropdown Sumber Pendanaan hanya menampilkan Sumber Pendanaan LITABMAS yang:
+Berada pada periode 2026
+Berkategori "Kerjasama Kelembagaan (MoU)"
+Scenario EPIC7-02.2 Positive: Tidak ada Sumber Pendanaan yang cocok
+Scenario: Dropdown Sumber Pendanaan kosong
+Given pengguna memilih Periode Pendanaan "2025"
+And tidak ada Sumber Pendanaan berkategori "Kerjasama Kelembagaan (MoU)" pada periode 2025
+Then dropdown Sumber Pendanaan menampilkan pesan "Tidak ada data Sumber Pendanaan pada periode ini"
+And dropdown Sumber Pendanaan tetap disabled
+AC EPIC7-03: Autofill data kerjasama setelah Sumber Pendanaan dipilih
+Scenario EPIC7-03.1 Positive: Autofill berhasil
+Scenario: Field kerjasama terisi otomatis dari data LITABMAS
+Given pengguna sudah memilih Periode Pendanaan "2026"
+And dropdown Sumber Pendanaan menampilkan opsi
+When pengguna memilih Sumber Pendanaan "Riset Kolaborasi Energi Terbarukan"
+Then field berikut terisi otomatis (read-only):
+| Field | Nilai |
+| Nomor MoU/MoA | MoA/LIT/012/2026 |
+| Nama Mitra | PT Energi Baru Nusantara |
+| Durasi | 01 Jan 2026 s.d. 31 Des 2026 |
+| Anggaran | Rp250.000.000 |
+| Unit Kerja | Universitas SEVIMA |
+And field autofill ditampilkan dengan style read-only (background abu-abu)
+Scenario EPIC7-03.2 Positive: Ganti Sumber Pendanaan menimpa autofill sebelumnya
+Scenario: Mengganti pilihan Sumber Pendanaan
+Given field autofill sudah terisi dari pilihan sebelumnya
+When pengguna mengganti pilihan Sumber Pendanaan ke opsi lain
+Then field autofill diperbarui sesuai data Sumber Pendanaan yang baru dipilih
+AC EPIC7-04: Section integrasi bersifat opsional
+Scenario EPIC7-04.1 Positive: Simpan kerjasama tanpa mengisi section LITABMAS
+Scenario: Simpan kerjasama tanpa hubungkan ke LITABMAS
+Given section "Hubungkan ke LITABMAS" sedang tampil
+And pengguna TIDAK memilih Periode maupun Sumber Pendanaan
+And semua field wajib lainnya sudah terisi
+When pengguna klik tombol "Simpan"
+Then sistem menyimpan kerjasama tanpa data LITABMAS
+And kerjasama disimpan seperti biasa tanpa asosiasi ke Sumber Pendanaan LITABMAS
+5. Flow Integrasi
+Form Tambah/Edit Kerjasama (SIMKERMA):
+│
+├── Step: Bentuk Kerjasama
+│     └── User centang salah satu dari 5 bentuk linkable
+│         ↓ (trigger conditional section)
+│
+├── [DINAMIS] Section: "Hubungkan ke LITABMAS"
+│     ├── Periode Pendanaan LITABMAS (dropdown, dari data LITABMAS)
+│     ├── Sumber Pendanaan (dropdown, filtered: periode + kategori Kerjasama MoU only)
+│     └── [AUTO-FILL dari Sumber Pendanaan terpilih]:
+│         ├── Nomor MoU/MoA
+│         ├── Nama Mitra
+│         ├── Durasi (Tanggal Awal – Akhir)
+│         ├── Anggaran (Total Pendanaan)
+│         └── Unit Kerja (Pengelola Pendanaan)
+│
+└── ...field kerjasama lainnya (Informasi Kerjasama, Pihak 1, Pihak 2)
+6. Open Questions / Dependencies
+Apakah kerjasama yang sudah terhubung ke Sumber Pendanaan LITABMAS boleh diedit field autofill-nya secara manual?
+Jika Sumber Pendanaan di LITABMAS diubah/dihapus setelah kerjasama di SIMKERMA tersimpan, apakah perlu ada notifikasi/warning?
+Apakah perlu menampilkan status "Terhubung ke LITABMAS" pada halaman Daftar Kerjasama dan Detail Kerjasama?
+Catatan Integrasi
+LITABMAS adalah master data. Data harus exist dulu di LITABMAS (Admin LPPM membuat Sumber Pendanaan) sebelum bisa di-pull dari SIMKERMA.
+Gerbang kelayakan: 5 Bentuk Kerjasama linkable (F-007.6) di sisi SIMKERMA + kategori pendanaan Kerjasama Kelembagaan (MoU) di sisi LITABMAS.
+Tidak ada tombol "Sync dari LITABMAS" di halaman Daftar Kerjasama — integrasi hanya melalui form.
+Lihat juga: PRD-LITABMAS — Story Sumber Pendanaan, section "6. Integrasi SIMKERMA".
+Rekomendasi Pengembangan (Backlog)
+Berikut adalah rekomendasi fitur yang dapat dikembangkan di masa depan:
+No
+Rekomendasi
+Deskripsi
+Prioritas
+1
+Clickable Summary Cards
+Summary cards di Dashboard dapat diklik untuk navigasi ke daftar kerjasama yang sudah difilter sesuai status
+Medium
+2
+Export Dashboard
+Fitur export dashboard ke PDF/Image untuk keperluan pelaporan
+Low
+3
+Dashboard Caching
+Implementasi caching untuk data dashboard agar performa lebih baik
+Medium
+4
+Filter Periode Waktu
+Filter berdasarkan tahun akademik atau rentang waktu tertentu di Dashboard
+Medium
+Referensi Regulasi
+Regulasi
+Pasal / IKU
+Isi Singkat
+Permendikbud 14/2014
+Ps. 4
+Jenis kerjasama: Akademik dan Non-Akademik
+Permendikbud 14/2014
+Ps. 7
+14 sub-bentuk kerjasama akademik antar-PT
+Permendikbud 14/2014
+Ps. 23
+9 bentuk kerjasama PT dengan Dunia Usaha
+Permendikbud 14/2014
+Ps. 47(2)
+8 elemen wajib dalam setiap perjanjian kerjasama
+Kepmendikti 358/2025
+IKU 5 (WAJIB)
+Persentase luaran hasil kerjasama PT dengan industri/lembaga
+Kepmendikti 358/2025
+IKU 7 (WAJIB)
+Persentase keterlibatan PT dalam SDGs — wajib SDG 1, 4, 17
+Panduan Litabmas 2026
+Bab V & VI
+Pembagian Penelitian (Skema Dasar & Terapan) dan Pengabdian kepada Masyarakat; Penelitian Terapan wajib bermitra — dasar penentuan Bentuk Kerjasama linkable LITABMAS (F-007.6)
+Referensi Mockup (Konsolidasi)
+Halaman
+File
+Deskripsi
+Dashboard
+index.html
+Halaman utama dengan summary cards dan charts
+Daftar Kerjasama
+kerjasama.html
+Tabel daftar kerjasama dengan filter, search, pagination
+Tambah Kerjasama
+kerjasama-tambah.html
+Form multi-section untuk menambah kerjasama baru
+Detail Kerjasama
+kerjasama-detail.html
+Halaman detail kerjasama dengan sidebar navigasi
+Daftar Kegiatan
+kegiatan.html
+Tabel daftar kegiatan dengan filter, search, pagination
+Tambah Kegiatan
+kegiatan-tambah.html
+Form multi-section untuk menambah kegiatan baru
+Detail Kegiatan
+kegiatan-detail.html
+Halaman detail kegiatan dengan tombol cetak laporan
+Daftar Mitra
+mitra.html
+Tabel daftar mitra dengan filter, search, pagination
+Tambah Mitra
+mitra-tambah.html
+Form multi-section untuk menambah mitra baru
+Detail Mitra
+mitra-detail.html
+Halaman detail mitra dengan tabel kontak
+Daftar Kerjasama Mitra
+mitra-kerjasama.html
+Tabel daftar kerjasama per mitra dengan filter dan pagination
+Bentuk Kegiatan
+ref-bentuk-kegiatan.html
+Daftar bentuk kegiatan dengan inline add
+Sasaran Kinerja
+ref-sasaran-kinerja.html
+Daftar sasaran kinerja dengan link ke form tambah
+Tambah Sasaran Kinerja
+ref-sasaran-kinerja-tambah.html
+Form tambah sasaran kinerja dengan section indikator
+Detail Sasaran Kinerja
+ref-sasaran-kinerja-detail.html
+Detail sasaran kinerja dengan tabel indikator
+Kriteria Mitra
+ref-kriteria-mitra.html
+Daftar kriteria mitra dengan inline add
+Sumber Dana
+ref-sumber-dana.html
+Daftar sumber dana dengan inline add
+Jenis Dokumen
+ref-jenis-dokumen.html
+Daftar jenis dokumen dengan inline add
+Sumber PRD: 
+t
+icket/prd.md
